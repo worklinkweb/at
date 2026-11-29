@@ -3,7 +3,7 @@
 <head>
 <meta name="robots" content="noindex,nofollow">
 <meta name="at-version" content="v2.13">
-<meta name="at-build" content="ee49b369dced4a39">
+<meta name="at-build" content="02301686042ceebb">
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -935,6 +935,99 @@ window.ATLAS_DATA = {
   }
  ],
  "entries": [
+  {
+   "id": "2026-11-29_用AI規劃App載入提示",
+   "code": "N-010",
+   "title": "用 AI 規劃 App 載入提示",
+   "date": "2026-11-29",
+   "format": "note",
+   "summary": "用 AI 規劃 App 載入提示與 JSON 資料。",
+   "cost": [],
+   "tags": [
+    "提示詞",
+    "網站開發",
+    "需求確認",
+    "AI 協作"
+   ],
+   "sources": [],
+   "internalSources": 1,
+   "draft": false,
+   "archived": false,
+   "archivedDate": "",
+   "top3": [],
+   "related": [],
+   "sections": [
+    {
+     "title": "做什麼",
+     "html": "<p>用 AI 規劃 App 載入提示與 JSON 資料。</p>"
+    },
+    {
+     "title": "怎麼做",
+     "html": "<ol><li>先確認產品類型與等待情境。</li><li>依情境整理中英對照提示。</li><li>轉成含時長標記的 JSON。</li></ol>"
+    },
+    {
+     "title": "學到什麼",
+     "html": "<ol><li>先釐清情境，文案更貼切。</li><li><code>durationHint</code> 可對應載入秒數。</li><li>較長等待可輪播多則提示。</li></ol>"
+    }
+   ],
+   "cards": [
+    {
+     "code": "AI-014",
+     "name": "載入提示規劃",
+     "use": "依等待情境生成載入提示與 JSON 草稿。",
+     "when": [
+      "App 載入畫面需要多句提示。",
+      "前端需依時間選擇提示。",
+      "需要中英對照 JSON 草稿。"
+     ],
+     "notes": [
+      "準備：提供產品類型與主要語言。",
+      "準備：說明等待情境與預估秒數。",
+      "提醒：先確認文案，再轉成 JSON。",
+      "提醒：避免連續顯示相同提示。",
+      "限制：實際載入時間仍須由前端驗證。"
+     ],
+     "prompts": [
+      {
+       "label": "",
+       "text": "我想為 App 規劃載入提示功能。\n\n請先詢問我：\n1. 產品類型與主要使用者。\n2. 主要語言與文案語氣。\n3. 會出現等待的情境。\n4. 各情境的預估等待時間。\n\n確認後，請協助我：\n1. 依情境產生簡短、不說教的中英對照提示。\n2. 建立可匯入的 JSON。\n3. JSON 包含 id、category、durationHint、en、zh。\n4. 建議前端的抽籤、防重複與輪播規則。\n\n請先給我文案清單，再給 JSON。",
+       "en": "I want to plan a loading tips feature for an App.\n\nPlease first ask me about:\n1. The product type and primary users.\n2. The primary language and tone.\n3. The situations that require waiting.\n4. The estimated waiting time for each situation.\n\nAfter confirmation, please help me:\n1. Create brief, non-preachy bilingual loading tips.\n2. Build import-ready JSON.\n3. Include id, category, durationHint, en, and zh.\n4. Suggest frontend rules for random selection, no repeats, and rotation.\n\nPlease provide the tips list first, then the JSON."
+      }
+     ],
+     "preparedBy": "Gemini",
+     "promptOutline": false,
+     "domain": "工作職場",
+     "notFor": [
+      "只需錯誤或表單驗證文案。",
+      "尚未確定產品與使用者。",
+      "需要直接改程式或上線。"
+     ],
+     "steps": [],
+     "tools": [],
+     "practice": [
+      {
+       "date": "2026-11-29",
+       "project": "App 載入提示",
+       "status": "已實作未驗證",
+       "how": "依情境產出中英提示與 JSON 草稿。",
+       "result": "",
+       "log": "",
+       "learned": "載入畫面可用提示降低等待感。"
+      }
+     ],
+     "practiceCount": 1,
+     "versions": [],
+     "image": null,
+     "archived": false,
+     "archivedDate": "",
+     "series": {
+      "name": "創造系",
+      "desc": "寫作與內容產出"
+     },
+     "id": "2026-11-29_用AI規劃App載入提示"
+    }
+   ]
+  },
   {
    "id": "2026-11-26_AI對話的三個基本指令",
    "code": "N-009",

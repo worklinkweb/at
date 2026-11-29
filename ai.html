@@ -1,8 +1,48 @@
 <!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>AI 工作圖鑑 AT｜AI 閱讀版</title><style>body{max-width:820px;margin:0 auto;padding:16px;font:16px/1.7 system-ui,"PingFang TC",sans-serif;color:#141414;background:#fff}pre{white-space:pre-wrap;background:#f5f2ee;padding:12px;overflow-wrap:anywhere}article{border-top:2px solid #8a3a24;margin-top:28px}@media(prefers-color-scheme:dark){body{background:#181818;color:#eee}pre{background:#2a2a2a}a{color:#ffb4a8}}</style></head><body>
 <h1>AI 工作圖鑑 AT｜AI 閱讀版</h1>
-<p>版本：v2.13｜更新：2026-11-29｜筆記 8 篇｜小卡 11 張</p>
+<p>版本：v2.13｜更新：2026-11-29｜筆記 9 篇｜小卡 12 張</p>
 <p>用詞：「筆記」是一次真實的 AI 工作紀錄（舊稱學習日誌、開發日誌、案例）；「小卡」是可重複使用的方法與提示詞（舊稱指令卡、技能卡）。</p>
 <p>給 AI 審查者：這是 Lynn 的 AI 學習錦囊。請先回報上方版本、筆記數與小卡數，再評論。請只提出建議，不要推測頁面沒有寫的內容。</p>
+<article><h2>筆記：用 AI 規劃 App 載入提示</h2><p>日期：2026-11-29｜關鍵字：提示詞、網站開發、需求確認、AI 協作</p>
+
+<h4>做什麼</h4><p>用 AI 規劃 App 載入提示與 JSON 資料。</p><h4>怎麼做</h4><ol><li>先確認產品類型與等待情境。</li><li>依情境整理中英對照提示。</li><li>轉成含時長標記的 JSON。</li></ol><h4>學到什麼</h4><ol><li>先釐清情境，文案更貼切。</li><li><code>durationHint</code> 可對應載入秒數。</li><li>較長等待可輪播多則提示。</li></ol>
+
+
+<section><h3>小卡 W-CR-14（AI-014）載入提示規劃</h3>
+<p>用途：依等待情境生成載入提示與 JSON 草稿。</p><p>系別：創造系｜領域：工作職場</p>
+<h4>適用</h4><ul><li>App 載入畫面需要多句提示。</li><li>前端需依時間選擇提示。</li><li>需要中英對照 JSON 草稿。</li></ul><h4>不適用</h4><ul><li>只需錯誤或表單驗證文案。</li><li>尚未確定產品與使用者。</li><li>需要直接改程式或上線。</li></ul>
+<h4>提示詞</h4><pre>我想為 App 規劃載入提示功能。
+
+請先詢問我：
+1. 產品類型與主要使用者。
+2. 主要語言與文案語氣。
+3. 會出現等待的情境。
+4. 各情境的預估等待時間。
+
+確認後，請協助我：
+1. 依情境產生簡短、不說教的中英對照提示。
+2. 建立可匯入的 JSON。
+3. JSON 包含 id、category、durationHint、en、zh。
+4. 建議前端的抽籤、防重複與輪播規則。
+
+請先給我文案清單，再給 JSON。</pre><p>English</p><pre>I want to plan a loading tips feature for an App.
+
+Please first ask me about:
+1. The product type and primary users.
+2. The primary language and tone.
+3. The situations that require waiting.
+4. The estimated waiting time for each situation.
+
+After confirmation, please help me:
+1. Create brief, non-preachy bilingual loading tips.
+2. Build import-ready JSON.
+3. Include id, category, durationHint, en, and zh.
+4. Suggest frontend rules for random selection, no repeats, and rotation.
+
+Please provide the tips list first, then the JSON.</pre>
+<h4>使用說明</h4><ul><li>準備：提供產品類型與主要語言。</li><li>準備：說明等待情境與預估秒數。</li><li>提醒：先確認文案，再轉成 JSON。</li><li>提醒：避免連續顯示相同提示。</li><li>限制：實際載入時間仍須由前端驗證。</li></ul>
+<h4>實戰紀錄（1 次，規劃應用不計入）</h4><ul><li>2026-11-29｜App 載入提示｜已實作未驗證｜依情境產出中英提示與 JSON 草稿。｜新學到：載入畫面可用提示降低等待感。</li></ul>
+</section></article>
 <article><h2>筆記：AI 對話的三個基本指令</h2><p>日期：2026-11-26｜關鍵字：提示詞、需求確認、選擇題、對話交接</p>
 
 <h4>做什麼</h4><p>用三句指令確認需求、做決定、接續任務。</p><h4>怎麼做</h4><ol><li>開始前，請 AI 先問執行所需的資訊。</li><li>需要決定時，請 AI 提供可點選的選項。</li><li>對話太長時，請 AI 提供可直接貼上的交接指令。</li></ol><h4>學到什麼</h4><ol><li>先用已知資訊，只問會影響結果的問題。</li><li>選項附上差異與建議，才容易做決定。</li><li>交接時列出已確認的決定和下一步。</li></ol>
