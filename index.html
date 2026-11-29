@@ -2,8 +2,8 @@
 <html lang="zh-Hant-TW">
 <head>
 <meta name="robots" content="noindex,nofollow">
-<meta name="at-version" content="v2.16">
-<meta name="at-build" content="0f33e357d8f57ac7">
+<meta name="at-version" content="v2.17">
+<meta name="at-build" content="ef1576f96a9b2297">
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -887,6 +887,49 @@ body.zooming { overflow: hidden; }
 }
 @media (max-width: 699px) { .dg-mind { grid-template-columns: 1fr; gap: 10px; } .mm-center { grid-column: 1; grid-row: auto; max-width: none; padding: 12px; border-radius: 30px 14px 32px 16px; } .mm-l, .mm-r { grid-column: 1; text-align: left; border-left: 3px solid var(--mm); padding-left: 10px; } .mm-lines { display: none; } }
 
+/* ---------- v2.17（2026-11-30）：學習專欄明亮版（只在 body.is-learn 生效）＋單字卡 ---------- */
+body.is-learn {
+  --paper: #f9f8f6; --ink: #141412; --muted: #5f5b52; --rule: #e2dccf; --red: #7c3aed; --red-soft: #f1eafe;
+  --serif: "Noto Sans TC", "PingFang TC", system-ui, sans-serif; --serif-tc: var(--serif);
+  --russet: #7c3aed; --russet-hi: #9256f5; --russet-lo: #6429cf; --maize: #ffd766;
+  --g-russet: #7c3aed; --g-warm: linear-gradient(90deg, #7c3aed 0%, #a78bfa 60%, #ffd766 100%); --g-ink: #141412; --lift: none; --lift-ink: none;
+}
+.is-learn .brand { color: var(--ink); }
+.is-learn .btn { border-radius: 99px; } .is-learn .btn.ghost { border-radius: 99px; background: #fff; color: var(--ink); }
+.ln-main { position: sticky; top: 57px; z-index: 6; display: flex; gap: 4px; overflow-x: auto; background: var(--paper); border-bottom: 1px solid var(--rule); padding: 8px 0; margin: 10px 0 0; scrollbar-width: none; }
+.ln-main a { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 18px; border-radius: 99px; color: var(--muted); text-decoration: none; font-weight: 600; white-space: nowrap; }
+.ln-main a:hover { background: var(--red-soft); color: var(--red); } .ln-main a.on { background: var(--ink); color: #fff; }
+.ln-main a.lt-m, .ln-main .lt-m { display: none; } .ln-main a:focus-visible, .kcard button:focus-visible, .k-filters button:focus-visible, .k-tools input:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+.is-learn .ln-tabs { position: static; border-bottom: 0; padding: 12px 0 2px; margin: 0; }
+.is-learn .ln-tabs a { border-radius: 16px; } .is-learn .ln-tabs a.on { background: var(--red); border-color: var(--red); }
+.is-learn .ln-tabs a.s-d:not(.on) { background: #e7f7f0; border-color: #bfe6d5; } .is-learn .ln-tabs a.s-n:not(.on) { background: var(--red-soft); border-color: #d6c2fd; } .ln-tabs small { max-width: 11em; }
+.ln-hero { margin-top: 18px; background: #f2eee7; border-radius: 30px; padding: clamp(22px, 4vw, 42px); display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 26px; align-items: center; }
+.ln-hero h1 { font-family: var(--sans); font-weight: 900; font-size: clamp(28px, 4.4vw, 42px); line-height: 1.3; margin: 2px 0 4px; } .ln-hero h1 span { color: var(--red); background: linear-gradient(transparent 88%, #d6c2fd 88%); }
+.ln-hero .ln-sub { font-family: var(--sans); font-weight: 500; font-size: 17px; margin-bottom: 14px; } .ln-course { margin: 0; font-weight: 700; color: var(--red); }
+.ln-seg { display: flex; gap: 3px; } .ln-seg i { flex: 1; min-width: 0; height: 10px; border-radius: 5px; background: #ddd6c8; } .ln-seg i.d { background: #10b981; } .ln-seg i.n { background: #8b5cf6; }
+.ln-go { background: #fff; border-radius: 22px; padding: 20px; display: grid; gap: 10px; justify-items: start; } .ln-go small { color: var(--muted); font-size: 14px; } .ln-go b { font-size: 19px; line-height: 1.4; }
+.ln-mini { margin: 14px 0 4px; display: grid; gap: 8px; } .ln-mini .ln-seg i { height: 6px; }
+.ln-h2, .k-head h2 { font-family: var(--sans); font-weight: 900; font-size: 26px; margin: 22px 0 10px; } .k-head h2 { margin-bottom: 0; }
+.is-learn .ln-unit { border-radius: 22px; border: 1.5px solid var(--rule); } .is-learn .ln-unit.done { border-left: 1.5px solid var(--rule); } .is-learn .ln-unit.done .ln-uhead { border-bottom-color: #10b981; } .is-learn .ln-unit.now { border-color: #a78bfa; box-shadow: 0 0 0 3px var(--red-soft); }
+.is-learn .ln-unit h2, .is-learn .ln-modtitle { font-family: var(--sans); font-weight: 900; } .is-learn .ln-one { font-family: var(--sans); font-size: 18px; border-left: 0; border-radius: 16px; }
+.is-learn .ln-unit .tip-brick { background: #fff4cf; color: #4d3a00; border-left: 0; border-radius: 16px; }
+.is-learn .sheet { box-shadow: 4px 6px 0 #dccbfb; }
+.is-learn .ln-grid { gap: 14px; } .is-learn .ln-grid a { border: 1.5px solid var(--rule); border-radius: 22px; padding: 16px 18px; background: #fff; } .is-learn .ln-grid a.s-d { border-color: #9fdcc3; } .is-learn .ln-grid a.s-n { border-color: #b79bff; box-shadow: 0 0 0 3px var(--red-soft); } .ln-pill { align-self: flex-start; border-radius: 8px; padding: 0 9px; background: #f2eee7; color: #5f5b52 !important; font-weight: 700; margin-top: 6px; } .ln-pill.d { background: #dff5ec; color: #087f5b !important; } .ln-pill.n { background: #f1eafe; color: #6d28d9 !important; }
+.is-learn .ln-jump button, .is-learn .ln-kinds button { min-height: 40px; } .is-learn .ln-check { min-height: 44px; }
+.w-say.on { background: #7c3aed !important; border-color: #7c3aed !important; color: #fff !important; }
+.k-filters { display: grid; gap: 10px; margin: 12px 0 18px; } .k-tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; } .k-tools input[type="search"] { flex: 1 1 220px; min-width: 0; font: inherit; min-height: 44px; padding: 6px 16px; border: 1.5px solid var(--rule); border-radius: 99px; background: #fff; color: var(--ink); }
+.k-slow { display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 0 6px; cursor: pointer; } .k-slow input { width: 20px; height: 20px; accent-color: #7c3aed; }
+.k-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 235px), 1fr)); gap: 14px; align-items: start; }
+.kcard { background: #fff; border: 2px solid #141412; border-radius: 20px 14px 22px 13px; padding: 15px 16px; min-width: 0; display: grid; gap: 9px; } .kcard.k-ok { border-color: #10b981; background: #fafffc; } .kcard.k-no { border-color: #d97706; }
+.k-top b { display: block; font-size: 22px; line-height: 1.25; overflow-wrap: anywhere; } .kcard .w-ipa { color: #7c3aed; font-family: "Charis SIL", "Lucida Sans Unicode", "Arial Unicode MS", var(--sans); font-size: 15px; }
+.k-row { display: flex; flex-wrap: wrap; gap: 8px; } .k-back { flex: 1 1 100%; padding: 0; border-top: 1px dashed var(--rule); } .kcard button { font: inherit; font-size: 15px; min-height: 44px; padding: 4px 14px; border: 1.5px solid var(--rule); border-radius: 99px; background: #fff; color: var(--ink); cursor: pointer; } .kcard .w-say { position: static; }
+.k-zh { font-weight: 700; } .k-mem { color: var(--muted); } .k-mods { display: flex; gap: 8px; } .k-mods a { background: var(--red-soft); border-radius: 8px; padding: 1px 10px; text-decoration: none; font-size: 14px; }
+.k-know { display: flex; gap: 6px; } .kcard .k-know button { flex: 1; padding: 4px 6px; min-height: 40px; color: var(--muted); } .kcard .k-know button[aria-pressed="true"] { font-weight: 700; color: #fff; background: #141412; border-color: #141412; } .kcard .k-know button[data-cardset="ok"][aria-pressed="true"] { background: #087f5b; border-color: #087f5b; } .kcard .k-know button[data-cardset="no"][aria-pressed="true"] { background: #a8500a; border-color: #a8500a; }
+.kcard.big { max-width: 520px; margin: 8px auto; padding: 26px; min-height: 260px; align-content: start; } .kcard.big .k-top b { font-size: 34px; } .kcard.big .k-know { align-self: end; } .k-count { text-align: center; color: var(--muted); margin: 0; } .k-nav { justify-content: center; } .k-nav button:disabled { opacity: .45; } .k-done { text-align: center; padding: 30px 0; }
+.k-backup { margin: 26px 0 0; color: var(--muted); } .k-backup summary { cursor: pointer; min-height: 40px; } .k-backup textarea { display: block; width: 100%; font: inherit; border: 1px solid var(--rule); border-radius: 12px; padding: 10px; background: #fff; color: var(--ink); }
+@media (max-width: 820px) { .ln-hero { grid-template-columns: minmax(0, 1fr); border-radius: 24px; } .ln-main { top: 0; margin: 0 -16px; padding: 8px 16px; } .ln-main a { flex: 1; justify-content: center; padding: 6px 12px; } .ln-main a.lt-d, .ln-main .lt-d { display: none; } .ln-main a.lt-m { display: inline-flex; } .ln-main .lt-m { display: inline; } .is-learn .ln-tabs { top: auto; margin: 0 -16px; padding: 10px 16px 2px; } .ln-seg { gap: 2px; } .kcard.big { padding: 20px; } }
+@media print { .ln-main, .ln-tabs, .ln-mini { display: none; } }
+
 </style>
 </head>
 <body>
@@ -913,7 +956,7 @@ body.zooming { overflow: hidden; }
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <script>
 window.ATLAS_DATA = {
- "version": "v2.16",
+ "version": "v2.17",
  "courses": [
   {
    "id": "C-01",
@@ -987,7 +1030,7 @@ window.ATLAS_DATA = {
       {
        "num": "",
        "title": "單字卡",
-       "html": "<section class=\"words\"><p class=\"words-hint\">先猜意思，點開看；按「唸」聽發音</p><div class=\"words-grid\"><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">abstraction</b><span class=\"w-ipa\">/æbˈstrækʃn/</span></button><div class=\"w-back\" hidden><p><strong>抽象：抽出重點</strong></p><p>把細節收起來，只留要用的部分</p></div><button type=\"button\" class=\"w-say\" data-say=\"abstraction\" aria-label=\"唸 abstraction\">▶ 唸</button></div><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">prompt</b><span class=\"w-ipa\">/prɑːmpt/</span></button><div class=\"w-back\" hidden><p><strong>提示、提詞</strong></p><p>像舞台旁邊提詞的人，提醒 AI 要做什麼</p></div><button type=\"button\" class=\"w-say\" data-say=\"prompt\" aria-label=\"唸 prompt\">▶ 唸</button></div><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">framework</b><span class=\"w-ipa\">/ˈfreɪmwɜːrk/</span></button><div class=\"w-back\" hidden><p><strong>frame 框＋work 工作：框架</strong></p><p>別人搭好的骨架，你填內容</p></div><button type=\"button\" class=\"w-say\" data-say=\"framework\" aria-label=\"唸 framework\">▶ 唸</button></div><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">prototype</b><span class=\"w-ipa\">/ˈproʊtətaɪp/</span></button><div class=\"w-back\" hidden><p><strong>原型</strong></p><p>先做一個能看的樣子</p></div><button type=\"button\" class=\"w-say\" data-say=\"prototype\" aria-label=\"唸 prototype\">▶ 唸</button></div><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">deploy</b><span class=\"w-ipa\">/dɪˈplɔɪ/</span></button><div class=\"w-back\" hidden><p><strong>部署、展開</strong></p><p>把做好的東西放到網路上</p></div><button type=\"button\" class=\"w-say\" data-say=\"deploy\" aria-label=\"唸 deploy\">▶ 唸</button></div></div></section>"
+       "html": "<section class=\"words\"><p class=\"words-hint\">先猜意思，點開看；按「唸」聽發音</p><div class=\"words-grid\"><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">abstraction</b><span class=\"w-ipa\">/æbˈstrækʃn/</span></button><div class=\"w-back\" hidden><p><strong>抽象：抽出重點</strong></p><p>把細節收起來，只留要用的部分</p></div><button type=\"button\" class=\"w-say\" data-au=\"abstraction\" aria-label=\"唸 abstraction\">▶ 唸</button></div><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">prompt</b><span class=\"w-ipa\">/prɑːmpt/</span></button><div class=\"w-back\" hidden><p><strong>提示、提詞</strong></p><p>像舞台旁邊提詞的人，提醒 AI 要做什麼</p></div><button type=\"button\" class=\"w-say\" data-au=\"prompt\" aria-label=\"唸 prompt\">▶ 唸</button></div><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">framework</b><span class=\"w-ipa\">/ˈfreɪmwɜːrk/</span></button><div class=\"w-back\" hidden><p><strong>frame 框＋work 工作：框架</strong></p><p>別人搭好的骨架，你填內容</p></div><button type=\"button\" class=\"w-say\" data-au=\"framework\" aria-label=\"唸 framework\">▶ 唸</button></div><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">prototype</b><span class=\"w-ipa\">/ˈproʊtətaɪp/</span></button><div class=\"w-back\" hidden><p><strong>原型</strong></p><p>先做一個能看的樣子</p></div><button type=\"button\" class=\"w-say\" data-au=\"prototype\" aria-label=\"唸 prototype\">▶ 唸</button></div><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">deploy</b><span class=\"w-ipa\">/dɪˈplɔɪ/</span></button><div class=\"w-back\" hidden><p><strong>部署、展開</strong></p><p>把做好的東西放到網路上</p></div><button type=\"button\" class=\"w-say\" data-au=\"deploy\" aria-label=\"唸 deploy\">▶ 唸</button></div></div></section>"
       },
       {
        "num": "",
@@ -1076,7 +1119,7 @@ window.ATLAS_DATA = {
       {
        "num": "",
        "title": "單字卡",
-       "html": "<section class=\"words\"><p class=\"words-hint\">先猜意思，點開看；按「唸」聽發音</p><div class=\"words-grid\"><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">HTML</b><span class=\"w-ipa\">H-T-M-L</span></button><div class=\"w-back\" hidden><p><strong>HyperText Markup Language 超文本標記語言</strong></p><p>用標記說明「這是什麼內容」</p></div><button type=\"button\" class=\"w-say\" data-say=\"HTML\" aria-label=\"唸 HTML\">▶ 唸</button></div><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">CSS</b><span class=\"w-ipa\">C-S-S</span></button><div class=\"w-back\" hidden><p><strong>Cascading Style Sheets 階層式樣式表</strong></p><p>像瀑布一層層往下套，後面或更具體的會蓋過前面</p></div><button type=\"button\" class=\"w-say\" data-say=\"CSS\" aria-label=\"唸 CSS\">▶ 唸</button></div><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">div</b><span class=\"w-ipa\">/dɪv/</span></button><div class=\"w-back\" hidden><p><strong>division 分區</strong></p><p>沒有外觀的透明盒子，用來分組</p></div><button type=\"button\" class=\"w-say\" data-say=\"div\" aria-label=\"唸 div\">▶ 唸</button></div><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">section</b><span class=\"w-ipa\">/ˈsekʃn/</span></button><div class=\"w-back\" hidden><p><strong>區段</strong></p><p>有主題的一大塊內容</p></div><button type=\"button\" class=\"w-say\" data-say=\"section\" aria-label=\"唸 section\">▶ 唸</button></div><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">span</b><span class=\"w-ipa\">/spæn/</span></button><div class=\"w-back\" hidden><p><strong>跨距、一小段</strong></p><p>框住一行裡的幾個字</p></div><button type=\"button\" class=\"w-say\" data-say=\"span\" aria-label=\"唸 span\">▶ 唸</button></div><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">button</b><span class=\"w-ipa\">/ˈbʌtn/</span></button><div class=\"w-back\" hidden><p><strong>按鈕</strong></p><p>會做事的按鈕，不要用圖片假裝</p></div><button type=\"button\" class=\"w-say\" data-say=\"button\" aria-label=\"唸 button\">▶ 唸</button></div><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">img</b><span class=\"w-ipa\">I-M-G</span></button><div class=\"w-back\" hidden><p><strong>image 圖片</strong></p><p>工程師常直接唸三個字母</p></div><button type=\"button\" class=\"w-say\" data-say=\"img\" aria-label=\"唸 img\">▶ 唸</button></div><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">container</b><span class=\"w-ipa\">/kənˈteɪnər/</span></button><div class=\"w-back\" hidden><p><strong>容器</strong></p><p>包住一整塊的外層，常說「外層那個 container」</p></div><button type=\"button\" class=\"w-say\" data-say=\"container\" aria-label=\"唸 container\">▶ 唸</button></div><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">class</b><span class=\"w-ipa\">/klæs/</span></button><div class=\"w-back\" hidden><p><strong>類別、班級</strong></p><p>同一班的同學共用一個班名</p></div><button type=\"button\" class=\"w-say\" data-say=\"class\" aria-label=\"唸 class\">▶ 唸</button></div><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">id</b><span class=\"w-ipa\">I-D</span></button><div class=\"w-back\" hidden><p><strong>identifier 識別碼</strong></p><p>像身分證，整頁唯一</p></div><button type=\"button\" class=\"w-say\" data-say=\"id\" aria-label=\"唸 id\">▶ 唸</button></div><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">href</b><span class=\"w-ipa\">H-ref</span></button><div class=\"w-back\" hidden><p><strong>hypertext reference 超連結的目的地</strong></p><p>寫在 a 標籤裡</p></div><button type=\"button\" class=\"w-say\" data-say=\"href\" aria-label=\"唸 href\">▶ 唸</button></div><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">src</b><span class=\"w-ipa\">S-R-C</span></button><div class=\"w-back\" hidden><p><strong>source 來源</strong></p><p>圖片放在哪裡</p></div><button type=\"button\" class=\"w-say\" data-say=\"src\" aria-label=\"唸 src\">▶ 唸</button></div><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">padding</b><span class=\"w-ipa\">/ˈpædɪŋ/</span></button><div class=\"w-back\" hidden><p><strong>襯墊、填充物</strong></p><p>像包裹裡的氣泡紙：內容和邊框之間</p></div><button type=\"button\" class=\"w-say\" data-say=\"padding\" aria-label=\"唸 padding\">▶ 唸</button></div><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">margin</b><span class=\"w-ipa\">/ˈmɑːrdʒɪn/</span></button><div class=\"w-back\" hidden><p><strong>邊緣、頁邊空白</strong></p><p>盒子外面，跟隔壁的距離</p></div><button type=\"button\" class=\"w-say\" data-say=\"margin\" aria-label=\"唸 margin\">▶ 唸</button></div><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">border</b><span class=\"w-ipa\">/ˈbɔːrdər/</span></button><div class=\"w-back\" hidden><p><strong>邊界</strong></p><p>盒子的外框線</p></div><button type=\"button\" class=\"w-say\" data-say=\"border\" aria-label=\"唸 border\">▶ 唸</button></div><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">component</b><span class=\"w-ipa\">/kəmˈpoʊnənt/</span></button><div class=\"w-back\" hidden><p><strong>元件、組成零件</strong></p><p>一包做好的積木</p></div><button type=\"button\" class=\"w-say\" data-say=\"component\" aria-label=\"唸 component\">▶ 唸</button></div><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">event</b><span class=\"w-ipa\">/ɪˈvent/</span></button><div class=\"w-back\" hidden><p><strong>事件</strong></p><p>使用者做了一個動作</p></div><button type=\"button\" class=\"w-say\" data-say=\"event\" aria-label=\"唸 event\">▶ 唸</button></div><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">state</b><span class=\"w-ipa\">/steɪt/</span></button><div class=\"w-back\" hidden><p><strong>狀態</strong></p><p>畫面現在記住的值</p></div><button type=\"button\" class=\"w-say\" data-say=\"state\" aria-label=\"唸 state\">▶ 唸</button></div><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">fetch</b><span class=\"w-ipa\">/fetʃ/</span></button><div class=\"w-back\" hidden><p><strong>去拿回來</strong></p><p>去後端把資料要回來</p></div><button type=\"button\" class=\"w-say\" data-say=\"fetch\" aria-label=\"唸 fetch\">▶ 唸</button></div></div></section>"
+       "html": "<section class=\"words\"><p class=\"words-hint\">先猜意思，點開看；按「唸」聽發音</p><div class=\"words-grid\"><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">HTML</b><span class=\"w-ipa\">H-T-M-L</span></button><div class=\"w-back\" hidden><p><strong>HyperText Markup Language 超文本標記語言</strong></p><p>用標記說明「這是什麼內容」</p></div><button type=\"button\" class=\"w-say\" data-au=\"html\" aria-label=\"唸 HTML\">▶ 唸</button></div><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">CSS</b><span class=\"w-ipa\">C-S-S</span></button><div class=\"w-back\" hidden><p><strong>Cascading Style Sheets 階層式樣式表</strong></p><p>像瀑布一層層往下套，後面或更具體的會蓋過前面</p></div><button type=\"button\" class=\"w-say\" data-au=\"css\" aria-label=\"唸 CSS\">▶ 唸</button></div><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">div</b><span class=\"w-ipa\">/dɪv/</span></button><div class=\"w-back\" hidden><p><strong>division 分區</strong></p><p>沒有外觀的透明盒子，用來分組</p></div><button type=\"button\" class=\"w-say\" data-au=\"div\" aria-label=\"唸 div\">▶ 唸</button></div><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">section</b><span class=\"w-ipa\">/ˈsekʃn/</span></button><div class=\"w-back\" hidden><p><strong>區段</strong></p><p>有主題的一大塊內容</p></div><button type=\"button\" class=\"w-say\" data-au=\"section\" aria-label=\"唸 section\">▶ 唸</button></div><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">span</b><span class=\"w-ipa\">/spæn/</span></button><div class=\"w-back\" hidden><p><strong>跨距、一小段</strong></p><p>框住一行裡的幾個字</p></div><button type=\"button\" class=\"w-say\" data-au=\"span\" aria-label=\"唸 span\">▶ 唸</button></div><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">button</b><span class=\"w-ipa\">/ˈbʌtn/</span></button><div class=\"w-back\" hidden><p><strong>按鈕</strong></p><p>會做事的按鈕，不要用圖片假裝</p></div><button type=\"button\" class=\"w-say\" data-au=\"button\" aria-label=\"唸 button\">▶ 唸</button></div><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">img</b><span class=\"w-ipa\">I-M-G</span></button><div class=\"w-back\" hidden><p><strong>image 圖片</strong></p><p>工程師常直接唸三個字母</p></div><button type=\"button\" class=\"w-say\" data-au=\"img\" aria-label=\"唸 img\">▶ 唸</button></div><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">container</b><span class=\"w-ipa\">/kənˈteɪnər/</span></button><div class=\"w-back\" hidden><p><strong>容器</strong></p><p>包住一整塊的外層，常說「外層那個 container」</p></div><button type=\"button\" class=\"w-say\" data-au=\"container\" aria-label=\"唸 container\">▶ 唸</button></div><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">class</b><span class=\"w-ipa\">/klæs/</span></button><div class=\"w-back\" hidden><p><strong>類別、班級</strong></p><p>同一班的同學共用一個班名</p></div><button type=\"button\" class=\"w-say\" data-au=\"class\" aria-label=\"唸 class\">▶ 唸</button></div><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">id</b><span class=\"w-ipa\">I-D</span></button><div class=\"w-back\" hidden><p><strong>identifier 識別碼</strong></p><p>像身分證，整頁唯一</p></div><button type=\"button\" class=\"w-say\" data-au=\"id\" aria-label=\"唸 id\">▶ 唸</button></div><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">href</b><span class=\"w-ipa\">H-ref</span></button><div class=\"w-back\" hidden><p><strong>hypertext reference 超連結的目的地</strong></p><p>寫在 a 標籤裡</p></div><button type=\"button\" class=\"w-say\" data-au=\"href\" aria-label=\"唸 href\">▶ 唸</button></div><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">src</b><span class=\"w-ipa\">S-R-C</span></button><div class=\"w-back\" hidden><p><strong>source 來源</strong></p><p>圖片放在哪裡</p></div><button type=\"button\" class=\"w-say\" data-au=\"src\" aria-label=\"唸 src\">▶ 唸</button></div><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">padding</b><span class=\"w-ipa\">/ˈpædɪŋ/</span></button><div class=\"w-back\" hidden><p><strong>襯墊、填充物</strong></p><p>像包裹裡的氣泡紙：內容和邊框之間</p></div><button type=\"button\" class=\"w-say\" data-au=\"padding\" aria-label=\"唸 padding\">▶ 唸</button></div><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">margin</b><span class=\"w-ipa\">/ˈmɑːrdʒɪn/</span></button><div class=\"w-back\" hidden><p><strong>邊緣、頁邊空白</strong></p><p>盒子外面，跟隔壁的距離</p></div><button type=\"button\" class=\"w-say\" data-au=\"margin\" aria-label=\"唸 margin\">▶ 唸</button></div><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">border</b><span class=\"w-ipa\">/ˈbɔːrdər/</span></button><div class=\"w-back\" hidden><p><strong>邊界</strong></p><p>盒子的外框線</p></div><button type=\"button\" class=\"w-say\" data-au=\"border\" aria-label=\"唸 border\">▶ 唸</button></div><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">component</b><span class=\"w-ipa\">/kəmˈpoʊnənt/</span></button><div class=\"w-back\" hidden><p><strong>元件、組成零件</strong></p><p>一包做好的積木</p></div><button type=\"button\" class=\"w-say\" data-au=\"component\" aria-label=\"唸 component\">▶ 唸</button></div><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">event</b><span class=\"w-ipa\">/ɪˈvent/</span></button><div class=\"w-back\" hidden><p><strong>事件</strong></p><p>使用者做了一個動作</p></div><button type=\"button\" class=\"w-say\" data-au=\"event\" aria-label=\"唸 event\">▶ 唸</button></div><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">state</b><span class=\"w-ipa\">/steɪt/</span></button><div class=\"w-back\" hidden><p><strong>狀態</strong></p><p>畫面現在記住的值</p></div><button type=\"button\" class=\"w-say\" data-au=\"state\" aria-label=\"唸 state\">▶ 唸</button></div><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">fetch</b><span class=\"w-ipa\">/fetʃ/</span></button><div class=\"w-back\" hidden><p><strong>去拿回來</strong></p><p>去後端把資料要回來</p></div><button type=\"button\" class=\"w-say\" data-au=\"fetch\" aria-label=\"唸 fetch\">▶ 唸</button></div></div></section>"
       },
       {
        "num": "",
@@ -1170,7 +1213,7 @@ window.ATLAS_DATA = {
       {
        "num": "",
        "title": "單字卡",
-       "html": "<section class=\"words\"><p class=\"words-hint\">先猜意思，點開看；按「唸」聽發音</p><div class=\"words-grid\"><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">HTTP</b><span class=\"w-ipa\">H-T-T-P</span></button><div class=\"w-back\" hidden><p><strong>HyperText Transfer Protocol 超文本傳輸協定</strong></p><p>一問一答的規則</p></div><button type=\"button\" class=\"w-say\" data-say=\"HTTP\" aria-label=\"唸 HTTP\">▶ 唸</button></div><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">URL</b><span class=\"w-ipa\">U-R-L</span></button><div class=\"w-back\" hidden><p><strong>Uniform Resource Locator 統一資源定位器</strong></p><p>網路上的門牌地址</p></div><button type=\"button\" class=\"w-say\" data-say=\"URL\" aria-label=\"唸 URL\">▶ 唸</button></div><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">API</b><span class=\"w-ipa\">A-P-I</span></button><div class=\"w-back\" hidden><p><strong>Application Programming Interface 應用程式介面</strong></p><p>櫃檯和菜單</p></div><button type=\"button\" class=\"w-say\" data-say=\"API\" aria-label=\"唸 API\">▶ 唸</button></div><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">endpoint</b><span class=\"w-ipa\">/ˈendpɔɪnt/</span></button><div class=\"w-back\" hidden><p><strong>端點</strong></p><p>菜單上的一道菜</p></div><button type=\"button\" class=\"w-say\" data-say=\"endpoint\" aria-label=\"唸 endpoint\">▶ 唸</button></div><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">JSON</b><span class=\"w-ipa\">/ˈdʒeɪsən/</span></button><div class=\"w-back\" hidden><p><strong>JavaScript Object Notation</strong></p><p>一行一個「鍵: 值」的資料，唸起來像 Jason</p></div><button type=\"button\" class=\"w-say\" data-say=\"JSON\" aria-label=\"唸 JSON\">▶ 唸</button></div><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">schema</b><span class=\"w-ipa\">/ˈskiːmə/</span></button><div class=\"w-back\" hidden><p><strong>綱要、藍圖</strong></p><p>先定好資料長什麼樣</p></div><button type=\"button\" class=\"w-say\" data-say=\"schema\" aria-label=\"唸 schema\">▶ 唸</button></div><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">query</b><span class=\"w-ipa\">/ˈkwɪri/</span></button><div class=\"w-back\" hidden><p><strong>查詢、詢問</strong></p><p>問資料庫一個問題</p></div><button type=\"button\" class=\"w-say\" data-say=\"query\" aria-label=\"唸 query\">▶ 唸</button></div><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">cache</b><span class=\"w-ipa\">/kæʃ/</span></button><div class=\"w-back\" hidden><p><strong>藏起來備用</strong></p><p>唸法跟 cash 一樣，先放手邊</p></div><button type=\"button\" class=\"w-say\" data-say=\"cache\" aria-label=\"唸 cache\">▶ 唸</button></div><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">queue</b><span class=\"w-ipa\">/kjuː/</span></button><div class=\"w-back\" hidden><p><strong>排隊</strong></p><p>唸法就是字母 Q</p></div><button type=\"button\" class=\"w-say\" data-say=\"queue\" aria-label=\"唸 queue\">▶ 唸</button></div><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">webhook</b><span class=\"w-ipa\">/ˈwebhʊk/</span></button><div class=\"w-back\" hidden><p><strong>網路鉤子</strong></p><p>做完會主動通知你</p></div><button type=\"button\" class=\"w-say\" data-say=\"webhook\" aria-label=\"唸 webhook\">▶ 唸</button></div><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">log</b><span class=\"w-ipa\">/lɔːɡ/</span></button><div class=\"w-back\" hidden><p><strong>航海日誌</strong></p><p>誰、何時、做了什麼</p></div><button type=\"button\" class=\"w-say\" data-say=\"log\" aria-label=\"唸 log\">▶ 唸</button></div><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">validate</b><span class=\"w-ipa\">/ˈvælɪdeɪt/</span></button><div class=\"w-back\" hidden><p><strong>驗證</strong></p><p>檢查資料合不合格</p></div><button type=\"button\" class=\"w-say\" data-say=\"validate\" aria-label=\"唸 validate\">▶ 唸</button></div></div></section>"
+       "html": "<section class=\"words\"><p class=\"words-hint\">先猜意思，點開看；按「唸」聽發音</p><div class=\"words-grid\"><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">HTTP</b><span class=\"w-ipa\">H-T-T-P</span></button><div class=\"w-back\" hidden><p><strong>HyperText Transfer Protocol 超文本傳輸協定</strong></p><p>一問一答的規則</p></div><button type=\"button\" class=\"w-say\" data-au=\"http\" aria-label=\"唸 HTTP\">▶ 唸</button></div><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">URL</b><span class=\"w-ipa\">U-R-L</span></button><div class=\"w-back\" hidden><p><strong>Uniform Resource Locator 統一資源定位器</strong></p><p>網路上的門牌地址</p></div><button type=\"button\" class=\"w-say\" data-au=\"url\" aria-label=\"唸 URL\">▶ 唸</button></div><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">API</b><span class=\"w-ipa\">A-P-I</span></button><div class=\"w-back\" hidden><p><strong>Application Programming Interface 應用程式介面</strong></p><p>櫃檯和菜單</p></div><button type=\"button\" class=\"w-say\" data-au=\"api\" aria-label=\"唸 API\">▶ 唸</button></div><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">endpoint</b><span class=\"w-ipa\">/ˈendpɔɪnt/</span></button><div class=\"w-back\" hidden><p><strong>端點</strong></p><p>菜單上的一道菜</p></div><button type=\"button\" class=\"w-say\" data-au=\"endpoint\" aria-label=\"唸 endpoint\">▶ 唸</button></div><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">JSON</b><span class=\"w-ipa\">/ˈdʒeɪsən/</span></button><div class=\"w-back\" hidden><p><strong>JavaScript Object Notation</strong></p><p>一行一個「鍵: 值」的資料，唸起來像 Jason</p></div><button type=\"button\" class=\"w-say\" data-au=\"json\" aria-label=\"唸 JSON\">▶ 唸</button></div><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">schema</b><span class=\"w-ipa\">/ˈskiːmə/</span></button><div class=\"w-back\" hidden><p><strong>綱要、藍圖</strong></p><p>先定好資料長什麼樣</p></div><button type=\"button\" class=\"w-say\" data-au=\"schema\" aria-label=\"唸 schema\">▶ 唸</button></div><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">query</b><span class=\"w-ipa\">/ˈkwɪri/</span></button><div class=\"w-back\" hidden><p><strong>查詢、詢問</strong></p><p>問資料庫一個問題</p></div><button type=\"button\" class=\"w-say\" data-au=\"query\" aria-label=\"唸 query\">▶ 唸</button></div><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">cache</b><span class=\"w-ipa\">/kæʃ/</span></button><div class=\"w-back\" hidden><p><strong>藏起來備用</strong></p><p>唸法跟 cash 一樣，先放手邊</p></div><button type=\"button\" class=\"w-say\" data-au=\"cache\" aria-label=\"唸 cache\">▶ 唸</button></div><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">queue</b><span class=\"w-ipa\">/kjuː/</span></button><div class=\"w-back\" hidden><p><strong>排隊</strong></p><p>唸法就是字母 Q</p></div><button type=\"button\" class=\"w-say\" data-au=\"queue\" aria-label=\"唸 queue\">▶ 唸</button></div><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">webhook</b><span class=\"w-ipa\">/ˈwebhʊk/</span></button><div class=\"w-back\" hidden><p><strong>網路鉤子</strong></p><p>做完會主動通知你</p></div><button type=\"button\" class=\"w-say\" data-au=\"webhook\" aria-label=\"唸 webhook\">▶ 唸</button></div><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">log</b><span class=\"w-ipa\">/lɔːɡ/</span></button><div class=\"w-back\" hidden><p><strong>航海日誌</strong></p><p>誰、何時、做了什麼</p></div><button type=\"button\" class=\"w-say\" data-au=\"log\" aria-label=\"唸 log\">▶ 唸</button></div><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">validate</b><span class=\"w-ipa\">/ˈvælɪdeɪt/</span></button><div class=\"w-back\" hidden><p><strong>驗證</strong></p><p>檢查資料合不合格</p></div><button type=\"button\" class=\"w-say\" data-au=\"validate\" aria-label=\"唸 validate\">▶ 唸</button></div></div></section>"
       },
       {
        "num": "",
@@ -1219,7 +1262,7 @@ window.ATLAS_DATA = {
       {
        "num": "",
        "title": "單字卡",
-       "html": "<section class=\"words\"><p class=\"words-hint\">先猜意思，點開看；按「唸」聽發音</p><div class=\"words-grid\"><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">stack</b><span class=\"w-ipa\">/stæk/</span></button><div class=\"w-back\" hidden><p><strong>一疊</strong></p><p>技術棧：一層層疊起來的工具</p></div><button type=\"button\" class=\"w-say\" data-say=\"stack\" aria-label=\"唸 stack\">▶ 唸</button></div><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">hosting</b><span class=\"w-ipa\">/ˈhoʊstɪŋ/</span></button><div class=\"w-back\" hidden><p><strong>主辦、代管</strong></p><p>程式借住的地方</p></div><button type=\"button\" class=\"w-say\" data-say=\"hosting\" aria-label=\"唸 hosting\">▶ 唸</button></div><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">domain</b><span class=\"w-ipa\">/doʊˈmeɪn/</span></button><div class=\"w-back\" hidden><p><strong>領域、網域</strong></p><p>好記的網站名字</p></div><button type=\"button\" class=\"w-say\" data-say=\"domain\" aria-label=\"唸 domain\">▶ 唸</button></div><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">SDK</b><span class=\"w-ipa\">S-D-K</span></button><div class=\"w-back\" hidden><p><strong>Software Development Kit 軟體開發套件</strong></p><p>廠商附的工具包</p></div><button type=\"button\" class=\"w-say\" data-say=\"SDK\" aria-label=\"唸 SDK\">▶ 唸</button></div><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">environment variable</b><span class=\"w-ipa\">/ɪnˈvaɪrənmənt/</span></button><div class=\"w-back\" hidden><p><strong>環境變數</strong></p><p>程式外面的設定，常放金鑰</p></div><button type=\"button\" class=\"w-say\" data-say=\"environment variable\" aria-label=\"唸 environment variable\">▶ 唸</button></div><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">TypeScript</b><span class=\"w-ipa\">/ˈtaɪpskrɪpt/</span></button><div class=\"w-back\" hidden><p><strong>type 型別＋script</strong></p><p>有規格的 JavaScript</p></div><button type=\"button\" class=\"w-say\" data-say=\"TypeScript\" aria-label=\"唸 TypeScript\">▶ 唸</button></div><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">scale</b><span class=\"w-ipa\">/skeɪl/</span></button><div class=\"w-back\" hidden><p><strong>規模、擴大</strong></p><p>人變多也撐得住</p></div><button type=\"button\" class=\"w-say\" data-say=\"scale\" aria-label=\"唸 scale\">▶ 唸</button></div></div></section>"
+       "html": "<section class=\"words\"><p class=\"words-hint\">先猜意思，點開看；按「唸」聽發音</p><div class=\"words-grid\"><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">stack</b><span class=\"w-ipa\">/stæk/</span></button><div class=\"w-back\" hidden><p><strong>一疊</strong></p><p>技術棧：一層層疊起來的工具</p></div><button type=\"button\" class=\"w-say\" data-au=\"stack\" aria-label=\"唸 stack\">▶ 唸</button></div><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">hosting</b><span class=\"w-ipa\">/ˈhoʊstɪŋ/</span></button><div class=\"w-back\" hidden><p><strong>主辦、代管</strong></p><p>程式借住的地方</p></div><button type=\"button\" class=\"w-say\" data-au=\"hosting\" aria-label=\"唸 hosting\">▶ 唸</button></div><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">domain</b><span class=\"w-ipa\">/doʊˈmeɪn/</span></button><div class=\"w-back\" hidden><p><strong>領域、網域</strong></p><p>好記的網站名字</p></div><button type=\"button\" class=\"w-say\" data-au=\"domain\" aria-label=\"唸 domain\">▶ 唸</button></div><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">SDK</b><span class=\"w-ipa\">S-D-K</span></button><div class=\"w-back\" hidden><p><strong>Software Development Kit 軟體開發套件</strong></p><p>廠商附的工具包</p></div><button type=\"button\" class=\"w-say\" data-au=\"sdk\" aria-label=\"唸 SDK\">▶ 唸</button></div><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">environment variable</b><span class=\"w-ipa\">/ɪnˈvaɪrənmənt ˈveriəbəl/</span></button><div class=\"w-back\" hidden><p><strong>環境變數</strong></p><p>程式外面的設定，常放金鑰</p></div><button type=\"button\" class=\"w-say\" data-au=\"environment-variable\" aria-label=\"唸 environment variable\">▶ 唸</button></div><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">TypeScript</b><span class=\"w-ipa\">/ˈtaɪpskrɪpt/</span></button><div class=\"w-back\" hidden><p><strong>type 型別＋script</strong></p><p>有規格的 JavaScript</p></div><button type=\"button\" class=\"w-say\" data-au=\"typescript\" aria-label=\"唸 TypeScript\">▶ 唸</button></div><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">scale</b><span class=\"w-ipa\">/skeɪl/</span></button><div class=\"w-back\" hidden><p><strong>規模、擴大</strong></p><p>人變多也撐得住</p></div><button type=\"button\" class=\"w-say\" data-au=\"scale\" aria-label=\"唸 scale\">▶ 唸</button></div></div></section>"
       },
       {
        "num": "",
@@ -1268,7 +1311,7 @@ window.ATLAS_DATA = {
       {
        "num": "",
        "title": "單字卡",
-       "html": "<section class=\"words\"><p class=\"words-hint\">先猜意思，點開看；按「唸」聽發音</p><div class=\"words-grid\"><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">repository</b><span class=\"w-ipa\">/rɪˈpɑːzətɔːri/</span></button><div class=\"w-back\" hidden><p><strong>倉庫，簡稱 repo</strong></p><p>放程式和歷史的地方</p></div><button type=\"button\" class=\"w-say\" data-say=\"repository\" aria-label=\"唸 repository\">▶ 唸</button></div><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">localhost</b><span class=\"w-ipa\">/ˈloʊkəlhoʊst/</span></button><div class=\"w-back\" hidden><p><strong>local 本地＋host 主機</strong></p><p>自己的電腦</p></div><button type=\"button\" class=\"w-say\" data-say=\"localhost\" aria-label=\"唸 localhost\">▶ 唸</button></div><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">MVP</b><span class=\"w-ipa\">M-V-P</span></button><div class=\"w-back\" hidden><p><strong>Minimum Viable Product 最小可用產品</strong></p><p>最短的一條路先走通</p></div><button type=\"button\" class=\"w-say\" data-say=\"MVP\" aria-label=\"唸 MVP\">▶ 唸</button></div><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">authentication</b><span class=\"w-ipa\">/ɔːˌθentɪˈkeɪʃn/</span></button><div class=\"w-back\" hidden><p><strong>身分驗證</strong></p><p>你是誰</p></div><button type=\"button\" class=\"w-say\" data-say=\"authentication\" aria-label=\"唸 authentication\">▶ 唸</button></div><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">subscription</b><span class=\"w-ipa\">/səbˈskrɪpʃn/</span></button><div class=\"w-back\" hidden><p><strong>訂閱</strong></p><p>每期自動扣款</p></div><button type=\"button\" class=\"w-say\" data-say=\"subscription\" aria-label=\"唸 subscription\">▶ 唸</button></div><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">transcript</b><span class=\"w-ipa\">/ˈtrænskrɪpt/</span></button><div class=\"w-back\" hidden><p><strong>逐字稿</strong></p><p>把說的話寫下來</p></div><button type=\"button\" class=\"w-say\" data-say=\"transcript\" aria-label=\"唸 transcript\">▶ 唸</button></div></div></section>"
+       "html": "<section class=\"words\"><p class=\"words-hint\">先猜意思，點開看；按「唸」聽發音</p><div class=\"words-grid\"><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">repository</b><span class=\"w-ipa\">/rɪˈpɑːzətɔːri/</span></button><div class=\"w-back\" hidden><p><strong>倉庫，簡稱 repo</strong></p><p>放程式和歷史的地方</p></div><button type=\"button\" class=\"w-say\" data-au=\"repository\" aria-label=\"唸 repository\">▶ 唸</button></div><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">localhost</b><span class=\"w-ipa\">/ˈloʊkəlhoʊst/</span></button><div class=\"w-back\" hidden><p><strong>local 本地＋host 主機</strong></p><p>自己的電腦</p></div><button type=\"button\" class=\"w-say\" data-au=\"localhost\" aria-label=\"唸 localhost\">▶ 唸</button></div><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">MVP</b><span class=\"w-ipa\">M-V-P</span></button><div class=\"w-back\" hidden><p><strong>Minimum Viable Product 最小可用產品</strong></p><p>最短的一條路先走通</p></div><button type=\"button\" class=\"w-say\" data-au=\"mvp\" aria-label=\"唸 MVP\">▶ 唸</button></div><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">authentication</b><span class=\"w-ipa\">/ɔːˌθentɪˈkeɪʃn/</span></button><div class=\"w-back\" hidden><p><strong>身分驗證</strong></p><p>你是誰</p></div><button type=\"button\" class=\"w-say\" data-au=\"authentication\" aria-label=\"唸 authentication\">▶ 唸</button></div><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">subscription</b><span class=\"w-ipa\">/səbˈskrɪpʃn/</span></button><div class=\"w-back\" hidden><p><strong>訂閱</strong></p><p>每期自動扣款</p></div><button type=\"button\" class=\"w-say\" data-au=\"subscription\" aria-label=\"唸 subscription\">▶ 唸</button></div><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">transcript</b><span class=\"w-ipa\">/ˈtrænskrɪpt/</span></button><div class=\"w-back\" hidden><p><strong>逐字稿</strong></p><p>把說的話寫下來</p></div><button type=\"button\" class=\"w-say\" data-au=\"transcript\" aria-label=\"唸 transcript\">▶ 唸</button></div></div></section>"
       },
       {
        "num": "",
@@ -1327,7 +1370,7 @@ window.ATLAS_DATA = {
       {
        "num": "",
        "title": "單字卡",
-       "html": "<section class=\"words\"><p class=\"words-hint\">先猜意思，點開看；按「唸」聽發音</p><div class=\"words-grid\"><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">commit</b><span class=\"w-ipa\">/kəˈmɪt/</span></button><div class=\"w-back\" hidden><p><strong>承諾、確定交出</strong></p><p>存一個版本，附一句說明</p></div><button type=\"button\" class=\"w-say\" data-say=\"commit\" aria-label=\"唸 commit\">▶ 唸</button></div><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">branch</b><span class=\"w-ipa\">/bræntʃ/</span></button><div class=\"w-back\" hidden><p><strong>樹枝</strong></p><p>岔出去做事，不影響主幹</p></div><button type=\"button\" class=\"w-say\" data-say=\"branch\" aria-label=\"唸 branch\">▶ 唸</button></div><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">merge</b><span class=\"w-ipa\">/mɜːrdʒ/</span></button><div class=\"w-back\" hidden><p><strong>合併</strong></p><p>把樹枝併回主幹</p></div><button type=\"button\" class=\"w-say\" data-say=\"merge\" aria-label=\"唸 merge\">▶ 唸</button></div><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">conflict</b><span class=\"w-ipa\">/ˈkɑːnflɪkt/</span></button><div class=\"w-back\" hidden><p><strong>衝突</strong></p><p>兩邊改到同一行，要人決定</p></div><button type=\"button\" class=\"w-say\" data-say=\"conflict\" aria-label=\"唸 conflict\">▶ 唸</button></div><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">pull request</b><span class=\"w-ipa\">/pʊl rɪˈkwest/</span></button><div class=\"w-back\" hidden><p><strong>請求拉進來</strong></p><p>請人看過再合併，簡稱 PR</p></div><button type=\"button\" class=\"w-say\" data-say=\"pull request\" aria-label=\"唸 pull request\">▶ 唸</button></div><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">production</b><span class=\"w-ipa\">/prəˈdʌkʃn/</span></button><div class=\"w-back\" hidden><p><strong>正式環境</strong></p><p>真的客人在用的地方</p></div><button type=\"button\" class=\"w-say\" data-say=\"production\" aria-label=\"唸 production\">▶ 唸</button></div><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">authorization</b><span class=\"w-ipa\">/ˌɔːθərəˈzeɪʃn/</span></button><div class=\"w-back\" hidden><p><strong>授權</strong></p><p>能做什麼</p></div><button type=\"button\" class=\"w-say\" data-say=\"authorization\" aria-label=\"唸 authorization\">▶ 唸</button></div><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">OAuth</b><span class=\"w-ipa\">/ˈoʊ ɔːθ/</span></button><div class=\"w-back\" hidden><p><strong>open 開放＋authorization 授權</strong></p><p>借用 Google 等帳號登入的流程</p></div><button type=\"button\" class=\"w-say\" data-say=\"OAuth\" aria-label=\"唸 OAuth\">▶ 唸</button></div><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">sandbox</b><span class=\"w-ipa\">/ˈsændbɑːks/</span></button><div class=\"w-back\" hidden><p><strong>沙盒</strong></p><p>玩壞也沒關係的測試區</p></div><button type=\"button\" class=\"w-say\" data-say=\"sandbox\" aria-label=\"唸 sandbox\">▶ 唸</button></div><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">regression</b><span class=\"w-ipa\">/rɪˈɡreʃn/</span></button><div class=\"w-back\" hidden><p><strong>倒退</strong></p><p>改了這裡，弄壞那裡</p></div><button type=\"button\" class=\"w-say\" data-say=\"regression\" aria-label=\"唸 regression\">▶ 唸</button></div><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">rollback</b><span class=\"w-ipa\">/ˈroʊlbæk/</span></button><div class=\"w-back\" hidden><p><strong>捲回去</strong></p><p>退回上一版</p></div><button type=\"button\" class=\"w-say\" data-say=\"rollback\" aria-label=\"唸 rollback\">▶ 唸</button></div></div></section>"
+       "html": "<section class=\"words\"><p class=\"words-hint\">先猜意思，點開看；按「唸」聽發音</p><div class=\"words-grid\"><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">commit</b><span class=\"w-ipa\">/kəˈmɪt/</span></button><div class=\"w-back\" hidden><p><strong>承諾、確定交出</strong></p><p>存一個版本，附一句說明</p></div><button type=\"button\" class=\"w-say\" data-au=\"commit\" aria-label=\"唸 commit\">▶ 唸</button></div><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">branch</b><span class=\"w-ipa\">/bræntʃ/</span></button><div class=\"w-back\" hidden><p><strong>樹枝</strong></p><p>岔出去做事，不影響主幹</p></div><button type=\"button\" class=\"w-say\" data-au=\"branch\" aria-label=\"唸 branch\">▶ 唸</button></div><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">merge</b><span class=\"w-ipa\">/mɜːrdʒ/</span></button><div class=\"w-back\" hidden><p><strong>合併</strong></p><p>把樹枝併回主幹</p></div><button type=\"button\" class=\"w-say\" data-au=\"merge\" aria-label=\"唸 merge\">▶ 唸</button></div><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">conflict</b><span class=\"w-ipa\">/ˈkɑːnflɪkt/</span></button><div class=\"w-back\" hidden><p><strong>衝突</strong></p><p>兩邊改到同一行，要人決定</p></div><button type=\"button\" class=\"w-say\" data-au=\"conflict\" aria-label=\"唸 conflict\">▶ 唸</button></div><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">pull request</b><span class=\"w-ipa\">/pʊl rɪˈkwest/</span></button><div class=\"w-back\" hidden><p><strong>請求拉進來</strong></p><p>請人看過再合併，簡稱 PR</p></div><button type=\"button\" class=\"w-say\" data-au=\"pull-request\" aria-label=\"唸 pull request\">▶ 唸</button></div><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">production</b><span class=\"w-ipa\">/prəˈdʌkʃn/</span></button><div class=\"w-back\" hidden><p><strong>正式環境</strong></p><p>真的客人在用的地方</p></div><button type=\"button\" class=\"w-say\" data-au=\"production\" aria-label=\"唸 production\">▶ 唸</button></div><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">authorization</b><span class=\"w-ipa\">/ˌɔːθərəˈzeɪʃn/</span></button><div class=\"w-back\" hidden><p><strong>授權</strong></p><p>能做什麼</p></div><button type=\"button\" class=\"w-say\" data-au=\"authorization\" aria-label=\"唸 authorization\">▶ 唸</button></div><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">OAuth</b><span class=\"w-ipa\">/ˈoʊ ɔːθ/</span></button><div class=\"w-back\" hidden><p><strong>open 開放＋authorization 授權</strong></p><p>借用 Google 等帳號登入的流程</p></div><button type=\"button\" class=\"w-say\" data-au=\"oauth\" aria-label=\"唸 OAuth\">▶ 唸</button></div><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">sandbox</b><span class=\"w-ipa\">/ˈsændbɑːks/</span></button><div class=\"w-back\" hidden><p><strong>沙盒</strong></p><p>玩壞也沒關係的測試區</p></div><button type=\"button\" class=\"w-say\" data-au=\"sandbox\" aria-label=\"唸 sandbox\">▶ 唸</button></div><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">regression</b><span class=\"w-ipa\">/rɪˈɡreʃn/</span></button><div class=\"w-back\" hidden><p><strong>倒退</strong></p><p>改了這裡，弄壞那裡</p></div><button type=\"button\" class=\"w-say\" data-au=\"regression\" aria-label=\"唸 regression\">▶ 唸</button></div><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">rollback</b><span class=\"w-ipa\">/ˈroʊlbæk/</span></button><div class=\"w-back\" hidden><p><strong>捲回去</strong></p><p>退回上一版</p></div><button type=\"button\" class=\"w-say\" data-au=\"rollback\" aria-label=\"唸 rollback\">▶ 唸</button></div></div></section>"
       },
       {
        "num": "",
@@ -1386,7 +1429,7 @@ window.ATLAS_DATA = {
       {
        "num": "",
        "title": "單字卡",
-       "html": "<section class=\"words\"><p class=\"words-hint\">先猜意思，點開看；按「唸」聽發音</p><div class=\"words-grid\"><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">secret</b><span class=\"w-ipa\">/ˈsiːkrət/</span></button><div class=\"w-back\" hidden><p><strong>秘密</strong></p><p>拿到就能做事的值</p></div><button type=\"button\" class=\"w-say\" data-say=\"secret\" aria-label=\"唸 secret\">▶ 唸</button></div><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">token</b><span class=\"w-ipa\">/ˈtoʊkən/</span></button><div class=\"w-back\" hidden><p><strong>代幣、憑證</strong></p><p>證明你登入過的票</p></div><button type=\"button\" class=\"w-say\" data-say=\"token\" aria-label=\"唸 token\">▶ 唸</button></div><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">encryption</b><span class=\"w-ipa\">/ɪnˈkrɪpʃn/</span></button><div class=\"w-back\" hidden><p><strong>加密</strong></p><p>沒有鑰匙就看不懂</p></div><button type=\"button\" class=\"w-say\" data-say=\"encryption\" aria-label=\"唸 encryption\">▶ 唸</button></div><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">injection</b><span class=\"w-ipa\">/ɪnˈdʒekʃn/</span></button><div class=\"w-back\" hidden><p><strong>注射、注入</strong></p><p>把指令混進資料裡</p></div><button type=\"button\" class=\"w-say\" data-say=\"injection\" aria-label=\"唸 injection\">▶ 唸</button></div><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">XSS</b><span class=\"w-ipa\">X-S-S</span></button><div class=\"w-back\" hidden><p><strong>Cross-Site Scripting 跨站指令碼</strong></p><p>別人寫的內容在你的瀏覽器執行</p></div><button type=\"button\" class=\"w-say\" data-say=\"XSS\" aria-label=\"唸 XSS\">▶ 唸</button></div><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">rate limit</b><span class=\"w-ipa\">/reɪt ˈlɪmɪt/</span></button><div class=\"w-back\" hidden><p><strong>速率上限</strong></p><p>一段時間只能幾次</p></div><button type=\"button\" class=\"w-say\" data-say=\"rate limit\" aria-label=\"唸 rate limit\">▶ 唸</button></div><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">revoke</b><span class=\"w-ipa\">/rɪˈvoʊk/</span></button><div class=\"w-back\" hidden><p><strong>撤銷</strong></p><p>讓金鑰作廢</p></div><button type=\"button\" class=\"w-say\" data-say=\"revoke\" aria-label=\"唸 revoke\">▶ 唸</button></div><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">incident</b><span class=\"w-ipa\">/ˈɪnsɪdənt/</span></button><div class=\"w-back\" hidden><p><strong>事件、事故</strong></p><p>出事了，照步驟處理</p></div><button type=\"button\" class=\"w-say\" data-say=\"incident\" aria-label=\"唸 incident\">▶ 唸</button></div></div></section>"
+       "html": "<section class=\"words\"><p class=\"words-hint\">先猜意思，點開看；按「唸」聽發音</p><div class=\"words-grid\"><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">secret</b><span class=\"w-ipa\">/ˈsiːkrət/</span></button><div class=\"w-back\" hidden><p><strong>秘密</strong></p><p>拿到就能做事的值</p></div><button type=\"button\" class=\"w-say\" data-au=\"secret\" aria-label=\"唸 secret\">▶ 唸</button></div><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">token</b><span class=\"w-ipa\">/ˈtoʊkən/</span></button><div class=\"w-back\" hidden><p><strong>代幣、憑證</strong></p><p>證明你登入過的票</p></div><button type=\"button\" class=\"w-say\" data-au=\"token\" aria-label=\"唸 token\">▶ 唸</button></div><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">encryption</b><span class=\"w-ipa\">/ɪnˈkrɪpʃn/</span></button><div class=\"w-back\" hidden><p><strong>加密</strong></p><p>沒有鑰匙就看不懂</p></div><button type=\"button\" class=\"w-say\" data-au=\"encryption\" aria-label=\"唸 encryption\">▶ 唸</button></div><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">injection</b><span class=\"w-ipa\">/ɪnˈdʒekʃn/</span></button><div class=\"w-back\" hidden><p><strong>注射、注入</strong></p><p>把指令混進資料裡</p></div><button type=\"button\" class=\"w-say\" data-au=\"injection\" aria-label=\"唸 injection\">▶ 唸</button></div><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">XSS</b><span class=\"w-ipa\">X-S-S</span></button><div class=\"w-back\" hidden><p><strong>Cross-Site Scripting 跨站指令碼</strong></p><p>別人寫的內容在你的瀏覽器執行</p></div><button type=\"button\" class=\"w-say\" data-au=\"xss\" aria-label=\"唸 XSS\">▶ 唸</button></div><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">rate limit</b><span class=\"w-ipa\">/reɪt ˈlɪmɪt/</span></button><div class=\"w-back\" hidden><p><strong>速率上限</strong></p><p>一段時間只能幾次</p></div><button type=\"button\" class=\"w-say\" data-au=\"rate-limit\" aria-label=\"唸 rate limit\">▶ 唸</button></div><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">revoke</b><span class=\"w-ipa\">/rɪˈvoʊk/</span></button><div class=\"w-back\" hidden><p><strong>撤銷</strong></p><p>讓金鑰作廢</p></div><button type=\"button\" class=\"w-say\" data-au=\"revoke\" aria-label=\"唸 revoke\">▶ 唸</button></div><div class=\"wcard\"><button type=\"button\" class=\"w-face\" aria-expanded=\"false\" data-word><b lang=\"en\">incident</b><span class=\"w-ipa\">/ˈɪnsɪdənt/</span></button><div class=\"w-back\" hidden><p><strong>事件、事故</strong></p><p>出事了，照步驟處理</p></div><button type=\"button\" class=\"w-say\" data-au=\"incident\" aria-label=\"唸 incident\">▶ 唸</button></div></div></section>"
       },
       {
        "num": "",
@@ -1928,359 +1971,1884 @@ window.ATLAS_DATA = {
     {
      "term": "Vibe Coding",
      "text": "用對話請 AI 寫程式",
-     "mod": "M1"
+     "mod": "M1",
+     "en": ""
     },
     {
      "term": "抽象",
      "text": "把細節收起來，只管上層",
-     "mod": "M1"
+     "mod": "M1",
+     "en": "abstraction"
     },
     {
      "term": "MVP",
      "text": "最小可用版",
-     "mod": "M5"
+     "mod": "M5",
+     "en": ""
     },
     {
      "term": "前端 Frontend",
      "text": "使用者看到、摸到的部分",
-     "mod": "M2"
+     "mod": "M2",
+     "en": "frontend"
     },
     {
      "term": "DOM",
      "text": "瀏覽器眼中的網頁樹",
-     "mod": "M2"
+     "mod": "M2",
+     "en": ""
     },
     {
      "term": "HTML",
      "text": "網頁骨架",
-     "mod": "M2"
+     "mod": "M2",
+     "en": ""
     },
     {
      "term": "CSS",
      "text": "網頁外觀",
-     "mod": "M2"
+     "mod": "M2",
+     "en": ""
     },
     {
      "term": "JavaScript",
      "text": "網頁互動",
-     "mod": "M2"
+     "mod": "M2",
+     "en": ""
     },
     {
      "term": "元件 Component",
      "text": "可重複使用的畫面積木",
-     "mod": "M2"
+     "mod": "M2",
+     "en": "component"
     },
     {
      "term": "RWD",
      "text": "同一頁適應不同螢幕",
-     "mod": "M2"
+     "mod": "M2",
+     "en": ""
     },
     {
      "term": "無障礙 Accessibility",
      "text": "各種人都能用",
-     "mod": "M2"
+     "mod": "M2",
+     "en": "accessibility"
     },
     {
      "term": "事件 Event",
      "text": "使用者的一個動作",
-     "mod": "M2"
+     "mod": "M2",
+     "en": "event"
     },
     {
      "term": "狀態 State",
      "text": "畫面記住的值",
-     "mod": "M2"
+     "mod": "M2",
+     "en": "state"
     },
     {
      "term": "fetch",
      "text": "去要資料的動作",
-     "mod": "M2"
+     "mod": "M2",
+     "en": ""
     },
     {
      "term": "非同步 Async",
      "text": "等的時候先做別的",
-     "mod": "M2"
+     "mod": "M2",
+     "en": "async"
     },
     {
      "term": "骨架屏 Skeleton",
      "text": "載入時的灰色佔位",
-     "mod": "M2"
+     "mod": "M2",
+     "en": "skeleton"
     },
     {
      "term": "localStorage",
      "text": "存在這台裝置的小筆記",
-     "mod": "M2"
+     "mod": "M2",
+     "en": ""
     },
     {
      "term": "Cookie",
      "text": "自動帶給伺服器的通行證",
-     "mod": "M2"
+     "mod": "M2",
+     "en": ""
     },
     {
      "term": "DevTools",
      "text": "瀏覽器的檢查工具",
-     "mod": "M2"
+     "mod": "M2",
+     "en": ""
     },
     {
      "term": "後端 Backend",
      "text": "伺服器上的大腦",
-     "mod": "M3"
+     "mod": "M3",
+     "en": "backend"
     },
     {
      "term": "HTTP",
      "text": "一問一答的溝通規則",
-     "mod": "M3"
+     "mod": "M3",
+     "en": ""
     },
     {
      "term": "狀態碼",
      "text": "三位數的結果代號",
-     "mod": "M3"
+     "mod": "M3",
+     "en": "status code"
     },
     {
      "term": "API",
      "text": "系統給別人用的介面",
-     "mod": "M3"
+     "mod": "M3",
+     "en": ""
     },
     {
      "term": "端點 Endpoint",
      "text": "API 的一個功能",
-     "mod": "M3"
+     "mod": "M3",
+     "en": "endpoint"
     },
     {
      "term": "JSON",
      "text": "鍵和值的資料格式",
-     "mod": "M3"
+     "mod": "M3",
+     "en": ""
     },
     {
      "term": "API Key",
      "text": "使用 API 的鑰匙",
-     "mod": "M3"
+     "mod": "M3",
+     "en": "API key"
     },
     {
      "term": "資料庫 Database",
      "text": "共用的資料正本",
-     "mod": "M3"
+     "mod": "M3",
+     "en": "database"
     },
     {
      "term": "Schema",
      "text": "資料的欄位設計圖",
-     "mod": "M3"
+     "mod": "M3",
+     "en": ""
     },
     {
-     "term": "主鍵、外鍵",
-     "text": "身分證、指向別張表的手指",
-     "mod": "M3"
+     "term": "SQL",
+     "text": "跟表格資料庫講話的語言",
+     "mod": "M3",
+     "en": ""
+    },
+    {
+     "term": "主鍵",
+     "text": "每筆資料的身分證",
+     "mod": "M3",
+     "en": "primary key"
+    },
+    {
+     "term": "外鍵",
+     "text": "指向別張表的手指",
+     "mod": "M3",
+     "en": "foreign key"
     },
     {
      "term": "交易 Transaction",
      "text": "全部成功或全部不算",
-     "mod": "M3"
+     "mod": "M3",
+     "en": "transaction"
     },
     {
      "term": "索引 Index",
      "text": "查詢用的目錄",
-     "mod": "M3"
+     "mod": "M3",
+     "en": "index"
     },
     {
      "term": "NoSQL",
      "text": "每筆自訂形狀的資料庫",
-     "mod": "M3"
+     "mod": "M3",
+     "en": ""
     },
     {
      "term": "向量 Vector",
      "text": "代表意思的一串數字",
-     "mod": "M3"
+     "mod": "M3",
+     "en": "vector"
     },
     {
      "term": "RAG",
      "text": "先找資料再讓 AI 回答",
-     "mod": "M3"
+     "mod": "M3",
+     "en": ""
     },
     {
      "term": "物件儲存",
      "text": "放圖片影片的空間",
-     "mod": "M3"
+     "mod": "M3",
+     "en": "object storage"
     },
     {
      "term": "CDN",
      "text": "就近送檔案的網路",
-     "mod": "M3"
+     "mod": "M3",
+     "en": ""
     },
     {
      "term": "快取 Cache",
      "text": "先記著的抄本",
-     "mod": "M3"
+     "mod": "M3",
+     "en": "cache"
     },
     {
      "term": "日誌 Log",
      "text": "操作紀錄",
-     "mod": "M3"
+     "mod": "M3",
+     "en": "log"
     },
     {
      "term": "佇列 Queue",
      "text": "排隊區",
-     "mod": "M3"
+     "mod": "M3",
+     "en": "queue"
     },
     {
      "term": "Webhook",
      "text": "做完主動通知你",
-     "mod": "M3"
+     "mod": "M3",
+     "en": ""
     },
     {
      "term": "負載平衡",
      "text": "把請求分給多台機器",
-     "mod": "M3"
+     "mod": "M3",
+     "en": "load balancing"
     },
     {
      "term": "技術棧 Tech Stack",
      "text": "各層工具的組合",
-     "mod": "M4"
+     "mod": "M4",
+     "en": "tech stack"
     },
     {
      "term": "框架 Framework",
      "text": "寫好的骨架，照著填",
-     "mod": "M4"
+     "mod": "M4",
+     "en": "framework"
     },
     {
      "term": "TypeScript",
      "text": "有型別的 JavaScript",
-     "mod": "M4"
+     "mod": "M4",
+     "en": ""
     },
     {
      "term": "SDK",
      "text": "廠商給的工具包",
-     "mod": "M4"
+     "mod": "M4",
+     "en": ""
     },
     {
-     "term": "PaaS、BaaS",
-     "text": "代管程式、代管後端",
-     "mod": "M4"
+     "term": "PaaS",
+     "text": "代管程式的平台",
+     "mod": "M4",
+     "en": "PaaS"
+    },
+    {
+     "term": "BaaS",
+     "text": "代管後端的服務",
+     "mod": "M4",
+     "en": "BaaS"
     },
     {
      "term": "環境變數",
      "text": "程式外的設定值",
-     "mod": "M4"
+     "mod": "M4",
+     "en": "environment variable"
     },
     {
      "term": "Security Rules",
      "text": "Firebase 資料庫的權限規則",
-     "mod": "M5"
+     "mod": "M5",
+     "en": ""
     },
     {
      "term": "localhost",
      "text": "自己的電腦",
-     "mod": "M5"
+     "mod": "M5",
+     "en": ""
     },
     {
      "term": "Git",
      "text": "版本控制工具",
-     "mod": "M6"
+     "mod": "M6",
+     "en": ""
     },
     {
      "term": "commit",
      "text": "存一個版本",
-     "mod": "M6"
+     "mod": "M6",
+     "en": ""
     },
     {
      "term": "branch",
      "text": "分支",
-     "mod": "M6"
+     "mod": "M6",
+     "en": ""
     },
     {
      "term": "PR",
      "text": "合併前的審查",
-     "mod": "M6"
+     "mod": "M6",
+     "en": "pull request"
     },
     {
      "term": "worktree",
      "text": "另開資料夾做另一條分支",
-     "mod": "M6"
+     "mod": "M6",
+     "en": ""
     },
     {
      "term": "部署 Deploy",
      "text": "放上網路給人用",
-     "mod": "M6"
+     "mod": "M6",
+     "en": "deploy"
     },
     {
      "term": "CI／CD",
      "text": "自動測試、自動上線",
-     "mod": "M6"
+     "mod": "M6",
+     "en": "CI/CD"
     },
     {
      "term": "OAuth",
      "text": "第三方登入的標準流程",
-     "mod": "M6"
+     "mod": "M6",
+     "en": ""
     },
     {
-     "term": "2FA、Passkey",
-     "text": "多一道驗證、免密碼鑰匙",
-     "mod": "M6"
+     "term": "2FA",
+     "text": "多一道驗證",
+     "mod": "M6",
+     "en": "2FA"
+    },
+    {
+     "term": "Passkey",
+     "text": "免密碼的鑰匙",
+     "mod": "M6",
+     "en": "passkey"
     },
     {
      "term": "Sandbox",
      "text": "測試環境",
-     "mod": "M6"
+     "mod": "M6",
+     "en": "sandbox"
     },
     {
      "term": "對帳",
      "text": "拿金流紀錄比對訂單",
-     "mod": "M6"
+     "mod": "M6",
+     "en": "reconciliation"
     },
     {
      "term": "回歸 Regression",
      "text": "改 A 弄壞 B",
-     "mod": "M6"
+     "mod": "M6",
+     "en": "regression"
     },
     {
      "term": "冒煙測試",
      "text": "上線後快速走主要流程",
-     "mod": "M6"
+     "mod": "M6",
+     "en": "smoke test"
     },
     {
      "term": "回滾 Rollback",
      "text": "退回上一版程式",
-     "mod": "M6"
+     "mod": "M6",
+     "en": "rollback"
     },
     {
      "term": "HTTPS",
      "text": "加密的傳輸",
-     "mod": "M7"
+     "mod": "M7",
+     "en": ""
     },
     {
-     "term": "身分驗證、授權",
-     "text": "你是誰、能做什麼",
-     "mod": "M7"
+     "term": "身分驗證",
+     "text": "你是誰",
+     "mod": "M7",
+     "en": "authentication"
+    },
+    {
+     "term": "授權",
+     "text": "能做什麼",
+     "mod": "M7",
+     "en": "authorization"
     },
     {
      "term": "SQL 注入",
      "text": "輸入變成查詢指令",
-     "mod": "M7"
+     "mod": "M7",
+     "en": "SQL injection"
     },
     {
      "term": "XSS",
      "text": "別人的內容被瀏覽器執行",
-     "mod": "M7"
+     "mod": "M7",
+     "en": ""
     },
     {
      "term": "提示注入",
      "text": "藏在文件裡騙 AI 的指令",
-     "mod": "M7"
+     "mod": "M7",
+     "en": "prompt injection"
     },
     {
      "term": "限流 Rate Limiting",
      "text": "限制次數",
-     "mod": "M7"
+     "mod": "M7",
+     "en": "rate limit"
     },
     {
      "term": "DDoS",
      "text": "用大量請求癱瘓網站",
-     "mod": "M7"
+     "mod": "M7",
+     "en": ""
     },
     {
      "term": "撤銷 Revoke",
      "text": "讓金鑰作廢",
-     "mod": "M7"
+     "mod": "M7",
+     "en": "revoke"
     }
    ],
+   "deck": [
+    {
+     "k": "abstraction",
+     "w": "abstraction",
+     "ipa": "/æbˈstrækʃn/",
+     "a": "abstraction",
+     "full": "抽象：抽出重點",
+     "mem": "把細節收起來，只留要用的部分",
+     "zh": "抽象",
+     "text": "把細節收起來，只管上層",
+     "mods": [
+      "M1"
+     ]
+    },
+    {
+     "k": "prompt",
+     "w": "prompt",
+     "ipa": "/prɑːmpt/",
+     "a": "prompt",
+     "full": "提示、提詞",
+     "mem": "像舞台旁邊提詞的人，提醒 AI 要做什麼",
+     "zh": "",
+     "text": "",
+     "mods": [
+      "M1"
+     ]
+    },
+    {
+     "k": "framework",
+     "w": "framework",
+     "ipa": "/ˈfreɪmwɜːrk/",
+     "a": "framework",
+     "full": "frame 框＋work 工作：框架",
+     "mem": "別人搭好的骨架，你填內容",
+     "zh": "框架",
+     "text": "寫好的骨架，照著填",
+     "mods": [
+      "M1",
+      "M4"
+     ]
+    },
+    {
+     "k": "prototype",
+     "w": "prototype",
+     "ipa": "/ˈproʊtətaɪp/",
+     "a": "prototype",
+     "full": "原型",
+     "mem": "先做一個能看的樣子",
+     "zh": "",
+     "text": "",
+     "mods": [
+      "M1"
+     ]
+    },
+    {
+     "k": "deploy",
+     "w": "deploy",
+     "ipa": "/dɪˈplɔɪ/",
+     "a": "deploy",
+     "full": "部署、展開",
+     "mem": "把做好的東西放到網路上",
+     "zh": "部署",
+     "text": "放上網路給人用",
+     "mods": [
+      "M1",
+      "M6"
+     ]
+    },
+    {
+     "k": "html",
+     "w": "HTML",
+     "ipa": "H-T-M-L",
+     "a": "html",
+     "full": "HyperText Markup Language 超文本標記語言",
+     "mem": "用標記說明「這是什麼內容」",
+     "zh": "",
+     "text": "網頁骨架",
+     "mods": [
+      "M2"
+     ]
+    },
+    {
+     "k": "css",
+     "w": "CSS",
+     "ipa": "C-S-S",
+     "a": "css",
+     "full": "Cascading Style Sheets 階層式樣式表",
+     "mem": "像瀑布一層層往下套，後面或更具體的會蓋過前面",
+     "zh": "",
+     "text": "網頁外觀",
+     "mods": [
+      "M2"
+     ]
+    },
+    {
+     "k": "div",
+     "w": "div",
+     "ipa": "/dɪv/",
+     "a": "div",
+     "full": "division 分區",
+     "mem": "沒有外觀的透明盒子，用來分組",
+     "zh": "",
+     "text": "",
+     "mods": [
+      "M2"
+     ]
+    },
+    {
+     "k": "section",
+     "w": "section",
+     "ipa": "/ˈsekʃn/",
+     "a": "section",
+     "full": "區段",
+     "mem": "有主題的一大塊內容",
+     "zh": "",
+     "text": "",
+     "mods": [
+      "M2"
+     ]
+    },
+    {
+     "k": "span",
+     "w": "span",
+     "ipa": "/spæn/",
+     "a": "span",
+     "full": "跨距、一小段",
+     "mem": "框住一行裡的幾個字",
+     "zh": "",
+     "text": "",
+     "mods": [
+      "M2"
+     ]
+    },
+    {
+     "k": "button",
+     "w": "button",
+     "ipa": "/ˈbʌtn/",
+     "a": "button",
+     "full": "按鈕",
+     "mem": "會做事的按鈕，不要用圖片假裝",
+     "zh": "",
+     "text": "",
+     "mods": [
+      "M2"
+     ]
+    },
+    {
+     "k": "img",
+     "w": "img",
+     "ipa": "I-M-G",
+     "a": "img",
+     "full": "image 圖片",
+     "mem": "工程師常直接唸三個字母",
+     "zh": "",
+     "text": "",
+     "mods": [
+      "M2"
+     ]
+    },
+    {
+     "k": "container",
+     "w": "container",
+     "ipa": "/kənˈteɪnər/",
+     "a": "container",
+     "full": "容器",
+     "mem": "包住一整塊的外層，常說「外層那個 container」",
+     "zh": "",
+     "text": "",
+     "mods": [
+      "M2"
+     ]
+    },
+    {
+     "k": "class",
+     "w": "class",
+     "ipa": "/klæs/",
+     "a": "class",
+     "full": "類別、班級",
+     "mem": "同一班的同學共用一個班名",
+     "zh": "",
+     "text": "",
+     "mods": [
+      "M2"
+     ]
+    },
+    {
+     "k": "id",
+     "w": "id",
+     "ipa": "I-D",
+     "a": "id",
+     "full": "identifier 識別碼",
+     "mem": "像身分證，整頁唯一",
+     "zh": "",
+     "text": "",
+     "mods": [
+      "M2"
+     ]
+    },
+    {
+     "k": "href",
+     "w": "href",
+     "ipa": "H-ref",
+     "a": "href",
+     "full": "hypertext reference 超連結的目的地",
+     "mem": "寫在 a 標籤裡",
+     "zh": "",
+     "text": "",
+     "mods": [
+      "M2"
+     ]
+    },
+    {
+     "k": "src",
+     "w": "src",
+     "ipa": "S-R-C",
+     "a": "src",
+     "full": "source 來源",
+     "mem": "圖片放在哪裡",
+     "zh": "",
+     "text": "",
+     "mods": [
+      "M2"
+     ]
+    },
+    {
+     "k": "padding",
+     "w": "padding",
+     "ipa": "/ˈpædɪŋ/",
+     "a": "padding",
+     "full": "襯墊、填充物",
+     "mem": "像包裹裡的氣泡紙：內容和邊框之間",
+     "zh": "",
+     "text": "",
+     "mods": [
+      "M2"
+     ]
+    },
+    {
+     "k": "margin",
+     "w": "margin",
+     "ipa": "/ˈmɑːrdʒɪn/",
+     "a": "margin",
+     "full": "邊緣、頁邊空白",
+     "mem": "盒子外面，跟隔壁的距離",
+     "zh": "",
+     "text": "",
+     "mods": [
+      "M2"
+     ]
+    },
+    {
+     "k": "border",
+     "w": "border",
+     "ipa": "/ˈbɔːrdər/",
+     "a": "border",
+     "full": "邊界",
+     "mem": "盒子的外框線",
+     "zh": "",
+     "text": "",
+     "mods": [
+      "M2"
+     ]
+    },
+    {
+     "k": "component",
+     "w": "component",
+     "ipa": "/kəmˈpoʊnənt/",
+     "a": "component",
+     "full": "元件、組成零件",
+     "mem": "一包做好的積木",
+     "zh": "元件",
+     "text": "可重複使用的畫面積木",
+     "mods": [
+      "M2"
+     ]
+    },
+    {
+     "k": "event",
+     "w": "event",
+     "ipa": "/ɪˈvent/",
+     "a": "event",
+     "full": "事件",
+     "mem": "使用者做了一個動作",
+     "zh": "事件",
+     "text": "使用者的一個動作",
+     "mods": [
+      "M2"
+     ]
+    },
+    {
+     "k": "state",
+     "w": "state",
+     "ipa": "/steɪt/",
+     "a": "state",
+     "full": "狀態",
+     "mem": "畫面現在記住的值",
+     "zh": "狀態",
+     "text": "畫面記住的值",
+     "mods": [
+      "M2"
+     ]
+    },
+    {
+     "k": "fetch",
+     "w": "fetch",
+     "ipa": "/fetʃ/",
+     "a": "fetch",
+     "full": "去拿回來",
+     "mem": "去後端把資料要回來",
+     "zh": "",
+     "text": "去要資料的動作",
+     "mods": [
+      "M2"
+     ]
+    },
+    {
+     "k": "http",
+     "w": "HTTP",
+     "ipa": "H-T-T-P",
+     "a": "http",
+     "full": "HyperText Transfer Protocol 超文本傳輸協定",
+     "mem": "一問一答的規則",
+     "zh": "",
+     "text": "一問一答的溝通規則",
+     "mods": [
+      "M3"
+     ]
+    },
+    {
+     "k": "url",
+     "w": "URL",
+     "ipa": "U-R-L",
+     "a": "url",
+     "full": "Uniform Resource Locator 統一資源定位器",
+     "mem": "網路上的門牌地址",
+     "zh": "",
+     "text": "",
+     "mods": [
+      "M3"
+     ]
+    },
+    {
+     "k": "api",
+     "w": "API",
+     "ipa": "A-P-I",
+     "a": "api",
+     "full": "Application Programming Interface 應用程式介面",
+     "mem": "櫃檯和菜單",
+     "zh": "",
+     "text": "系統給別人用的介面",
+     "mods": [
+      "M3"
+     ]
+    },
+    {
+     "k": "endpoint",
+     "w": "endpoint",
+     "ipa": "/ˈendpɔɪnt/",
+     "a": "endpoint",
+     "full": "端點",
+     "mem": "菜單上的一道菜",
+     "zh": "端點",
+     "text": "API 的一個功能",
+     "mods": [
+      "M3"
+     ]
+    },
+    {
+     "k": "json",
+     "w": "JSON",
+     "ipa": "/ˈdʒeɪsən/",
+     "a": "json",
+     "full": "JavaScript Object Notation",
+     "mem": "一行一個「鍵: 值」的資料，唸起來像 Jason",
+     "zh": "",
+     "text": "鍵和值的資料格式",
+     "mods": [
+      "M3"
+     ]
+    },
+    {
+     "k": "schema",
+     "w": "schema",
+     "ipa": "/ˈskiːmə/",
+     "a": "schema",
+     "full": "綱要、藍圖",
+     "mem": "先定好資料長什麼樣",
+     "zh": "",
+     "text": "資料的欄位設計圖",
+     "mods": [
+      "M3"
+     ]
+    },
+    {
+     "k": "query",
+     "w": "query",
+     "ipa": "/ˈkwɪri/",
+     "a": "query",
+     "full": "查詢、詢問",
+     "mem": "問資料庫一個問題",
+     "zh": "",
+     "text": "",
+     "mods": [
+      "M3"
+     ]
+    },
+    {
+     "k": "cache",
+     "w": "cache",
+     "ipa": "/kæʃ/",
+     "a": "cache",
+     "full": "藏起來備用",
+     "mem": "唸法跟 cash 一樣，先放手邊",
+     "zh": "快取",
+     "text": "先記著的抄本",
+     "mods": [
+      "M3"
+     ]
+    },
+    {
+     "k": "queue",
+     "w": "queue",
+     "ipa": "/kjuː/",
+     "a": "queue",
+     "full": "排隊",
+     "mem": "唸法就是字母 Q",
+     "zh": "佇列",
+     "text": "排隊區",
+     "mods": [
+      "M3"
+     ]
+    },
+    {
+     "k": "webhook",
+     "w": "webhook",
+     "ipa": "/ˈwebhʊk/",
+     "a": "webhook",
+     "full": "網路鉤子",
+     "mem": "做完會主動通知你",
+     "zh": "",
+     "text": "做完主動通知你",
+     "mods": [
+      "M3"
+     ]
+    },
+    {
+     "k": "log",
+     "w": "log",
+     "ipa": "/lɔːɡ/",
+     "a": "log",
+     "full": "航海日誌",
+     "mem": "誰、何時、做了什麼",
+     "zh": "日誌",
+     "text": "操作紀錄",
+     "mods": [
+      "M3"
+     ]
+    },
+    {
+     "k": "validate",
+     "w": "validate",
+     "ipa": "/ˈvælɪdeɪt/",
+     "a": "validate",
+     "full": "驗證",
+     "mem": "檢查資料合不合格",
+     "zh": "",
+     "text": "",
+     "mods": [
+      "M3"
+     ]
+    },
+    {
+     "k": "stack",
+     "w": "stack",
+     "ipa": "/stæk/",
+     "a": "stack",
+     "full": "一疊",
+     "mem": "技術棧：一層層疊起來的工具",
+     "zh": "",
+     "text": "",
+     "mods": [
+      "M4"
+     ]
+    },
+    {
+     "k": "hosting",
+     "w": "hosting",
+     "ipa": "/ˈhoʊstɪŋ/",
+     "a": "hosting",
+     "full": "主辦、代管",
+     "mem": "程式借住的地方",
+     "zh": "",
+     "text": "",
+     "mods": [
+      "M4"
+     ]
+    },
+    {
+     "k": "domain",
+     "w": "domain",
+     "ipa": "/doʊˈmeɪn/",
+     "a": "domain",
+     "full": "領域、網域",
+     "mem": "好記的網站名字",
+     "zh": "",
+     "text": "",
+     "mods": [
+      "M4"
+     ]
+    },
+    {
+     "k": "sdk",
+     "w": "SDK",
+     "ipa": "S-D-K",
+     "a": "sdk",
+     "full": "Software Development Kit 軟體開發套件",
+     "mem": "廠商附的工具包",
+     "zh": "",
+     "text": "廠商給的工具包",
+     "mods": [
+      "M4"
+     ]
+    },
+    {
+     "k": "environment variable",
+     "w": "environment variable",
+     "ipa": "/ɪnˈvaɪrənmənt ˈveriəbəl/",
+     "a": "environment-variable",
+     "full": "環境變數",
+     "mem": "程式外面的設定，常放金鑰",
+     "zh": "環境變數",
+     "text": "程式外的設定值",
+     "mods": [
+      "M4"
+     ]
+    },
+    {
+     "k": "typescript",
+     "w": "TypeScript",
+     "ipa": "/ˈtaɪpskrɪpt/",
+     "a": "typescript",
+     "full": "type 型別＋script",
+     "mem": "有規格的 JavaScript",
+     "zh": "",
+     "text": "有型別的 JavaScript",
+     "mods": [
+      "M4"
+     ]
+    },
+    {
+     "k": "scale",
+     "w": "scale",
+     "ipa": "/skeɪl/",
+     "a": "scale",
+     "full": "規模、擴大",
+     "mem": "人變多也撐得住",
+     "zh": "",
+     "text": "",
+     "mods": [
+      "M4"
+     ]
+    },
+    {
+     "k": "repository",
+     "w": "repository",
+     "ipa": "/rɪˈpɑːzətɔːri/",
+     "a": "repository",
+     "full": "倉庫，簡稱 repo",
+     "mem": "放程式和歷史的地方",
+     "zh": "",
+     "text": "",
+     "mods": [
+      "M5"
+     ]
+    },
+    {
+     "k": "localhost",
+     "w": "localhost",
+     "ipa": "/ˈloʊkəlhoʊst/",
+     "a": "localhost",
+     "full": "local 本地＋host 主機",
+     "mem": "自己的電腦",
+     "zh": "",
+     "text": "自己的電腦",
+     "mods": [
+      "M5"
+     ]
+    },
+    {
+     "k": "mvp",
+     "w": "MVP",
+     "ipa": "M-V-P",
+     "a": "mvp",
+     "full": "Minimum Viable Product 最小可用產品",
+     "mem": "最短的一條路先走通",
+     "zh": "",
+     "text": "最小可用版",
+     "mods": [
+      "M5"
+     ]
+    },
+    {
+     "k": "authentication",
+     "w": "authentication",
+     "ipa": "/ɔːˌθentɪˈkeɪʃn/",
+     "a": "authentication",
+     "full": "身分驗證",
+     "mem": "你是誰",
+     "zh": "身分驗證",
+     "text": "你是誰",
+     "mods": [
+      "M5",
+      "M7"
+     ]
+    },
+    {
+     "k": "subscription",
+     "w": "subscription",
+     "ipa": "/səbˈskrɪpʃn/",
+     "a": "subscription",
+     "full": "訂閱",
+     "mem": "每期自動扣款",
+     "zh": "",
+     "text": "",
+     "mods": [
+      "M5"
+     ]
+    },
+    {
+     "k": "transcript",
+     "w": "transcript",
+     "ipa": "/ˈtrænskrɪpt/",
+     "a": "transcript",
+     "full": "逐字稿",
+     "mem": "把說的話寫下來",
+     "zh": "",
+     "text": "",
+     "mods": [
+      "M5"
+     ]
+    },
+    {
+     "k": "commit",
+     "w": "commit",
+     "ipa": "/kəˈmɪt/",
+     "a": "commit",
+     "full": "承諾、確定交出",
+     "mem": "存一個版本，附一句說明",
+     "zh": "",
+     "text": "存一個版本",
+     "mods": [
+      "M6"
+     ]
+    },
+    {
+     "k": "branch",
+     "w": "branch",
+     "ipa": "/bræntʃ/",
+     "a": "branch",
+     "full": "樹枝",
+     "mem": "岔出去做事，不影響主幹",
+     "zh": "",
+     "text": "分支",
+     "mods": [
+      "M6"
+     ]
+    },
+    {
+     "k": "merge",
+     "w": "merge",
+     "ipa": "/mɜːrdʒ/",
+     "a": "merge",
+     "full": "合併",
+     "mem": "把樹枝併回主幹",
+     "zh": "",
+     "text": "",
+     "mods": [
+      "M6"
+     ]
+    },
+    {
+     "k": "conflict",
+     "w": "conflict",
+     "ipa": "/ˈkɑːnflɪkt/",
+     "a": "conflict",
+     "full": "衝突",
+     "mem": "兩邊改到同一行，要人決定",
+     "zh": "",
+     "text": "",
+     "mods": [
+      "M6"
+     ]
+    },
+    {
+     "k": "pull request",
+     "w": "pull request",
+     "ipa": "/pʊl rɪˈkwest/",
+     "a": "pull-request",
+     "full": "請求拉進來",
+     "mem": "請人看過再合併，簡稱 PR",
+     "zh": "",
+     "text": "合併前的審查",
+     "mods": [
+      "M6"
+     ]
+    },
+    {
+     "k": "production",
+     "w": "production",
+     "ipa": "/prəˈdʌkʃn/",
+     "a": "production",
+     "full": "正式環境",
+     "mem": "真的客人在用的地方",
+     "zh": "",
+     "text": "",
+     "mods": [
+      "M6"
+     ]
+    },
+    {
+     "k": "authorization",
+     "w": "authorization",
+     "ipa": "/ˌɔːθərəˈzeɪʃn/",
+     "a": "authorization",
+     "full": "授權",
+     "mem": "能做什麼",
+     "zh": "授權",
+     "text": "能做什麼",
+     "mods": [
+      "M6",
+      "M7"
+     ]
+    },
+    {
+     "k": "oauth",
+     "w": "OAuth",
+     "ipa": "/ˈoʊ ɔːθ/",
+     "a": "oauth",
+     "full": "open 開放＋authorization 授權",
+     "mem": "借用 Google 等帳號登入的流程",
+     "zh": "",
+     "text": "第三方登入的標準流程",
+     "mods": [
+      "M6"
+     ]
+    },
+    {
+     "k": "sandbox",
+     "w": "sandbox",
+     "ipa": "/ˈsændbɑːks/",
+     "a": "sandbox",
+     "full": "沙盒",
+     "mem": "玩壞也沒關係的測試區",
+     "zh": "",
+     "text": "測試環境",
+     "mods": [
+      "M6"
+     ]
+    },
+    {
+     "k": "regression",
+     "w": "regression",
+     "ipa": "/rɪˈɡreʃn/",
+     "a": "regression",
+     "full": "倒退",
+     "mem": "改了這裡，弄壞那裡",
+     "zh": "回歸",
+     "text": "改 A 弄壞 B",
+     "mods": [
+      "M6"
+     ]
+    },
+    {
+     "k": "rollback",
+     "w": "rollback",
+     "ipa": "/ˈroʊlbæk/",
+     "a": "rollback",
+     "full": "捲回去",
+     "mem": "退回上一版",
+     "zh": "回滾",
+     "text": "退回上一版程式",
+     "mods": [
+      "M6"
+     ]
+    },
+    {
+     "k": "secret",
+     "w": "secret",
+     "ipa": "/ˈsiːkrət/",
+     "a": "secret",
+     "full": "秘密",
+     "mem": "拿到就能做事的值",
+     "zh": "",
+     "text": "",
+     "mods": [
+      "M7"
+     ]
+    },
+    {
+     "k": "token",
+     "w": "token",
+     "ipa": "/ˈtoʊkən/",
+     "a": "token",
+     "full": "代幣、憑證",
+     "mem": "證明你登入過的票",
+     "zh": "",
+     "text": "",
+     "mods": [
+      "M7"
+     ]
+    },
+    {
+     "k": "encryption",
+     "w": "encryption",
+     "ipa": "/ɪnˈkrɪpʃn/",
+     "a": "encryption",
+     "full": "加密",
+     "mem": "沒有鑰匙就看不懂",
+     "zh": "",
+     "text": "",
+     "mods": [
+      "M7"
+     ]
+    },
+    {
+     "k": "injection",
+     "w": "injection",
+     "ipa": "/ɪnˈdʒekʃn/",
+     "a": "injection",
+     "full": "注射、注入",
+     "mem": "把指令混進資料裡",
+     "zh": "",
+     "text": "",
+     "mods": [
+      "M7"
+     ]
+    },
+    {
+     "k": "xss",
+     "w": "XSS",
+     "ipa": "X-S-S",
+     "a": "xss",
+     "full": "Cross-Site Scripting 跨站指令碼",
+     "mem": "別人寫的內容在你的瀏覽器執行",
+     "zh": "",
+     "text": "別人的內容被瀏覽器執行",
+     "mods": [
+      "M7"
+     ]
+    },
+    {
+     "k": "rate limit",
+     "w": "rate limit",
+     "ipa": "/reɪt ˈlɪmɪt/",
+     "a": "rate-limit",
+     "full": "速率上限",
+     "mem": "一段時間只能幾次",
+     "zh": "限流",
+     "text": "限制次數",
+     "mods": [
+      "M7"
+     ]
+    },
+    {
+     "k": "revoke",
+     "w": "revoke",
+     "ipa": "/rɪˈvoʊk/",
+     "a": "revoke",
+     "full": "撤銷",
+     "mem": "讓金鑰作廢",
+     "zh": "撤銷",
+     "text": "讓金鑰作廢",
+     "mods": [
+      "M7"
+     ]
+    },
+    {
+     "k": "incident",
+     "w": "incident",
+     "ipa": "/ˈɪnsɪdənt/",
+     "a": "incident",
+     "full": "事件、事故",
+     "mem": "出事了，照步驟處理",
+     "zh": "",
+     "text": "",
+     "mods": [
+      "M7"
+     ]
+    },
+    {
+     "k": "vibe coding",
+     "w": "Vibe Coding",
+     "ipa": "/ˈvaɪb ˌkoʊdɪŋ/",
+     "a": "vibe-coding",
+     "full": "",
+     "mem": "",
+     "zh": "",
+     "text": "用對話請 AI 寫程式",
+     "mods": [
+      "M1"
+     ]
+    },
+    {
+     "k": "frontend",
+     "w": "frontend",
+     "ipa": "/ˈfrʌntend/",
+     "a": "frontend",
+     "full": "",
+     "mem": "",
+     "zh": "前端",
+     "text": "使用者看到、摸到的部分",
+     "mods": [
+      "M2"
+     ]
+    },
+    {
+     "k": "dom",
+     "w": "DOM",
+     "ipa": "/dɑːm/",
+     "a": "dom",
+     "full": "",
+     "mem": "",
+     "zh": "",
+     "text": "瀏覽器眼中的網頁樹",
+     "mods": [
+      "M2"
+     ]
+    },
+    {
+     "k": "javascript",
+     "w": "JavaScript",
+     "ipa": "/ˈdʒɑːvəskrɪpt/",
+     "a": "javascript",
+     "full": "",
+     "mem": "",
+     "zh": "",
+     "text": "網頁互動",
+     "mods": [
+      "M2"
+     ]
+    },
+    {
+     "k": "rwd",
+     "w": "RWD",
+     "ipa": "R-W-D",
+     "a": "rwd",
+     "full": "",
+     "mem": "",
+     "zh": "",
+     "text": "同一頁適應不同螢幕",
+     "mods": [
+      "M2"
+     ]
+    },
+    {
+     "k": "accessibility",
+     "w": "accessibility",
+     "ipa": "/əkˌsesəˈbɪləti/",
+     "a": "accessibility",
+     "full": "",
+     "mem": "",
+     "zh": "無障礙",
+     "text": "各種人都能用",
+     "mods": [
+      "M2"
+     ]
+    },
+    {
+     "k": "async",
+     "w": "async",
+     "ipa": "/ˈeɪsɪŋk/",
+     "a": "async",
+     "full": "",
+     "mem": "",
+     "zh": "非同步",
+     "text": "等的時候先做別的",
+     "mods": [
+      "M2"
+     ]
+    },
+    {
+     "k": "skeleton",
+     "w": "skeleton",
+     "ipa": "/ˈskelətən/",
+     "a": "skeleton",
+     "full": "",
+     "mem": "",
+     "zh": "骨架屏",
+     "text": "載入時的灰色佔位",
+     "mods": [
+      "M2"
+     ]
+    },
+    {
+     "k": "localstorage",
+     "w": "localStorage",
+     "ipa": "/ˈloʊkəl ˌstɔːrɪdʒ/",
+     "a": "localstorage",
+     "full": "",
+     "mem": "",
+     "zh": "",
+     "text": "存在這台裝置的小筆記",
+     "mods": [
+      "M2"
+     ]
+    },
+    {
+     "k": "cookie",
+     "w": "Cookie",
+     "ipa": "/ˈkʊki/",
+     "a": "cookie",
+     "full": "",
+     "mem": "",
+     "zh": "",
+     "text": "自動帶給伺服器的通行證",
+     "mods": [
+      "M2"
+     ]
+    },
+    {
+     "k": "devtools",
+     "w": "DevTools",
+     "ipa": "/ˈdev tuːlz/",
+     "a": "devtools",
+     "full": "",
+     "mem": "",
+     "zh": "",
+     "text": "瀏覽器的檢查工具",
+     "mods": [
+      "M2"
+     ]
+    },
+    {
+     "k": "backend",
+     "w": "backend",
+     "ipa": "/ˈbækend/",
+     "a": "backend",
+     "full": "",
+     "mem": "",
+     "zh": "後端",
+     "text": "伺服器上的大腦",
+     "mods": [
+      "M3"
+     ]
+    },
+    {
+     "k": "status code",
+     "w": "status code",
+     "ipa": "/ˈsteɪtəs koʊd/",
+     "a": "status-code",
+     "full": "",
+     "mem": "",
+     "zh": "狀態碼",
+     "text": "三位數的結果代號",
+     "mods": [
+      "M3"
+     ]
+    },
+    {
+     "k": "api key",
+     "w": "API key",
+     "ipa": "/ˌeɪ piː ˈaɪ kiː/",
+     "a": "api-key",
+     "full": "",
+     "mem": "",
+     "zh": "",
+     "text": "使用 API 的鑰匙",
+     "mods": [
+      "M3"
+     ]
+    },
+    {
+     "k": "database",
+     "w": "database",
+     "ipa": "/ˈdeɪtəbeɪs/",
+     "a": "database",
+     "full": "",
+     "mem": "",
+     "zh": "資料庫",
+     "text": "共用的資料正本",
+     "mods": [
+      "M3"
+     ]
+    },
+    {
+     "k": "sql",
+     "w": "SQL",
+     "ipa": "/ˈsiːkwəl/",
+     "a": "sql",
+     "full": "",
+     "mem": "",
+     "zh": "",
+     "text": "跟表格資料庫講話的語言",
+     "mods": [
+      "M3"
+     ]
+    },
+    {
+     "k": "primary key",
+     "w": "primary key",
+     "ipa": "/ˈpraɪmeri kiː/",
+     "a": "primary-key",
+     "full": "",
+     "mem": "",
+     "zh": "主鍵",
+     "text": "每筆資料的身分證",
+     "mods": [
+      "M3"
+     ]
+    },
+    {
+     "k": "foreign key",
+     "w": "foreign key",
+     "ipa": "/ˈfɔːrən kiː/",
+     "a": "foreign-key",
+     "full": "",
+     "mem": "",
+     "zh": "外鍵",
+     "text": "指向別張表的手指",
+     "mods": [
+      "M3"
+     ]
+    },
+    {
+     "k": "transaction",
+     "w": "transaction",
+     "ipa": "/trænˈzækʃən/",
+     "a": "transaction",
+     "full": "",
+     "mem": "",
+     "zh": "交易",
+     "text": "全部成功或全部不算",
+     "mods": [
+      "M3"
+     ]
+    },
+    {
+     "k": "index",
+     "w": "index",
+     "ipa": "/ˈɪndeks/",
+     "a": "index",
+     "full": "",
+     "mem": "",
+     "zh": "索引",
+     "text": "查詢用的目錄",
+     "mods": [
+      "M3"
+     ]
+    },
+    {
+     "k": "nosql",
+     "w": "NoSQL",
+     "ipa": "/ˌnoʊ ˈsiːkwəl/",
+     "a": "nosql",
+     "full": "",
+     "mem": "",
+     "zh": "",
+     "text": "每筆自訂形狀的資料庫",
+     "mods": [
+      "M3"
+     ]
+    },
+    {
+     "k": "vector",
+     "w": "vector",
+     "ipa": "/ˈvektər/",
+     "a": "vector",
+     "full": "",
+     "mem": "",
+     "zh": "向量",
+     "text": "代表意思的一串數字",
+     "mods": [
+      "M3"
+     ]
+    },
+    {
+     "k": "rag",
+     "w": "RAG",
+     "ipa": "/ræɡ/",
+     "a": "rag",
+     "full": "",
+     "mem": "",
+     "zh": "",
+     "text": "先找資料再讓 AI 回答",
+     "mods": [
+      "M3"
+     ]
+    },
+    {
+     "k": "object storage",
+     "w": "object storage",
+     "ipa": "/ˈɑːbdʒekt ˌstɔːrɪdʒ/",
+     "a": "object-storage",
+     "full": "",
+     "mem": "",
+     "zh": "物件儲存",
+     "text": "放圖片影片的空間",
+     "mods": [
+      "M3"
+     ]
+    },
+    {
+     "k": "cdn",
+     "w": "CDN",
+     "ipa": "C-D-N",
+     "a": "cdn",
+     "full": "",
+     "mem": "",
+     "zh": "",
+     "text": "就近送檔案的網路",
+     "mods": [
+      "M3"
+     ]
+    },
+    {
+     "k": "load balancing",
+     "w": "load balancing",
+     "ipa": "/ˈloʊd ˌbælənsɪŋ/",
+     "a": "load-balancing",
+     "full": "",
+     "mem": "",
+     "zh": "負載平衡",
+     "text": "把請求分給多台機器",
+     "mods": [
+      "M3"
+     ]
+    },
+    {
+     "k": "tech stack",
+     "w": "tech stack",
+     "ipa": "/ˈtek stæk/",
+     "a": "tech-stack",
+     "full": "",
+     "mem": "",
+     "zh": "技術棧",
+     "text": "各層工具的組合",
+     "mods": [
+      "M4"
+     ]
+    },
+    {
+     "k": "paas",
+     "w": "PaaS",
+     "ipa": "/pæs/",
+     "a": "paas",
+     "full": "",
+     "mem": "",
+     "zh": "",
+     "text": "代管程式的平台",
+     "mods": [
+      "M4"
+     ]
+    },
+    {
+     "k": "baas",
+     "w": "BaaS",
+     "ipa": "/bæs/",
+     "a": "baas",
+     "full": "",
+     "mem": "",
+     "zh": "",
+     "text": "代管後端的服務",
+     "mods": [
+      "M4"
+     ]
+    },
+    {
+     "k": "security rules",
+     "w": "Security Rules",
+     "ipa": "/səˈkjʊrəti ruːlz/",
+     "a": "security-rules",
+     "full": "",
+     "mem": "",
+     "zh": "",
+     "text": "Firebase 資料庫的權限規則",
+     "mods": [
+      "M5"
+     ]
+    },
+    {
+     "k": "git",
+     "w": "Git",
+     "ipa": "/ɡɪt/",
+     "a": "git",
+     "full": "",
+     "mem": "",
+     "zh": "",
+     "text": "版本控制工具",
+     "mods": [
+      "M6"
+     ]
+    },
+    {
+     "k": "worktree",
+     "w": "worktree",
+     "ipa": "/ˈwɜːrktriː/",
+     "a": "worktree",
+     "full": "",
+     "mem": "",
+     "zh": "",
+     "text": "另開資料夾做另一條分支",
+     "mods": [
+      "M6"
+     ]
+    },
+    {
+     "k": "ci/cd",
+     "w": "CI/CD",
+     "ipa": "C-I-C-D",
+     "a": "ci-cd",
+     "full": "",
+     "mem": "",
+     "zh": "CI／",
+     "text": "自動測試、自動上線",
+     "mods": [
+      "M6"
+     ]
+    },
+    {
+     "k": "2fa",
+     "w": "2FA",
+     "ipa": "two-F-A",
+     "a": "2fa",
+     "full": "",
+     "mem": "",
+     "zh": "2",
+     "text": "多一道驗證",
+     "mods": [
+      "M6"
+     ]
+    },
+    {
+     "k": "passkey",
+     "w": "passkey",
+     "ipa": "/ˈpæskiː/",
+     "a": "passkey",
+     "full": "",
+     "mem": "",
+     "zh": "",
+     "text": "免密碼的鑰匙",
+     "mods": [
+      "M6"
+     ]
+    },
+    {
+     "k": "reconciliation",
+     "w": "reconciliation",
+     "ipa": "/ˌrekənˌsɪliˈeɪʃən/",
+     "a": "reconciliation",
+     "full": "",
+     "mem": "",
+     "zh": "對帳",
+     "text": "拿金流紀錄比對訂單",
+     "mods": [
+      "M6"
+     ]
+    },
+    {
+     "k": "smoke test",
+     "w": "smoke test",
+     "ipa": "/ˈsmoʊk test/",
+     "a": "smoke-test",
+     "full": "",
+     "mem": "",
+     "zh": "冒煙測試",
+     "text": "上線後快速走主要流程",
+     "mods": [
+      "M6"
+     ]
+    },
+    {
+     "k": "https",
+     "w": "HTTPS",
+     "ipa": "H-T-T-P-S",
+     "a": "https",
+     "full": "",
+     "mem": "",
+     "zh": "",
+     "text": "加密的傳輸",
+     "mods": [
+      "M7"
+     ]
+    },
+    {
+     "k": "sql injection",
+     "w": "SQL injection",
+     "ipa": "/ˈsiːkwəl ɪnˌdʒekʃən/",
+     "a": "sql-injection",
+     "full": "",
+     "mem": "",
+     "zh": "SQL 注入",
+     "text": "輸入變成查詢指令",
+     "mods": [
+      "M7"
+     ]
+    },
+    {
+     "k": "prompt injection",
+     "w": "prompt injection",
+     "ipa": "/ˈprɑːmpt ɪnˌdʒekʃən/",
+     "a": "prompt-injection",
+     "full": "",
+     "mem": "",
+     "zh": "提示注入",
+     "text": "藏在文件裡騙 AI 的指令",
+     "mods": [
+      "M7"
+     ]
+    },
+    {
+     "k": "ddos",
+     "w": "DDoS",
+     "ipa": "/ˈdiː dɔːs/",
+     "a": "ddos",
+     "full": "",
+     "mem": "",
+     "zh": "",
+     "text": "用大量請求癱瘓網站",
+     "mods": [
+      "M7"
+     ]
+    }
+   ],
+   "cursor": "2-5",
    "notes": [
     {
      "id": "2026-11-30_App載入小提示：設計原則與15句文案",
@@ -2295,6 +3863,11 @@ window.ATLAS_DATA = {
   }
  ],
  "changes": [
+  {
+   "v": "v2.17",
+   "date": "2026-11-30",
+   "text": "學習專欄明亮版（只有學習頁；米白、明亮紫 #7c3aed、完成綠）；分頁改成總覽、課程、單字卡、我的筆記、指令庫（手機：繼續學、課程、單字卡、更多）；首屏「繼續學」與 48 講進度（原稿「學到」＋裝置勾選）；單字卡 109 張（單字與名詞合併、篩選、搜尋、翻卡自測、熟悉度與備份）；發音改用 AI 產生的美式女聲音檔，移除瀏覽器唸音；上傳時一起核對音檔"
+  },
   {
    "v": "v2.16",
    "date": "2026-11-30",
@@ -4156,7 +5729,7 @@ window.ATLAS_DATA = {
       '<div class="doors">' +
         '<a class="door door-card" href="#/cards"><span class="num">01</span><h3>小卡</h3><p>可重複使用的方法：一句話用途＋可複製提示詞。</p></a>' +
         '<a class="door" href="#/logs"><span class="num">02</span><h3>筆記</h3><p>真實做過的 AI 工作：做什麼、怎麼做、學到什麼。</p></a>' +
-        (COURSES.length ? '<a class="door" href="#/learn"><span class="num">03</span><h3>學習</h3><p>課程學習筆記：一個模組一頁，重點、圖解、指令。</p></a>' : '') +
+        (COURSES.length ? '<a class="door" href="#/learn"><span class="num">03</span><h3>學習</h3><p>課程學習筆記：一個模組一頁，重點、圖解、單字卡。</p></a>' : '') +
         '<a class="door" href="' + CLAUDE_URL + '" target="_blank" rel="noopener"><span class="num">' + (COURSES.length ? '04' : '03') + '</span><h3>開啟 Claude ↗</h3><p>複製小卡上的提示詞，再開啟 Claude 貼上使用。</p></a>' +
       '</div>' +
       '<div class="hero hero-end"><div>' +
@@ -4621,10 +6194,75 @@ window.ATLAS_DATA = {
   function learnDone() { try { return JSON.parse(localStorage.getItem('at-learn-done') || '[]'); } catch (x) { return []; } }
   function unitKey(c, m, u) { return c.id + '/' + m.id + '/' + (u.num || u.title); }
   function lessonsOf(m) { return m.units.filter(function (u) { return u.num; }); }
+  // 進度（v2.17）：原稿 00_總覽.md 的「學到: 2-5」之前都算學完；這台裝置的勾選可以再調整
+  function lessonList(c) { var a = []; c.modules.forEach(function (m) { lessonsOf(m).forEach(function (u) { a.push({ m: m, u: u, key: unitKey(c, m, u) }); }); }); return a; }
+  function baseDone(c) { if (!c._base) { c._base = {}; var l = lessonList(c), at = -1; l.forEach(function (x, i) { if (x.u.num === c.cursor) at = i; }); for (var i = 0; i < at; i++) c._base[l[i].key] = 1; } return c._base; }
+  function isDone(c, key) { return learnDone().indexOf(key) >= 0 || (!!baseDone(c)[key] && store('at-learn-undone').indexOf(key) < 0); }
+  function currentLesson(c) { return lessonList(c).filter(function (x) { return !isDone(c, x.key); })[0]; }
+  function stageOf(c, m) { var l = lessonsOf(m), cu = currentLesson(c), p = progressOf(c, [m]); return !l.length ? ['', '⏳ ' + (m.status || '尚未開放')] : p.n === p.total ? ['d', '✅ 學完 ' + p.total + ' 講'] : cu && cu.m === m ? ['n', '🔄 學到 ' + cu.u.num] : p.n ? ['', '✅ ' + p.n + '／' + p.total + ' 講'] : ['', '⏳ 預習 ' + p.total + ' 講']; }
+  // 發音：site/audio 的美式女聲音檔
+  var wordAudio = null, slowSay = false;
+  function playWord(b) {
+    if (wordAudio) { wordAudio.pause(); wordAudio.onended = wordAudio.onerror = null; }
+    document.querySelectorAll('.w-say.on').forEach(function (x) { x.classList.remove('on'); });
+    var a = wordAudio = new Audio('audio/' + b.dataset.au + '.mp3'); a.preservesPitch = true; a.playbackRate = slowSay ? .75 : 1; b.classList.add('on');
+    var off = function () { b.classList.remove('on'); };
+    a.onended = off; a.onerror = function () { off(); toast('⚠️ 音檔載入失敗，請到公開網站聽，或檢查網路'); };
+    a.play().catch(function (e) { off(); if (e.name === 'NotAllowedError') toast('⚠️ 瀏覽器擋下播放，請再按一次'); });
+  }
+  // 單字卡
+  var cardUI = { scope: 'now', know: '', q: '', quiz: false, at: 0, seed: 1 };
+  function cardState() { try { return JSON.parse(localStorage.getItem('at-cards') || '{}') || {}; } catch (x) { return {}; } }
+  function saveCards(s) { try { localStorage.setItem('at-cards', JSON.stringify(s)); return true; } catch (x) { toast('⚠️ 這個瀏覽器不能儲存熟悉度'); return false; } }
+  function keepY(focus) { var y = window.scrollY; render(); window.scrollTo(0, y); var f = focus && app.querySelector(focus); if (f) f.focus({ preventScroll: true }); }
+  var KNOW = { ok: '會了', no: '不熟', later: '稍後' };
+  function deckFilter(c) {
+    var cu = currentLesson(c), mods = c.modules.map(function (m) { return m.id; }), upto = cu ? mods.indexOf(cu.m.id) : mods.length - 1, st = cardState(), q = cardUI.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    return (c.deck || []).filter(function (x) {
+      var at = x.mods.map(function (m) { return mods.indexOf(m); });
+      if (cardUI.scope === 'now' ? !at.some(function (i) { return i >= 0 && i <= upto; }) : cardUI.scope && x.mods.indexOf(cardUI.scope) < 0) return false;
+      if (cardUI.know && (cardUI.know === 'new' ? st[x.k] : st[x.k] !== cardUI.know)) return false;
+      var s = [x.w, x.zh, x.full, x.mem, x.text].join(' ').toLowerCase();
+      return q.every(function (w) { return s.indexOf(w) >= 0; });
+    });
+  }
+  function wordCard(c, x, o) {
+    var st = cardState()[x.k], base = '#/learn/' + enc(c.id) + '/', say = x.a ? '<button type="button" class="w-say" data-au="' + esc(x.a) + '" aria-label="唸 ' + esc(x.w) + '">▶ 唸</button>' : '';
+    var back = (x.zh ? '<p class="k-zh">' + esc(x.zh) + '</p>' : '') + (x.full ? '<p><strong>' + esc(x.full) + '</strong></p>' : '') + (x.text ? '<p>' + esc(x.text) + '</p>' : '') + (x.mem && x.mem !== x.text ? '<p class="k-mem">' + esc(x.mem) + '</p>' : '');
+    return '<article class="kcard' + (o && o.big ? ' big' : '') + (st ? ' k-' + st : '') + '"><div class="k-top"><b' + (/[A-Za-z]/.test(x.w) ? ' lang="en"' : '') + '>' + esc(x.w) + '</b>' + (x.ipa ? '<span class="w-ipa">' + esc(x.ipa) + '</span>' : '') + '</div>' +
+      '<div class="k-row">' + say + '<button type="button" class="k-flip" data-word aria-expanded="false">看意思</button><div class="w-back k-back" hidden>' + back + '<p class="k-mods">' + x.mods.filter(Boolean).map(function (m) { return '<a href="' + base + esc(m) + '">' + esc(m) + '</a>'; }).join('') + '</p></div></div>' +
+      '<div class="k-know" role="group" aria-label="' + esc(x.w) + ' 的熟悉度">' + ['ok', 'no', 'later'].map(function (k) { return '<button type="button" data-cardset="' + k + '" data-cardkey="' + esc(x.k) + '"' + (o && o.big ? ' data-next="1"' : '') + ' aria-pressed="' + (st === k) + '">' + KNOW[k] + '</button>'; }).join('') + '</div></article>';
+  }
+  function cardsPage(c) {
+    if (cardUI.scope !== 'now' && cardUI.scope && !c.modules.some(function (m) { return m.id === cardUI.scope; })) cardUI.scope = 'now';
+    var list = deckFilter(c), st = cardState(), n = { ok: 0, no: 0, later: 0 };
+    (c.deck || []).forEach(function (x) { if (n[st[x.k]] !== undefined) n[st[x.k]]++; });
+    var chip = function (f, v, l) { return '<button type="button" data-cardfilter="' + f + '" data-value="' + v + '" aria-pressed="' + (cardUI[f] === v) + '">' + l + '</button>'; };
+    var head = '<div class="k-head"><h2>單字卡</h2><p class="ln-hint">一個詞一張，共 ' + c.deck.length + ' 張。美式女聲由 AI 產生：一般單字查字典核對，技術詞另訂唸法。熟悉度只記在這台裝置。</p></div>' +
+      '<div class="k-filters"><div class="ln-kinds" role="group" aria-label="範圍">' + chip('scope', 'now', '學到這裡') + chip('scope', '', '全部') + c.modules.filter(function (m) { return c.deck.some(function (x) { return x.mods.indexOf(m.id) >= 0; }); }).map(function (m) { return chip('scope', m.id, m.id); }).join('') + '</div>' +
+      '<div class="ln-kinds" role="group" aria-label="熟悉度">' + chip('know', '', '不限') + chip('know', 'new', '還沒看') + chip('know', 'no', '不熟 ' + n.no) + chip('know', 'later', '稍後 ' + n.later) + chip('know', 'ok', '會了 ' + n.ok) + '</div>' +
+      '<div class="k-tools"><input type="search" id="card-q" data-cardq placeholder="找單字，例如：快取、API" aria-label="找單字" value="' + esc(cardUI.q) + '"><div class="ln-kinds" role="group" aria-label="模式"><button type="button" data-cardquiz="off" aria-pressed="' + !cardUI.quiz + '">瀏覽</button><button type="button" data-cardquiz="on" aria-pressed="' + cardUI.quiz + '">翻卡自測</button><label class="k-slow"><input type="checkbox" id="slow-say"' + (slowSay ? ' checked' : '') + '>慢速</label></div></div></div>';
+    var body;
+    if (cardUI.quiz) {
+      var key = list.map(function (x) { return x.k; }).join('|');
+      if (cardUI.at === 0 || !cardUI.order) cardUI.order = list.map(function (x) { return x.k; }).map(function (k, i) { var r = Math.sin((i + 1) * (cardUI.seed % 9973)) * 1e4; return [r - Math.floor(r), k]; }).sort(function (a, b) { return a[0] - b[0]; }).map(function (p) { return p[1]; });
+      var order = cardUI.order, cur = c.deck.filter(function (x) { return x.k === order[cardUI.at]; })[0];
+      body = !order.length ? '<p class="empty">這個範圍沒有單字。換一個範圍試試。</p>' : !cur ? '<div class="k-done"><p>這一輪 ' + order.length + ' 張看完了。</p><button type="button" class="btn" data-cardquiz="on">再來一輪</button></div>' :
+        '<p class="k-count">' + (cardUI.at + 1) + '／' + order.length + '　先想意思，再按「看意思」</p>' + wordCard(c, cur, { big: true }) + '<div class="dg-ctrl k-nav"><button type="button" data-cardnext="-1"' + (cardUI.at ? '' : ' disabled') + '>上一張</button><button type="button" data-cardnext="1">跳過</button></div>';
+    } else body = '<div class="k-grid" id="k-grid">' + list.map(function (x) { return wordCard(c, x); }).join('') + '</div>' + (list.length ? '' : '<p class="empty">找不到符合的單字。換一個範圍或清除搜尋。</p>');
+    return head + body + '<details class="k-backup"><summary>備份熟悉度到另一台裝置</summary><p><button type="button" class="cp-btn" data-cardexport>複製備份</button></p><label for="card-import">在另一台貼上備份：</label><textarea id="card-import" rows="3"></textarea><p><button type="button" class="cp-btn" data-cardimport>匯入</button></p></details>';
+  }
+  app.addEventListener('input', function (ev) {
+    var t = ev.target;
+    if (t.id === 'slow-say') { slowSay = t.checked; return; }
+    if (t.hasAttribute('data-cardq') && !ev.isComposing) cardSearch(t);
+  });
+  app.addEventListener('compositionend', function (ev) { if (ev.target.hasAttribute('data-cardq')) cardSearch(ev.target); });
+  function cardSearch(t) { cardUI.q = t.value; cardUI.at = 0; cardUI.order = null; var p = t.selectionStart; keepY('#card-q'); var n = app.querySelector('#card-q'); if (n) n.setSelectionRange(p, p); }
   function progressOf(c, mods) {
-    var done = learnDone(), all = [];
+    var all = [];
     mods.forEach(function (m) { lessonsOf(m).forEach(function (u) { all.push(unitKey(c, m, u)); }); });
-    return { n: all.filter(function (k) { return done.indexOf(k) >= 0; }).length, total: all.length };
+    return { n: all.filter(function (k) { return isDone(c, k); }).length, total: all.length };
   }
   var learnMode = '';
   function store(k, v) { try { if (v === undefined) return JSON.parse(localStorage.getItem(k) || '[]'); localStorage.setItem(k, JSON.stringify(v)); return true; } catch (x) { return v === undefined ? [] : false; } }
@@ -4683,7 +6321,13 @@ window.ATLAS_DATA = {
     if (d.tbcol) { var bx = t.parentNode.querySelector('.tb'), sel = t.getAttribute('aria-pressed') !== 'true'; t.parentNode.querySelectorAll('[data-tbcol]').forEach(function (b) { b.setAttribute('aria-pressed', sel && b === t); }); bx.querySelectorAll('tr').forEach(function (r) { [].forEach.call(r.children, function (x, i) { x.classList.toggle('dim', sel && i > 0 && i !== +d.tbcol); }); }); return; }
     if (d.notes) { app.querySelectorAll('.ln-note, .ln-sec').forEach(function (x) { x.open = d.notes === 'open'; }); return; }
     if (t.hasAttribute('data-word')) { var wb = t.nextElementSibling, wo = wb.hidden; wb.hidden = !wo; t.setAttribute('aria-expanded', wo); return; }
-    if (d.say) { if (!window.speechSynthesis) { toast('⚠️ 這個瀏覽器不能唸'); return; } speechSynthesis.cancel(); var ut = new SpeechSynthesisUtterance(d.say.replace(/[<>.#"=]/g, ' ')); ut.lang = 'en-US'; ut.rate = .85; speechSynthesis.speak(ut); return; }
+    if (d.au) { playWord(t); return; }
+    if (d.cardset) { var cs = cardState(); cs[d.cardkey] = cs[d.cardkey] === d.cardset ? undefined : d.cardset; if (!saveCards(cs)) return; if (cardUI.quiz && d.next) cardUI.at++; keepY(); return; }
+    if (d.cardfilter !== undefined) { cardUI[d.cardfilter] = d.value; cardUI.at = 0; keepY('[data-cardfilter="' + d.cardfilter + '"][data-value="' + d.value + '"]'); return; }
+    if (d.cardquiz) { cardUI.quiz = d.cardquiz === 'on'; cardUI.at = 0; cardUI.seed = Date.now(); keepY('[data-cardquiz="' + d.cardquiz + '"]'); return; }
+    if (d.cardnext) { cardUI.at = Math.max(0, cardUI.at + +d.cardnext); keepY(); return; }
+    if (t.hasAttribute('data-cardexport')) { copyText(JSON.stringify({ at: 'cards', state: cardState() }), '✅ 已複製熟悉度備份'); return; }
+    if (t.hasAttribute('data-cardimport')) { var ta = app.querySelector('#card-import'); try { var im = JSON.parse(ta.value), ok = {}; if (im.at !== 'cards' || typeof im.state !== 'object') throw 0; Object.keys(im.state).forEach(function (k) { if (['ok', 'no', 'later'].indexOf(im.state[k]) >= 0) ok[k] = im.state[k]; }); if (saveCards(ok)) { keepY(); toast('✅ 已匯入'); } } catch (x) { toast('⚠️ 這不是熟悉度備份，請貼上匯出的整段文字'); } return; }
     if (d.sheet === 'hide') { var so = t.closest('.sheet').classList.toggle('recall'); t.setAttribute('aria-pressed', so); t.textContent = so ? '顯示重點' : '遮住重點回想'; return; }
     if (d.sheet === 'print') { var sh = t.closest('.sheet'); sh.classList.add('printing'); document.body.classList.add('print-sheet'); window.print(); setTimeout(function () { sh.classList.remove('printing'); document.body.classList.remove('print-sheet'); }, 300); return; }
     if (d.tips) { playTips(t); return; }
@@ -4782,27 +6426,30 @@ window.ATLAS_DATA = {
   app.addEventListener('click', demoEvent); app.addEventListener('input', demoEvent);
   function learnPage(c, tab) {
     var base = '#/learn/' + enc(c.id) + '/', lessons = c.modules.reduce(function (n, m) { return n + lessonsOf(m).length; }, 0);
-    var tabs = [{ id: 'all', label: '總覽' }].concat(c.modules.map(function (m) { return { id: m.id, label: m.id, sub: m.title.split('：')[0], mod: m }; }),
-      [{ id: 'prompts', label: '指令庫', sub: c.prompts.length + ' 則' }, { id: 'terms', label: '名詞', sub: c.glossary.length + ' 個' }, { id: 'notes', label: '我的筆記', sub: (c.notes || []).length + ' 篇' }]);
-    var cur = tabs.filter(function (t) { return t.id === tab; })[0] || tabs[0];
-    var at = tabs.indexOf(cur), pr = progressOf(c, c.modules);
-    var projects = '<nav class="ln-projects" aria-label="學習專案">' + COURSES.map(function (x) {
+    if (tab === 'terms') tab = 'cards';
+    var modTabs = c.modules.map(function (m) { return { id: m.id, label: m.id, mod: m }; });
+    var flow = [{ id: 'all', label: '總覽' }].concat(modTabs), extra = [{ id: 'mods', label: '課程' }, { id: 'cards', label: '單字卡' }, { id: 'notes', label: '我的筆記' }, { id: 'prompts', label: '指令庫' }, { id: 'more', label: '更多' }];
+    var cur = flow.concat(extra).filter(function (t) { return t.id === tab; })[0] || flow[0];
+    var at = flow.indexOf(cur), pr = progressOf(c, c.modules), cu = currentLesson(c);
+    var projects = COURSES.length > 1 ? '<nav class="ln-projects" aria-label="學習專案">' + COURSES.map(function (x) {
       return '<a href="#/learn/' + enc(x.id) + '"' + (x === c ? ' class="on" aria-current="true"' : '') + '><span>' + esc(x.id) + '</span>' + esc(x.title) + (x.draft ? '<em class="badge draft">未公開</em>' : '') + '</a>';
-    }).join('') + '</nav>';
-    var head = '<header class="ln-head"><h1>' + esc(c.title) + '</h1><p class="ln-sub">' + esc(c.sub) + '</p>' +
-      '<p class="ln-meta">' + esc(c.teacher) + '｜' + esc(c.platform) + '｜筆記更新 ' + esc(c.updated) + (c.url ? '｜<a href="' + esc(c.url) + '" target="_blank" rel="noopener">到課程頁 ↗</a>' : '') + '</p>' +
-      '<div class="ln-bar" role="img" aria-label="已看 ' + pr.n + ' 講，共 ' + pr.total + ' 講"><i style="width:' + (pr.total ? Math.round(pr.n / pr.total * 100) : 0) + '%"></i></div>' +
-      '<p class="ln-count">我看完 <b>' + pr.n + '</b>／' + pr.total + ' 講（自己勾選，只記在這台裝置）</p></header>';
-    var nav = '<nav class="ln-tabs" aria-label="模組分頁">' + tabs.map(function (t) {
-      var p = t.mod && progressOf(c, [t.mod]), ok = p && p.total && p.n === p.total;
-      return '<a href="' + base + t.id + '"' + (t === cur ? ' class="on" aria-current="page"' : '') + '><b>' + (ok ? '✅ ' : t.mod && t.mod.status ? '⏳ ' : '') + esc(t.label) + '</b>' + (t.sub ? '<small>' + esc(t.sub) + '</small>' : '') + '</a>';
-    }).join('') + '</nav>';
+    }).join('') + '</nav>' : '';
+    var section = cur.mod ? 'mods' : cur.id;
+    var tabLink = function (id, label, cls) { return '<a href="' + base + id + '" class="' + (cls || '') + (section === id || (cls === 'lt-m' && id === 'more' && (section === 'notes' || section === 'prompts')) ? ' on' : '') + '"' + (cur.id === id ? ' aria-current="page"' : '') + '>' + label + '</a>'; };
+    var nav = '<nav class="ln-main" aria-label="學習分頁">' + tabLink('all', '<span class="lt-d">總覽</span><span class="lt-m">繼續學</span>') + tabLink('mods', '課程') + tabLink('cards', '單字卡') + tabLink('notes', '我的筆記', 'lt-d') + tabLink('prompts', '指令庫', 'lt-d') + tabLink('more', '更多', 'lt-m') + '</nav>' +
+      (section === 'mods' && cur.mod ? '<nav class="ln-tabs" aria-label="模組">' + modTabs.map(function (t) { var sg = stageOf(c, t.mod); return '<a href="' + base + t.id + '" class="' + (t === cur ? 'on ' : '') + 's-' + sg[0] + '"' + (t === cur ? ' aria-current="page"' : '') + '><b>' + esc(t.label) + '</b><small>' + esc(sg[1]) + '</small></a>'; }).join('') + '</nav>' : '');
+    var seg = '<div class="ln-seg" role="img" aria-label="學完 ' + pr.n + ' 講，共 ' + pr.total + ' 講">' + lessonList(c).map(function (x) { return '<i class="' + (isDone(c, x.key) ? 'd' : cu && cu.key === x.key ? 'n' : '') + '"></i>'; }).join('') + '</div>';
+    var head = cur.id === 'all' ? '<header class="ln-hero"><div><p class="ln-course">' + esc(c.title) + '</p><h1>' + (cu ? '今天繼續，<span>學 ' + esc(cu.u.num) + '</span>' : '全部學完，<span>來複習</span>') + '</h1><p class="ln-sub">' + esc(c.sub) + '</p>' + seg +
+      '<p class="ln-count">學完 <b>' + pr.n + '</b>／' + pr.total + ' 講。沒學到的是預習。</p><p class="ln-meta">' + esc(c.teacher) + '｜' + esc(c.platform) + '｜筆記更新 ' + esc(c.updated) + (c.url ? '｜<a href="' + esc(c.url) + '" target="_blank" rel="noopener">到課程頁 ↗</a>' : '') + '</p></div>' +
+      '<div class="ln-go">' + (cu ? '<small>學到 ' + esc(cu.u.num) + '</small><b>' + esc(cu.u.title) + '</b><a class="btn red" href="' + base + cu.m.id + '?go=u-' + cu.m.units.indexOf(cu.u) + '">繼續學</a>' : '') + '<a class="btn ghost" href="' + base + 'cards">練單字</a></div></header>' :
+      '<header class="ln-mini"><p class="ln-course">' + esc(c.title) + '</p>' + seg + '</header>';
     var unitHtml = function (m, u, i) {
-      var key = m && u.num ? unitKey(c, m, u) : '', on = key && learnDone().indexOf(key) >= 0;
-      return '<section class="ln-unit' + (on ? ' done' : '') + '" id="u-' + i + '"><div class="ln-uhead"><h2>' + (u.num ? '<span class="ln-num">' + esc(u.num) + '</span>' : '') + esc(u.title) + '</h2>' +
+      var key = m && u.num ? unitKey(c, m, u) : '', on = key && isDone(c, key), now = key && cu && cu.key === key;
+      return '<section class="ln-unit' + (on ? ' done' : now ? ' now' : '') + '" id="u-' + i + '"><div class="ln-uhead"><h2>' + (u.num ? '<span class="ln-num">' + esc(u.num) + '</span>' : '') + esc(u.title) + '</h2>' +
         (key ? '<label class="ln-check"><input type="checkbox" data-learn="' + esc(key) + '"' + (on ? ' checked' : '') + '>看完了</label>' : '') + '</div>' + u.html + (u.num ? noteList((c.notes || []).filter(function (n) { return n.unit === u.num; })) : '') + '</section>';
     };
     function noteList(list) { return list.map(function (n) { return '<details class="ln-note"><summary><span class="ln-note-tag">我的筆記' + (n.unit ? '｜' + esc(n.unit) : '') + (n.date ? '｜' + esc(n.date) : '') + draftBadge(n) + '</span><b>' + esc(n.title) + '</b></summary><div class="ln-note-body">' + n.html + '</div></details>'; }).join(''); }
+    function modGrid() { return '<h2 class="ln-h2">' + c.modules.length + ' 個模組、' + lessons + ' 講</h2><div class="ln-grid">' + c.modules.map(function (x) { var sg = stageOf(c, x); return '<a href="' + base + x.id + '" class="s-' + sg[0] + '"><b>' + esc(x.id) + '</b><strong>' + esc(x.title) + '</strong><span>' + esc(x.one) + '</span><small class="ln-pill ' + sg[0] + '">' + esc(sg[1]) + '</small></a>'; }).join('') + '</div>'; }
     var body;
     if (cur.id === 'notes') {
       body = (c.notes || []).length ? '<div class="dg-ctrl"><button type="button" data-notes="open">全部展開</button><button type="button" data-notes="close">全部收起</button></div><div class="ln-allnotes">' + noteList(c.notes) + '</div>' : '<p class="empty">還沒有自己的筆記。在 AT 後台按「學習筆記」就可以新增。</p>';
@@ -4813,23 +6460,22 @@ window.ATLAS_DATA = {
         c.prompts.map(function (p) {
           return '<div class="cp cp-' + p.kind + '" data-lnitem data-kind="' + p.kind + '"><div class="cp-head"><span class="cp-kind">' + (p.kind === 'prompt' ? 'AI 指令' : '程式指令') + '</span><b>' + esc(p.title) + '</b><a class="cp-from" href="' + base + esc(p.mod) + '">' + esc(p.mod) + '｜' + esc(p.unit) + '</a><button type="button" class="cp-btn" data-cp aria-label="複製：' + esc(p.title) + '">複製</button></div><pre>' + esc(p.text) + '</pre></div>';
         }).join('') + '<p class="empty" data-lnempty hidden>找不到符合的指令。</p>';
-    } else if (cur.id === 'terms') {
-      body = '<div class="ln-filter"><input type="search" data-lnsearch placeholder="找名詞，例如：API、快取" aria-label="找名詞"></div><dl class="ln-terms">' + c.glossary.map(function (g) {
-        return '<div data-lnitem><dt>' + esc(g.term) + '</dt><dd>' + esc(g.text) + '</dd><a href="' + base + esc(g.mod) + '">' + esc(g.mod) + '</a></div>';
-      }).join('') + '</dl><p class="empty" data-lnempty hidden>找不到符合的名詞。</p>';
+    } else if (cur.id === 'cards') {
+      body = cardsPage(c);
+    } else if (cur.id === 'more') {
+      body = '<div class="ln-grid"><a href="' + base + 'notes"><b>我的筆記</b><span>' + (c.notes || []).length + ' 篇</span></a><a href="' + base + 'prompts"><b>指令庫</b><span>' + c.prompts.length + ' 則</span></a></div>';
+    } else if (cur.id === 'mods') {
+      body = modGrid();
     } else {
       var m = cur.mod, units = m ? m.units : c.overview;
       body = (m ? '<div class="ln-mod"><p class="ln-modno">' + esc(m.id) + (m.time ? '｜' + esc(m.time) : '') + (m.status ? '｜' + esc(m.status) : '') + '</p><h2 class="ln-modtitle">' + esc(m.title) + '</h2><p class="ln-one">' + esc(m.one) + '</p></div>' : '') +
         (m && lessonsOf(m).length ? '<div class="ln-mode" role="group" aria-label="看筆記的方式">' + [['', '完整筆記'], ['use', '只看實用重點'], ['pic', '只看圖解']].map(function (k) { return '<button type="button" data-lnmode="' + k[0] + '" aria-pressed="' + (learnMode === k[0]) + '">' + k[1] + '</button>'; }).join('') + '</div>' : '') +
         '<nav class="ln-jump" aria-label="本頁段落">' + units.map(function (u, i) { return '<button type="button" data-goto="u-' + i + '">' + esc((u.num ? u.num + ' ' : '') + u.title) + '</button>'; }).join('') + '</nav>' +
         units.map(function (u, i) { return unitHtml(m, u, i); }).join('') +
-        (m ? noteList((c.notes || []).filter(function (n) { return n.unit === m.id; })) : '<section class="ln-unit"><div class="ln-uhead"><h2>模組一覽（' + c.modules.length + ' 個模組、' + lessons + ' 講）</h2></div><div class="ln-grid">' + c.modules.map(function (x) {
-          var p = progressOf(c, [x]);
-          return '<a href="' + base + x.id + '"><b>' + esc(x.id) + '</b><strong>' + esc(x.title) + '</strong><span>' + esc(x.one) + '</span><small>' + (x.status ? '⏳ ' + esc(x.status) : esc(x.time) + '｜看完 ' + p.n + '／' + p.total) + '</small></a>';
-        }).join('') + '</div></section>');
+        (m ? noteList((c.notes || []).filter(function (n) { return n.unit === m.id; })) : '');
     }
-    var prev = tabs[at - 1], next = tabs[at + 1];
-    return crumbs([{ title: '學習', href: '#/learn' }, { title: c.title }]) + projects + head + nav + '<div class="ln-body' + (cur.mod && learnMode ? ' mode-' + learnMode : '') + '">' + body + '</div>' +
+    var prev = at >= 0 ? flow[at - 1] : null, next = at >= 0 ? flow[at + 1] : null;
+    return projects + nav + head + '<div class="ln-body' + (cur.mod && learnMode ? ' mode-' + learnMode : '') + '">' + body + '</div>' +
       '<div class="actions">' + (prev ? '<a class="btn ghost" href="' + base + prev.id + '">← ' + esc(prev.label) + '</a>' : '') + (next ? '<a class="btn" href="' + base + next.id + '">' + esc(next.label) + ' →</a>' : '') + homeBtn() + '</div>';
   }
   function learnFilter(root) {
@@ -4844,9 +6490,9 @@ window.ATLAS_DATA = {
   app.addEventListener('input', function (ev) { if (ev.target.hasAttribute('data-lnsearch')) learnFilter(app); });
   app.addEventListener('change', function (ev) {
     var t = ev.target; if (!t.hasAttribute('data-learn')) return;
-    var d = learnDone(), i = d.indexOf(t.dataset.learn);
-    if (t.checked && i < 0) d.push(t.dataset.learn); if (!t.checked && i >= 0) d.splice(i, 1);
-    try { localStorage.setItem('at-learn-done', JSON.stringify(d)); } catch (x) { t.checked = !t.checked; toast('⚠️ 這個瀏覽器不能儲存進度'); return; }
+    var id = t.dataset.learn, d = learnDone().filter(function (k) { return k !== id; }), un = store('at-learn-undone').filter(function (k) { return k !== id; });
+    (t.checked ? d : un).push(id);
+    if (!store('at-learn-done', d) || !store('at-learn-undone', un)) { t.checked = !t.checked; toast('⚠️ 這個瀏覽器不能儲存進度'); return; }
     var y = window.scrollY, key = t.dataset.learn; render(); window.scrollTo(0, y);
     var again = app.querySelector('[data-learn="' + key.replace(/"/g, '\\"') + '"]'); if (again) again.focus({ preventScroll: true });
   });
@@ -4875,7 +6521,7 @@ window.ATLAS_DATA = {
     else html = notFound();
 
     app.innerHTML = html;
-    document.title = title;
+    document.title = title; document.body.classList.toggle('is-learn', nav === 'learn');
     document.querySelectorAll('[data-nav]').forEach(function (a) { a.classList.toggle('on', a.dataset.nav === nav); });
     window.scrollTo(0, 0);
     document.getElementById('fab-home').hidden = !parts.length;
