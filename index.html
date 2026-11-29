@@ -3,7 +3,7 @@
 <head>
 <meta name="robots" content="noindex,nofollow">
 <meta name="at-version" content="v2.13">
-<meta name="at-build" content="245d8af84b12cab8">
+<meta name="at-build" content="ee49b369dced4a39">
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -885,7 +885,7 @@ window.ATLAS_DATA = {
    "desc": "整理與學習傳承"
   }
  ],
- "built": "2026-11-26",
+ "built": "2026-11-29",
  "preview": false,
  "editPrompts": [
   {
@@ -935,6 +935,88 @@ window.ATLAS_DATA = {
   }
  ],
  "entries": [
+  {
+   "id": "2026-11-26_AI對話的三個基本指令",
+   "code": "N-009",
+   "title": "AI 對話的三個基本指令",
+   "date": "2026-11-26",
+   "format": "note",
+   "summary": "用三句指令確認需求、做決定、接續任務。",
+   "cost": [],
+   "tags": [
+    "提示詞",
+    "需求確認",
+    "選擇題",
+    "對話交接"
+   ],
+   "sources": [],
+   "internalSources": 2,
+   "draft": false,
+   "archived": false,
+   "archivedDate": "",
+   "top3": [],
+   "related": [],
+   "sections": [
+    {
+     "title": "做什麼",
+     "html": "<p>用三句指令確認需求、做決定、接續任務。</p>"
+    },
+    {
+     "title": "怎麼做",
+     "html": "<ol><li>開始前，請 AI 先問執行所需的資訊。</li><li>需要決定時，請 AI 提供可點選的選項。</li><li>對話太長時，請 AI 提供可直接貼上的交接指令。</li></ol>"
+    },
+    {
+     "title": "學到什麼",
+     "html": "<ol><li>先用已知資訊，只問會影響結果的問題。</li><li>選項附上差異與建議，才容易做決定。</li><li>交接時列出已確認的決定和下一步。</li></ol>"
+    }
+   ],
+   "cards": [
+    {
+     "code": "AI-013",
+     "name": "對話基本指令",
+     "use": "確認需求、協助選擇，並把任務接到新對話。",
+     "when": [
+      "開始需求尚未確認的任務。",
+      "有幾種做法，需要自己決定。",
+      "對話累積多次修改，需要換新對話。"
+     ],
+     "notes": [
+      "準備：先寫下這次要完成的任務。",
+      "限制：能否點選取決於目前的介面。",
+      "提醒：換對話前，核對交接內容是否為最新版。"
+     ],
+     "prompts": [
+      {
+       "label": "",
+       "text": "1. 開始前，先問我你需要知道的事情。\n   先讀已有資訊，只問會影響結果的問題。\n\n2. 用選擇題的方式呈現，讓我點選決定。\n   一次問一題，列出差異、建議選項和理由。\n\n3. 對話太長時，請提醒我。\n   給我一段開新對話時可直接複製貼上的指令。\n   列出目標、已確認的決定和目前進度。\n   補上待辦、限制和下一步。\n\nEnglish\n\n1. Before you start, ask me what you need to know.\n   Use the information already available.\n   Ask only questions that affect the result.\n\n2. Give me multiple-choice options so I can decide.\n   Ask one question at a time.\n   Explain the differences and recommend an option.\n   Give a reason for your recommendation.\n   Use clickable options if supported.\n   Otherwise, label them A, B, and C.\n\n3. Tell me when the conversation gets too long.\n   Give me a prompt I can paste into a new chat.\n   Include the goal, confirmed decisions, and progress.\n   Add open tasks, constraints, and the next step."
+      }
+     ],
+     "preparedBy": "ChatGPT",
+     "promptOutline": false,
+     "domain": "工作職場",
+     "notFor": [
+      "資訊齊全，一次就能回答的問題。"
+     ],
+     "steps": [
+      "開新任務時，把指令貼在任務說明下方。",
+      "依照提問補資料，或選擇要採用的方案。",
+      "換對話時，複製交接指令繼續做。"
+     ],
+     "tools": [],
+     "practice": [],
+     "practiceCount": 0,
+     "versions": [],
+     "image": null,
+     "archived": false,
+     "archivedDate": "",
+     "series": {
+      "name": "自動系",
+      "desc": "流程與批次處理"
+     },
+     "id": "2026-11-26_AI對話的三個基本指令"
+    }
+   ]
+  },
   {
    "id": "2026-11-25_互動邀請網頁設計交付",
    "code": "N-008",
