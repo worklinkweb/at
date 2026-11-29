@@ -2,8 +2,8 @@
 <html lang="zh-Hant-TW">
 <head>
 <meta name="robots" content="noindex,nofollow">
-<meta name="at-version" content="v2.17">
-<meta name="at-build" content="ef1576f96a9b2297">
+<meta name="at-version" content="v2.18">
+<meta name="at-build" content="6c15aee44480de06">
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -930,6 +930,22 @@ body.is-learn {
 @media (max-width: 820px) { .ln-hero { grid-template-columns: minmax(0, 1fr); border-radius: 24px; } .ln-main { top: 0; margin: 0 -16px; padding: 8px 16px; } .ln-main a { flex: 1; justify-content: center; padding: 6px 12px; } .ln-main a.lt-d, .ln-main .lt-d { display: none; } .ln-main a.lt-m { display: inline-flex; } .ln-main .lt-m { display: inline; } .is-learn .ln-tabs { top: auto; margin: 0 -16px; padding: 10px 16px 2px; } .ln-seg { gap: 2px; } .kcard.big { padding: 20px; } }
 @media print { .ln-main, .ln-tabs, .ln-mini { display: none; } }
 
+/* ---------- v2.18：App 地圖、iPAS、AI 小助教 ---------- */
+.k-lab { align-self: center; font-weight: 700; } .k-code select, .tutor select { font: inherit; min-height: 44px; max-width: 100%; border: 1.5px solid var(--rule); border-radius: 12px; background: #fff; color: var(--ink); padding: 4px 10px; } .k-mods { flex-wrap: wrap; } .k-mods span { background: #f2eee7; border-radius: 8px; padding: 1px 10px; font-size: 14px; } .k-ex { color: var(--muted); }
+.appmap { margin: 8px 0; } .map-leg { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 14px; margin: 0 0 10px; } .map-leg i { display: inline-block; width: 13px; height: 13px; border-radius: 50%; margin-right: 6px; vertical-align: -2px; } .map-leg .d { background: #10b981; } .map-leg .n { background: #8b5cf6; } .map-leg .x { border: 2px dashed #8a8578; }
+.map-box { display: grid; grid-template-columns: 232px minmax(0, 1fr); gap: 24px; } .map-ph > p { font: 700 16px "LXGW WenKai TC", "Kaiti TC", serif; text-align: center; margin: 8px 0 0; }
+.phone { border: 3px solid #141412; border-radius: 30px; padding: 15px 12px; min-height: 390px; background: #fff; display: flex; } .phone > div { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 9px; font-size: 15px; } .ph-bal { background: #7c3aed; color: #fff; border-radius: 16px; padding: 11px 13px; } .ph-bal b { display: block; font-size: 24px; line-height: 1.3; } .ph-li { display: flex; justify-content: space-between; gap: 8px; border-bottom: 1px solid #e2dccf; padding: 5px 2px; } .ph-li.new { background: #dff5ec; border-radius: 8px; padding: 5px 8px; font-weight: 700; } .ph-li.wait { color: #5f5b52; background: repeating-linear-gradient(90deg, #f2eee7 0 18px, #faf7f1 18px 36px); border-radius: 8px; padding: 5px 8px; } .ph-add { margin-top: auto; background: #141412; color: #fff; text-align: center; border-radius: 13px; padding: 8px; } .ph-add.hit { background: #7c3aed; outline: 5px solid #dccbfb; } .ph-bad { margin: 0; background: #fdecec; color: #a01c2c; border-radius: 8px; padding: 6px 8px; font-weight: 700; } .ph-say { font: 700 19px/1.6 "LXGW WenKai TC", "Kaiti TC", serif; margin: 0; }
+.ph-plain { display: contents; } .ph-plain .ph-bal { background: none; color: #000; padding: 0; } .ph-plain .ph-bal b { font-size: 16px; display: inline; } .ph-plain .ph-li { border: 0; padding: 0; display: list-item; margin-left: 18px; } .ph-plain .ph-li span { margin-right: 6px; } .ph-plain .ph-add { background: #eee; color: #000; border: 1px solid #777; border-radius: 0; padding: 2px 8px; align-self: flex-start; }
+.ln-unit .map-route { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px 8px; } .ln-unit .map-route li { margin: 0; position: relative; min-width: 0; } .map-route li:not(:nth-child(5n))::after { content: ""; position: absolute; top: 44px; left: calc(50% + 37px); width: calc(100% - 66px); border-top: 2.5px dashed #bdb6a8; }
+.map-st { width: 100%; font: inherit; color: var(--ink); border: 0; background: none; cursor: pointer; border-radius: 18px; padding: 8px 2px; display: grid; justify-items: center; gap: 2px; line-height: 1.35; font-size: 15px; } .map-st small { font-size: 13px; color: var(--muted); } .map-st .dd { width: 70px; height: 70px; } .map-st[aria-current] { background: #f1eafe; } .map-st[aria-current] b { color: #6d28d9; } .map-st.right { background: #dff5ec; } .map-st.s-x .dd g, .map-st.s-x .dd [class^="f"] { fill: none; stroke: #8a8578; } .map-st.s-x .dd g { stroke-dasharray: 3 2.2; }
+.map-info { border-top: 2px dashed var(--rule); margin-top: 14px; padding-top: 12px; display: grid; gap: 10px; } .map-info > * { margin: 0 !important; } .map-info h3 { font-size: 21px; } .map-u { color: #6d28d9; font-weight: 700; font-size: 14px; } .map-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } .map-two > div { background: #f9f8f6; border-radius: 14px; padding: 11px 14px; } .map-two b, .map-lego b { color: #6d28d9; font-size: 14px; margin-right: 8px; } .map-two pre { margin: 4px 0 0; font: 14px/1.6 ui-monospace, Menlo, monospace; white-space: pre-wrap; } .map-two p { margin: 4px 0 0; } .map-lego { background: #fff4cf; border-radius: 14px; padding: 9px 14px; } .map-w { display: flex; gap: 12px; align-items: center; } .map-w .w-say { position: static; min-height: 44px; padding: 4px 16px; font-size: 15px; } .map-n { margin-left: auto; align-self: center; color: var(--muted); } .is-learn .map-info .dg-ctrl button, .map-faults button { min-height: 44px; border: 1.5px solid var(--rule); border-radius: 99px; background: #fff; color: var(--ink); font: inherit; padding: 4px 15px; cursor: pointer; } .is-learn .map-info .dg-ctrl .map-go { background: #7c3aed; border-color: #7c3aed; color: #fff; font-weight: 700; } .map-info button:disabled { opacity: .45; } .map-faults { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 16px; } .map-faults button[aria-pressed="true"] { background: #a01c2c; border-color: #a01c2c; color: #fff; } .map-ans { font-weight: 700; } .map-ans.ok { color: #087f5b; } .map-ans.no { color: #a01c2c; } .map-st:focus-visible, .map-faults button:focus-visible, .map-info button:focus-visible, .tutor button:focus-visible, .tu-fab:focus-visible { outline: 3px solid #7c3aed; outline-offset: 2px; }
+.tu-fab { position: fixed; right: 18px; bottom: 78px; z-index: 20; font: 700 16px var(--sans); min-height: 52px; padding: 8px 20px; border: 0; border-radius: 99px; background: #7c3aed; color: #fff; cursor: pointer; box-shadow: 0 6px 18px -6px rgba(60, 20, 130, .6); } .tu-fab[hidden] { display: none; }
+.tutor { border: 0; border-radius: 24px; padding: 20px; width: min(560px, calc(100vw - 24px)); max-height: 88vh; overflow: auto; color: var(--ink); background: #fff; font-family: var(--sans); } .tutor::backdrop { background: rgba(20, 20, 18, .4); } .tutor label { display: block; margin: 10px 0; font-weight: 700; } .tutor select, .tutor textarea { display: block; width: 100%; margin-top: 4px; font-weight: 400; } .tutor textarea { font: inherit; border: 1.5px solid var(--rule); border-radius: 12px; padding: 9px 12px; color: var(--ink); background: #fff; } .tutor pre { white-space: pre-wrap; font: 14px/1.6 var(--sans); background: #f9f8f6; border-radius: 12px; padding: 12px; max-height: 220px; overflow: auto; } .tu-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; } .tu-head h2 { margin: 0; font-family: var(--sans); font-size: 22px; } .tu-head button { width: 44px; height: 44px; border: 0; background: #f2eee7; border-radius: 50%; font-size: 17px; cursor: pointer; color: var(--ink); } .tutor .ln-kinds button { min-height: 40px; } .tu-go { display: flex; flex-wrap: wrap; gap: 10px; }
+@media (max-width: 820px) { .map-box { grid-template-columns: minmax(0, 1fr); gap: 12px; } .phone { width: min(236px, 100%); min-height: 292px; margin: auto; } .ln-unit .map-route { gap: 4px 2px; } .map-route li::after { display: none; } .map-st { font-size: 13px; } .map-st .dd { width: 44px; height: 44px; } .map-st small { font-size: 12px; } .map-two { grid-template-columns: minmax(0, 1fr); } .map-info .dg-ctrl button { padding: 4px 12px !important; } .tu-fab { bottom: 74px; right: 12px; } }
+@media print { .tu-fab { display: none; } }
+
+.tutor textarea, .tutor select { font-weight: 400 !important; }
+
 </style>
 </head>
 <body>
@@ -956,7 +972,7 @@ body.is-learn {
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <script>
 window.ATLAS_DATA = {
- "version": "v2.17",
+ "version": "v2.18",
  "courses": [
   {
    "id": "C-01",
@@ -970,18 +986,13 @@ window.ATLAS_DATA = {
    "overview": [
     {
      "num": "",
-     "title": "用樂高想像整門課",
-     "html": "<p class=\"tip tip-brick\"><strong>用樂高想像</strong>小樂想用樂高積木開一間店。一個模組多蓋一塊，從一張設計圖，蓋到有客人上門。看不懂技術時，就想：這在店裡是什麼？</p><figure class=\"dg dg-k-story\"><figcaption>八步蓋好一間店（點一步看故事）</figcaption><ol class=\"dg-story\"><li><button type=\"button\" class=\"dg-item\" data-title=\"設計圖與底板\" data-detail=\"說清楚想蓋什麼，AI 才知道遞哪一塊積木。\" aria-pressed=\"false\"><b>M1</b><span>設計圖與底板</span></button></li><li><button type=\"button\" class=\"dg-item\" data-title=\"門面\" data-detail=\"前端：客人看得到、按得到的地方。\" aria-pressed=\"false\"><b>M2</b><span>門面</span></button></li><li><button type=\"button\" class=\"dg-item\" data-title=\"後場與倉庫\" data-detail=\"後端：接單、核對、記帳、收貨。\" aria-pressed=\"false\"><b>M3</b><span>後場與倉庫</span></button></li><li><button type=\"button\" class=\"dg-item\" data-title=\"招牌與材料\" data-detail=\"技術棧：挑剛好用得到的材料，不買用不到的。\" aria-pressed=\"false\"><b>M4</b><span>招牌與材料</span></button></li><li><button type=\"button\" class=\"dg-item\" data-title=\"第二間店\" data-detail=\"用 AI 實際做兩個專案，練會整套流程。\" aria-pressed=\"false\"><b>M5</b><span>第二間店</span></button></li><li><button type=\"button\" class=\"dg-item\" data-title=\"收銀台與攝影機\" data-detail=\"產品化：存檔、上線、登入、收錢、監控。\" aria-pressed=\"false\"><b>M6</b><span>收銀台與攝影機</span></button></li><li><button type=\"button\" class=\"dg-item\" data-title=\"鎖與警報\" data-detail=\"資安：鎖好鑰匙、管好門禁、限量、應變。\" aria-pressed=\"false\"><b>M7</b><span>鎖與警報</span></button></li><li><button type=\"button\" class=\"dg-item\" data-title=\"客人與旗子\" data-detail=\"商業：讓對的人知道，而且願意付錢。課程上架後補。\" aria-pressed=\"false\"><b>M8</b><span>客人與旗子</span></button></li></ol><p class=\"dg-panel\" aria-live=\"polite\">點一步看故事。</p></figure><div class=\"tb\"><table><thead><tr><th scope=\"col\">店裡的東西</th><th scope=\"col\">軟體裡叫什麼</th><th scope=\"col\">在哪一頁</th></tr></thead><tbody><tr><td>積木本體、顏色、馬達</td><td>HTML、CSS、JavaScript</td><td>M2</td></tr><tr><td>感應器</td><td>事件 Event</td><td>M2</td></tr><tr><td>計數牌</td><td>狀態 State</td><td>M2</td></tr><tr><td>接單窗口與菜單</td><td>API 與文件</td><td>M3</td></tr><tr><td>分格零件櫃</td><td>SQL 資料庫</td><td>M3</td></tr><tr><td>一袋一套</td><td>NoSQL</td><td>M3</td></tr><tr><td>大件倉</td><td>檔案儲存</td><td>M3</td></tr><tr><td>手邊熱門盒</td><td>快取 Cache</td><td>M3</td></tr><tr><td>號碼牌、做好打電話</td><td>佇列、Webhook</td><td>M3</td></tr><tr><td>整組套件</td><td>框架與元件庫</td><td>M4</td></tr><tr><td>拍照存檔、另一塊底板</td><td>commit、分支</td><td>M6</td></tr><tr><td>識別證、開櫃權限</td><td>身分驗證、授權</td><td>M6、M7</td></tr><tr><td>金庫鑰匙</td><td>API Key、Secret</td><td>M7</td></tr><tr><td>每人限量</td><td>限流</td><td>M7</td></tr></tbody></table></div>"
+     "title": "一個 App 的全貌：記一筆午餐 180 元",
+     "html": "<p class=\"tip tip-brick\"><strong>用樂高想像</strong>整間店就是一個 App。跟著一筆帳走，看它在每個櫃檯發生什麼事。</p><div class=\"appmap\" data-appmap=\"{&quot;title&quot;:&quot;記一筆午餐 180 元&quot;,&quot;st&quot;:[{&quot;t&quot;:&quot;說清楚&quot;,&quot;dd&quot;:&quot;&lt;svg viewBox=\\&quot;0 0 64 64\\&quot; class=\\&quot;dd\\&quot; aria-hidden=\\&quot;true\\&quot;&gt;&lt;g filter=\\&quot;url(#sketch)\\&quot;&gt;&lt;path class=\\&quot;f2\\&quot; d=\\&quot;M8 12h48v40H8z\\&quot;/&gt;&lt;path class=\\&quot;f0\\&quot; d=\\&quot;M18 44V30l14-10 14 10v14z\\&quot;/&gt;&lt;path d=\\&quot;M28 44V34h8v10\\&quot;/&gt;&lt;/g&gt;&lt;/svg&gt;&quot;,&quot;u&quot;:&quot;1-1&quot;,&quot;h&quot;:&quot;先講好這筆帳的規則&quot;,&quot;d&quot;:&quot;還沒有 App，只有一段話。誰用、每筆記什麼、重送怎麼辦，都先講好，AI 才不用猜。&quot;,&quot;data&quot;:&quot;項目、金額、誰記的\\n規則：重送不記兩次&quot;,&quot;no&quot;:&quot;AI 自己猜，做出來常常少了「是誰記的」。&quot;,&quot;lego&quot;:&quot;蓋店之前先畫設計圖。&quot;,&quot;scr&quot;:&quot;need&quot;,&quot;cap&quot;:&quot;你對 AI 說的話&quot;,&quot;w&quot;:&quot;prompt&quot;,&quot;a&quot;:&quot;prompt&quot;,&quot;ipa&quot;:&quot;&quot;},{&quot;t&quot;:&quot;骨架&quot;,&quot;dd&quot;:&quot;&lt;svg viewBox=\\&quot;0 0 64 64\\&quot; class=\\&quot;dd\\&quot; aria-hidden=\\&quot;true\\&quot;&gt;&lt;g filter=\\&quot;url(#sketch)\\&quot;&gt;&lt;path class=\\&quot;f1\\&quot; d=\\&quot;M8 26l24-10 24 10-24 10z\\&quot;/&gt;&lt;path class=\\&quot;f2\\&quot; d=\\&quot;M8 26v22l24 10V36z\\&quot;/&gt;&lt;path class=\\&quot;f3\\&quot; d=\\&quot;M56 26v22L32 58V36z\\&quot;/&gt;&lt;path d=\\&quot;M20 20l24 10\\&quot;/&gt;&lt;/g&gt;&lt;/svg&gt;&quot;,&quot;u&quot;:&quot;2-4&quot;,&quot;h&quot;:&quot;先有東西，還沒打扮&quot;,&quot;d&quot;:&quot;HTML 說明畫面上有什麼：一個結餘、一串清單、一顆按鈕。東西都在，只是很樸素。&quot;,&quot;data&quot;:&quot;&lt;button&gt;＋ 新增午餐 180&lt;/button&gt;&quot;,&quot;no&quot;:&quot;畫面上根本沒有按鈕可以按。&quot;,&quot;lego&quot;:&quot;先把一塊塊積木拼出門面。&quot;,&quot;scr&quot;:&quot;plain&quot;,&quot;cap&quot;:&quot;只有 HTML&quot;,&quot;w&quot;:&quot;HTML&quot;,&quot;a&quot;:&quot;html&quot;,&quot;ipa&quot;:&quot;&quot;},{&quot;t&quot;:&quot;外觀&quot;,&quot;dd&quot;:&quot;&lt;svg viewBox=\\&quot;0 0 64 64\\&quot; class=\\&quot;dd\\&quot; aria-hidden=\\&quot;true\\&quot;&gt;&lt;g filter=\\&quot;url(#sketch)\\&quot;&gt;&lt;path class=\\&quot;f1\\&quot; d=\\&quot;M32 8C16 8 6 20 6 33s11 22 22 22c6 0 4-6 3-9s2-7 8-7h8c7 0 11-5 11-11C58 16 46 8 32 8z\\&quot;/&gt;&lt;circle class=\\&quot;f2\\&quot; cx=\\&quot;20\\&quot; cy=\\&quot;24\\&quot; r=\\&quot;4\\&quot;/&gt;&lt;circle class=\\&quot;f3\\&quot; cx=\\&quot;34\\&quot; cy=\\&quot;18\\&quot; r=\\&quot;4\\&quot;/&gt;&lt;circle class=\\&quot;f4\\&quot; cx=\\&quot;46\\&quot; cy=\\&quot;26\\&quot; r=\\&quot;4\\&quot;/&gt;&lt;/g&gt;&lt;/svg&gt;&quot;,&quot;u&quot;:&quot;2-5&quot;,&quot;h&quot;:&quot;替同一顆按鈕穿衣服&quot;,&quot;d&quot;:&quot;按鈕還是同一顆，CSS 只改它的顏色、圓角、間距和位置。功能沒有變。&quot;,&quot;data&quot;:&quot;button {\\n  background: black;\\n  border-radius: 13px;\\n}&quot;,&quot;no&quot;:&quot;能用，但很難看，手指也不好按。&quot;,&quot;lego&quot;:&quot;積木沒變，只是上色、貼貼紙。&quot;,&quot;scr&quot;:&quot;styled&quot;,&quot;cap&quot;:&quot;加上 CSS&quot;,&quot;w&quot;:&quot;CSS&quot;,&quot;a&quot;:&quot;css&quot;,&quot;ipa&quot;:&quot;&quot;},{&quot;t&quot;:&quot;事件&quot;,&quot;dd&quot;:&quot;&lt;svg viewBox=\\&quot;0 0 64 64\\&quot; class=\\&quot;dd\\&quot; aria-hidden=\\&quot;true\\&quot;&gt;&lt;g filter=\\&quot;url(#sketch)\\&quot;&gt;&lt;path class=\\&quot;f4\\&quot; d=\\&quot;M16 46c6-5 4-24 16-24s10 19 16 24z\\&quot;/&gt;&lt;path d=\\&quot;M28 50a4 4 0 0 0 8 0M32 22v-6M12 22l-4-4M52 22l4-4\\&quot;/&gt;&lt;/g&gt;&lt;/svg&gt;&quot;,&quot;u&quot;:&quot;2-8&quot;,&quot;h&quot;:&quot;你按下去，有人聽到&quot;,&quot;d&quot;:&quot;按一下就是一個事件。JavaScript 一直在聽，聽到「點擊」才開始做事。&quot;,&quot;data&quot;:&quot;事件：click\\n按的是：新增&quot;,&quot;no&quot;:&quot;按了沒反應。畫面很漂亮，但沒有人在聽。&quot;,&quot;lego&quot;:&quot;裝上感應器，有人按門鈴就知道。&quot;,&quot;scr&quot;:&quot;hit&quot;,&quot;cap&quot;:&quot;你按下「新增」&quot;,&quot;w&quot;:&quot;event&quot;,&quot;a&quot;:&quot;event&quot;,&quot;ipa&quot;:&quot;&quot;},{&quot;t&quot;:&quot;狀態&quot;,&quot;dd&quot;:&quot;&lt;svg viewBox=\\&quot;0 0 64 64\\&quot; class=\\&quot;dd\\&quot; aria-hidden=\\&quot;true\\&quot;&gt;&lt;g filter=\\&quot;url(#sketch)\\&quot;&gt;&lt;rect class=\\&quot;f0\\&quot; x=\\&quot;12\\&quot; y=\\&quot;18\\&quot; width=\\&quot;40\\&quot; height=\\&quot;34\\&quot; rx=\\&quot;4\\&quot;/&gt;&lt;path d=\\&quot;M22 18v-6M42 18v-6\\&quot;/&gt;&lt;text x=\\&quot;32\\&quot; y=\\&quot;43\\&quot; font-size=\\&quot;20\\&quot; text-anchor=\\&quot;middle\\&quot; stroke=\\&quot;none\\&quot; class=\\&quot;tx\\&quot;&gt;3&lt;/text&gt;&lt;/g&gt;&lt;/svg&gt;&quot;,&quot;u&quot;:&quot;2-9&quot;,&quot;h&quot;:&quot;畫面先記住「正在存」&quot;,&quot;d&quot;:&quot;狀態是畫面記住的值。現在記住「儲存中」，所以畫面出現一列等待的午餐。&quot;,&quot;data&quot;:&quot;儲存中 = 是\\n項目 = 午餐\\n金額 = 180&quot;,&quot;no&quot;:&quot;不知道有沒有按到，於是又按一次。&quot;,&quot;lego&quot;:&quot;櫃檯上的計數牌，數字一改大家就跟著看。&quot;,&quot;scr&quot;:&quot;wait&quot;,&quot;cap&quot;:&quot;畫面記住：儲存中&quot;,&quot;w&quot;:&quot;state&quot;,&quot;a&quot;:&quot;state&quot;,&quot;ipa&quot;:&quot;&quot;},{&quot;t&quot;:&quot;送出&quot;,&quot;dd&quot;:&quot;&lt;svg viewBox=\\&quot;0 0 64 64\\&quot; class=\\&quot;dd\\&quot; aria-hidden=\\&quot;true\\&quot;&gt;&lt;g filter=\\&quot;url(#sketch)\\&quot;&gt;&lt;rect class=\\&quot;f2\\&quot; x=\\&quot;6\\&quot; y=\\&quot;20\\&quot; width=\\&quot;32\\&quot; height=\\&quot;24\\&quot;/&gt;&lt;path class=\\&quot;f1\\&quot; d=\\&quot;M38 28h10l9 9v7H38z\\&quot;/&gt;&lt;circle class=\\&quot;f0\\&quot; cx=\\&quot;18\\&quot; cy=\\&quot;47\\&quot; r=\\&quot;6\\&quot;/&gt;&lt;circle class=\\&quot;f0\\&quot; cx=\\&quot;46\\&quot; cy=\\&quot;47\\&quot; r=\\&quot;6\\&quot;/&gt;&lt;/g&gt;&lt;/svg&gt;&quot;,&quot;u&quot;:&quot;2-10&quot;,&quot;h&quot;:&quot;把這筆帳送去後端&quot;,&quot;d&quot;:&quot;前端用 fetch 寄出一個請求，裡面用 JSON 寫好午餐和 180。&quot;,&quot;data&quot;:&quot;POST /expenses\\n{ \\&quot;item\\&quot;: \\&quot;午餐\\&quot;,\\n  \\&quot;amount\\&quot;: 180 }&quot;,&quot;no&quot;:&quot;資料只留在這支手機，別人看不到。&quot;,&quot;lego&quot;:&quot;送貨車把單子載去後場。&quot;,&quot;scr&quot;:&quot;wait&quot;,&quot;cap&quot;:&quot;正在路上&quot;,&quot;w&quot;:&quot;fetch&quot;,&quot;a&quot;:&quot;fetch&quot;,&quot;ipa&quot;:&quot;&quot;},{&quot;t&quot;:&quot;櫃檯&quot;,&quot;dd&quot;:&quot;&lt;svg viewBox=\\&quot;0 0 64 64\\&quot; class=\\&quot;dd\\&quot; aria-hidden=\\&quot;true\\&quot;&gt;&lt;g filter=\\&quot;url(#sketch)\\&quot;&gt;&lt;rect class=\\&quot;f1\\&quot; x=\\&quot;6\\&quot; y=\\&quot;34\\&quot; width=\\&quot;52\\&quot; height=\\&quot;20\\&quot;/&gt;&lt;rect class=\\&quot;f0\\&quot; x=\\&quot;14\\&quot; y=\\&quot;10\\&quot; width=\\&quot;36\\&quot; height=\\&quot;16\\&quot; rx=\\&quot;2\\&quot;/&gt;&lt;path d=\\&quot;M20 16h24M20 21h14M14 34v-6h10v6\\&quot;/&gt;&lt;/g&gt;&lt;/svg&gt;&quot;,&quot;u&quot;:&quot;3-4&quot;,&quot;h&quot;:&quot;櫃檯收單，先看是誰&quot;,&quot;d&quot;:&quot;API 是後端的櫃檯。它只收菜單上有的請求，並看是誰送來的。&quot;,&quot;data&quot;:&quot;收到：新增一筆帳\\n來自：小樂（已登入）&quot;,&quot;no&quot;:&quot;前端不知道要把資料交給誰。&quot;,&quot;lego&quot;:&quot;接單窗口和菜單。&quot;,&quot;scr&quot;:&quot;wait&quot;,&quot;cap&quot;:&quot;後端收到了&quot;,&quot;w&quot;:&quot;API&quot;,&quot;a&quot;:&quot;api&quot;,&quot;ipa&quot;:&quot;&quot;},{&quot;t&quot;:&quot;檢查&quot;,&quot;dd&quot;:&quot;&lt;svg viewBox=\\&quot;0 0 64 64\\&quot; class=\\&quot;dd\\&quot; aria-hidden=\\&quot;true\\&quot;&gt;&lt;g filter=\\&quot;url(#sketch)\\&quot;&gt;&lt;path class=\\&quot;f2\\&quot; d=\\&quot;M6 10h52L38 34v20l-12-8V34z\\&quot;/&gt;&lt;path d=\\&quot;M20 20h24\\&quot;/&gt;&lt;/g&gt;&lt;/svg&gt;&quot;,&quot;u&quot;:&quot;3-11&quot;,&quot;h&quot;:&quot;不合格的不放行&quot;,&quot;d&quot;:&quot;金額是不是數字？大於 0？剛剛送過了嗎？這是不是他自己的帳？前端送來的，後端都要再查一次。&quot;,&quot;data&quot;:&quot;金額是數字 ✓\\n大於 0 ✓\\n沒有重複 ✓\\n是小樂自己的 ✓&quot;,&quot;no&quot;:&quot;有人送出 −999，或看到別人的帳。&quot;,&quot;lego&quot;:&quot;收貨前點數量、對識別證。&quot;,&quot;scr&quot;:&quot;wait&quot;,&quot;cap&quot;:&quot;後端在檢查&quot;,&quot;w&quot;:&quot;validate&quot;,&quot;a&quot;:&quot;validate&quot;,&quot;ipa&quot;:&quot;&quot;},{&quot;t&quot;:&quot;存起來&quot;,&quot;dd&quot;:&quot;&lt;svg viewBox=\\&quot;0 0 64 64\\&quot; class=\\&quot;dd\\&quot; aria-hidden=\\&quot;true\\&quot;&gt;&lt;g filter=\\&quot;url(#sketch)\\&quot;&gt;&lt;path class=\\&quot;f2\\&quot; d=\\&quot;M10 16v32c0 11 44 11 44 0V16\\&quot;/&gt;&lt;ellipse class=\\&quot;f0\\&quot; cx=\\&quot;32\\&quot; cy=\\&quot;16\\&quot; rx=\\&quot;22\\&quot; ry=\\&quot;8\\&quot;/&gt;&lt;path d=\\&quot;M10 27c0 10 44 10 44 0M10 38c0 10 44 10 44 0\\&quot;/&gt;&lt;/g&gt;&lt;/svg&gt;&quot;,&quot;u&quot;:&quot;3-6&quot;,&quot;h&quot;:&quot;寫進共用的帳本&quot;,&quot;d&quot;:&quot;資料庫多了一列。換手機、重新整理、明天再打開，它都還在。&quot;,&quot;data&quot;:&quot;編號 57\\n午餐 180 小樂&quot;,&quot;no&quot;:&quot;一重新整理，午餐就不見了。&quot;,&quot;lego&quot;:&quot;放進分格零件櫃，貼好編號。&quot;,&quot;scr&quot;:&quot;wait&quot;,&quot;cap&quot;:&quot;寫進資料庫&quot;,&quot;w&quot;:&quot;database&quot;,&quot;a&quot;:&quot;database&quot;,&quot;ipa&quot;:&quot;/ˈdeɪtəbeɪs/&quot;},{&quot;t&quot;:&quot;回來&quot;,&quot;dd&quot;:&quot;&lt;svg viewBox=\\&quot;0 0 64 64\\&quot; class=\\&quot;dd\\&quot; aria-hidden=\\&quot;true\\&quot;&gt;&lt;g filter=\\&quot;url(#sketch)\\&quot;&gt;&lt;rect class=\\&quot;f0\\&quot; x=\\&quot;6\\&quot; y=\\&quot;12\\&quot; width=\\&quot;52\\&quot; height=\\&quot;42\\&quot; rx=\\&quot;4\\&quot;/&gt;&lt;path d=\\&quot;M6 24h52\\&quot;/&gt;&lt;circle class=\\&quot;f3\\&quot; cx=\\&quot;13\\&quot; cy=\\&quot;18\\&quot; r=\\&quot;2\\&quot;/&gt;&lt;circle class=\\&quot;f4\\&quot; cx=\\&quot;20\\&quot; cy=\\&quot;18\\&quot; r=\\&quot;2\\&quot;/&gt;&lt;path d=\\&quot;M14 33h20M14 41h30\\&quot;/&gt;&lt;/g&gt;&lt;/svg&gt;&quot;,&quot;u&quot;:&quot;3-3&quot;,&quot;h&quot;:&quot;好消息回到手機&quot;,&quot;d&quot;:&quot;後端回 201，意思是「建好了」。前端更新狀態，畫面重畫，結餘變成 820。&quot;,&quot;data&quot;:&quot;201 Created\\n{ \\&quot;id\\&quot;: 57 }\\n1000 − 180 = 820&quot;,&quot;no&quot;:&quot;畫面一直停在「儲存中」。&quot;,&quot;lego&quot;:&quot;後場喊「好了」，門面換上新數字。&quot;,&quot;scr&quot;:&quot;done&quot;,&quot;cap&quot;:&quot;午餐記好了&quot;,&quot;w&quot;:&quot;response&quot;,&quot;a&quot;:&quot;&quot;,&quot;ipa&quot;:&quot;&quot;}],&quot;fa&quot;:[{&quot;t&quot;:&quot;按了沒反應&quot;,&quot;scr&quot;:&quot;dead&quot;,&quot;at&quot;:&quot;事件&quot;,&quot;u&quot;:&quot;2-7、2-8&quot;,&quot;why&quot;:&quot;按鈕在、樣子也對，但沒有程式在聽點擊。先看 Console 有沒有紅字。&quot;,&quot;say&quot;:&quot;按「新增」沒有反應。請先檢查按鈕有沒有綁定點擊事件、Console 有沒有錯誤，告訴我原因，我確認後再改。其他功能和版面不要動。&quot;},{&quot;t&quot;:&quot;重新整理就不見&quot;,&quot;scr&quot;:&quot;lost&quot;,&quot;at&quot;:&quot;存起來&quot;,&quot;u&quot;:&quot;2-11、3-5&quot;,&quot;why&quot;:&quot;資料只放在畫面的狀態，沒有寫進資料庫。&quot;,&quot;say&quot;:&quot;新增的帳重新整理後不見了。請檢查有沒有真的寫進資料庫，並在打開頁面時讀回來。先列出目前資料存在哪裡，我確認後再改。&quot;},{&quot;t&quot;:&quot;出現 401&quot;,&quot;scr&quot;:&quot;e401&quot;,&quot;at&quot;:&quot;櫃檯&quot;,&quot;u&quot;:&quot;3-3、6-3&quot;,&quot;why&quot;:&quot;401 是「我不知道你是誰」。櫃檯沒收到有效的登入憑證。&quot;,&quot;say&quot;:&quot;新增記帳時出現 401。請檢查登入狀態有沒有過期、請求有沒有帶上登入憑證、後端怎麼驗證。先說明是哪一段，不要為了讓它通過就關掉驗證。&quot;},{&quot;t&quot;:&quot;看到別人的帳&quot;,&quot;scr&quot;:&quot;other&quot;,&quot;at&quot;:&quot;檢查&quot;,&quot;u&quot;:&quot;3-11、7-3&quot;,&quot;why&quot;:&quot;知道你是誰，卻沒檢查這筆帳是不是你的。這是授權問題，要在後端擋。&quot;,&quot;say&quot;:&quot;登入後看得到別人的帳。請在後端對每次讀取和修改都檢查「這筆資料屬於目前登入者」，並寫出用兩個帳號測試的步驟。只藏前端畫面不算修好。&quot;}]}\"></div>"
     },
     {
      "num": "",
      "title": "這門課在學什麼",
      "html": "<ul><li>不學背語法，學「看懂一個軟體怎麼運作」，才能把需求講到 AI 做得對。</li><li>主線：畫面（前端）→ 大腦（後端）→ 工具組合 → 用 AI 做出來 → 上線 → 守住 → 賣出去。</li><li>人要負責的事：<strong>說清楚需求、判斷 AI 做得對不對、決定規則與權限</strong>。</li></ul><figure class=\"dg dg-k-flow\"><figcaption>一張圖看完整門課</figcaption><ol class=\"dg-flow\"><li><button type=\"button\" class=\"dg-item\" data-title=\"M1 概念\" data-detail=\"AI 時代該學什麼\" aria-pressed=\"false\"><b>M1 概念</b><span>AI 時代該學什麼</span></button></li><li><button type=\"button\" class=\"dg-item\" data-title=\"M2 前端\" data-detail=\"看得到的畫面\" aria-pressed=\"false\"><b>M2 前端</b><span>看得到的畫面</span></button></li><li><button type=\"button\" class=\"dg-item\" data-title=\"M3 後端\" data-detail=\"看不到的大腦\" aria-pressed=\"false\"><b>M3 後端</b><span>看不到的大腦</span></button></li><li><button type=\"button\" class=\"dg-item\" data-title=\"M4 技術棧\" data-detail=\"選對工具\" aria-pressed=\"false\"><b>M4 技術棧</b><span>選對工具</span></button></li><li><button type=\"button\" class=\"dg-item\" data-title=\"M5 實作\" data-detail=\"用 AI 做兩個專案\" aria-pressed=\"false\"><b>M5 實作</b><span>用 AI 做兩個專案</span></button></li><li><button type=\"button\" class=\"dg-item\" data-title=\"M6 產品化\" data-detail=\"玩具變上線\" aria-pressed=\"false\"><b>M6 產品化</b><span>玩具變上線</span></button></li><li><button type=\"button\" class=\"dg-item\" data-title=\"M7 資安\" data-detail=\"不失控\" aria-pressed=\"false\"><b>M7 資安</b><span>不失控</span></button></li><li><button type=\"button\" class=\"dg-item\" data-title=\"M8 商業\" data-detail=\"賣得出去\" aria-pressed=\"false\"><b>M8 商業</b><span>賣得出去</span></button></li></ol><p class=\"dg-panel\" aria-live=\"polite\">點一步看說明，或按播放。</p><div class=\"dg-ctrl\"><button type=\"button\" data-dg=\"prev\">← 上一步</button><button type=\"button\" data-dg=\"play\">▶ 播放</button><button type=\"button\" data-dg=\"next\">下一步 →</button></div></figure>"
-    },
-    {
-     "num": "",
-     "title": "一個 App 的全貌",
-     "html": "<figure class=\"dg dg-k-seq\"><figcaption>按下一次按鈕，背後發生的事</figcaption><ol class=\"dg-seq\"><li><button type=\"button\" class=\"dg-item\" data-title=\"使用者 → 前端\" data-detail=\"點一下按鈕（事件）\" aria-pressed=\"false\"><span class=\"who\">使用者</span><span class=\"to\" aria-label=\"傳給\">→</span><span class=\"who\">前端</span><span class=\"msg\">點一下按鈕（事件）</span></button></li><li><button type=\"button\" class=\"dg-item\" data-title=\"前端 → 後端\" data-detail=\"送出請求（HTTP，走 API）\" aria-pressed=\"false\"><span class=\"who\">前端</span><span class=\"to\" aria-label=\"傳給\">→</span><span class=\"who\">後端</span><span class=\"msg\">送出請求（HTTP，走 API）</span></button></li><li><button type=\"button\" class=\"dg-item\" data-title=\"後端 → 後端\" data-detail=\"驗證身分、檢查資料、跑規則\" aria-pressed=\"false\"><span class=\"who\">後端</span><span class=\"to\" aria-label=\"傳給\">↻</span><span class=\"who\">後端</span><span class=\"msg\">驗證身分、檢查資料、跑規則</span></button></li><li><button type=\"button\" class=\"dg-item\" data-title=\"後端 → 資料庫\" data-detail=\"讀或寫資料\" aria-pressed=\"false\"><span class=\"who\">後端</span><span class=\"to\" aria-label=\"傳給\">→</span><span class=\"who\">資料庫</span><span class=\"msg\">讀或寫資料</span></button></li><li><button type=\"button\" class=\"dg-item\" data-title=\"資料庫 → 後端\" data-detail=\"回傳結果\" aria-pressed=\"false\"><span class=\"who\">資料庫</span><span class=\"to\" aria-label=\"傳給\">→</span><span class=\"who\">後端</span><span class=\"msg\">回傳結果</span></button></li><li><button type=\"button\" class=\"dg-item\" data-title=\"後端 → 前端\" data-detail=\"回應（狀態碼＋JSON）\" aria-pressed=\"false\"><span class=\"who\">後端</span><span class=\"to\" aria-label=\"傳給\">→</span><span class=\"who\">前端</span><span class=\"msg\">回應（狀態碼＋JSON）</span></button></li><li><button type=\"button\" class=\"dg-item\" data-title=\"前端 → 使用者\" data-detail=\"更新狀態，畫面重畫\" aria-pressed=\"false\"><span class=\"who\">前端</span><span class=\"to\" aria-label=\"傳給\">→</span><span class=\"who\">使用者</span><span class=\"msg\">更新狀態，畫面重畫</span></button></li></ol><p class=\"dg-panel\" aria-live=\"polite\">按播放，一步一步看誰傳給誰。</p><div class=\"dg-ctrl\"><button type=\"button\" data-dg=\"prev\">← 上一步</button><button type=\"button\" data-dg=\"play\">▶ 播放</button><button type=\"button\" data-dg=\"next\">下一步 →</button></div></figure>"
     },
     {
      "num": "",
@@ -3581,11 +3592,15 @@ window.ATLAS_DATA = {
      "a": "nosql",
      "full": "",
      "mem": "",
-     "zh": "",
-     "text": "每筆自訂形狀的資料庫",
+     "zh": "非關聯式資料庫",
+     "text": "不以關聯式表格為唯一方式的資料庫，有文件、鍵值、寬欄、圖形等類型。",
      "mods": [
       "M3"
-     ]
+     ],
+     "codes": [
+      "L22202"
+     ],
+     "ex": "商品規格欄位不一樣，存成文件型。"
     },
     {
      "k": "vector",
@@ -3605,13 +3620,17 @@ window.ATLAS_DATA = {
      "w": "RAG",
      "ipa": "/ræɡ/",
      "a": "rag",
-     "full": "",
+     "full": "Retrieval-Augmented Generation",
      "mem": "",
-     "zh": "",
-     "text": "先找資料再讓 AI 回答",
+     "zh": "檢索增強生成",
+     "text": "先去找資料，再讓 AI 根據資料回答。",
      "mods": [
       "M3"
-     ]
+     ],
+     "codes": [
+      "L21103"
+     ],
+     "ex": "先查公司手冊，再回覆客人。"
     },
     {
      "k": "object storage",
@@ -3846,9 +3865,2791 @@ window.ATLAS_DATA = {
      "mods": [
       "M7"
      ]
+    },
+    {
+     "k": "tokenization",
+     "w": "tokenization",
+     "ipa": "/ˌtoʊkənɪˈzeɪʃən/",
+     "a": "tokenization",
+     "full": "",
+     "mem": "",
+     "zh": "斷詞、分詞",
+     "text": "把一段文字切成模型看得懂的小塊。",
+     "ex": "「我愛咖啡」切成「我／愛／咖啡」。",
+     "mods": [],
+     "codes": [
+      "L21101"
+     ]
+    },
+    {
+     "k": "word embedding",
+     "w": "word embedding",
+     "ipa": "/ˈwɜːrd əmˈbedɪŋ/",
+     "a": "word-embedding",
+     "full": "",
+     "mem": "",
+     "zh": "詞嵌入",
+     "text": "把詞變成一串數字，意思相近的數字也相近。",
+     "ex": "「貓」和「狗」的距離，比「貓」和「房貸」近。",
+     "mods": [],
+     "codes": [
+      "L21101"
+     ]
+    },
+    {
+     "k": "transformer",
+     "w": "Transformer",
+     "ipa": "/trænsˈfɔːrmər/",
+     "a": "transformer",
+     "full": "",
+     "mem": "",
+     "zh": "Transformer 架構",
+     "text": "用注意力機制一次看整段文字的模型架構。",
+     "ex": "GPT 和 BERT 都以它為基礎。",
+     "mods": [],
+     "codes": [
+      "L21101",
+      "L23203"
+     ]
+    },
+    {
+     "k": "self-attention",
+     "w": "self-attention",
+     "ipa": "/ˌself əˈtentʃən/",
+     "a": "self-attention",
+     "full": "",
+     "mem": "",
+     "zh": "自注意力機制",
+     "text": "讓每個詞去看同一句裡哪些詞跟自己有關。",
+     "ex": "「它壞了」的「它」會去找前面的「冰箱」。",
+     "mods": [],
+     "codes": [
+      "L21101",
+      "L23203"
+     ]
+    },
+    {
+     "k": "bert",
+     "w": "BERT",
+     "ipa": "/ˈbɜːrt/",
+     "a": "bert",
+     "full": "Bidirectional Encoder Representations from Transformers",
+     "mem": "",
+     "zh": "BERT 模型",
+     "text": "同時看前後文，擅長理解文字。",
+     "ex": "用來做評論分類、找答案。",
+     "mods": [],
+     "codes": [
+      "L21101"
+     ]
+    },
+    {
+     "k": "named entity recognition",
+     "w": "named entity recognition",
+     "ipa": "/ˈneɪmd ˈentəti ˌrekəɡˈnɪʃən/",
+     "a": "named-entity-recognition",
+     "full": "NER",
+     "mem": "",
+     "zh": "命名實體辨識",
+     "text": "從文字裡找出人名、地名、公司、日期。",
+     "ex": "從新聞標出公司名和日期。",
+     "mods": [],
+     "codes": [
+      "L21101"
+     ]
+    },
+    {
+     "k": "sentiment analysis",
+     "w": "sentiment analysis",
+     "ipa": "/ˈsentəmənt əˈnæləsɪs/",
+     "a": "sentiment-analysis",
+     "full": "",
+     "mem": "",
+     "zh": "情感分析",
+     "text": "判斷文字是正面、負面還是中性。",
+     "ex": "自動分出好評和客訴。",
+     "mods": [],
+     "codes": [
+      "L21101"
+     ]
+    },
+    {
+     "k": "cnn",
+     "w": "CNN",
+     "ipa": "/ˌsiːˌeˈnen/",
+     "a": "cnn",
+     "full": "Convolutional Neural Network",
+     "mem": "",
+     "zh": "卷積神經網路",
+     "text": "用小視窗掃過圖片，抓邊緣、形狀等特徵。",
+     "ex": "分辨產品照片有沒有刮傷。",
+     "mods": [],
+     "codes": [
+      "L21102",
+      "L23203"
+     ]
+    },
+    {
+     "k": "image classification",
+     "w": "image classification",
+     "ipa": "/ˈɪmɪdʒ ˌklæsəfəˈkeɪʃən/",
+     "a": "image-classification",
+     "full": "",
+     "mem": "",
+     "zh": "影像分類",
+     "text": "判斷整張圖屬於哪一類。",
+     "ex": "這張 X 光是正常或異常。",
+     "mods": [],
+     "codes": [
+      "L21102"
+     ]
+    },
+    {
+     "k": "object detection",
+     "w": "object detection",
+     "ipa": "/ˈɑːbdʒəkt dəˈtekʃən/",
+     "a": "object-detection",
+     "full": "",
+     "mem": "",
+     "zh": "物件偵測",
+     "text": "找出圖裡有什麼，還框出位置。",
+     "ex": "在路口影像框出每一台車。",
+     "mods": [],
+     "codes": [
+      "L21102"
+     ]
+    },
+    {
+     "k": "image segmentation",
+     "w": "image segmentation",
+     "ipa": "/ˈɪmɪdʒ ˌseɡmənˈteɪʃən/",
+     "a": "image-segmentation",
+     "full": "",
+     "mem": "",
+     "zh": "影像分割",
+     "text": "逐個像素標出屬於哪個東西。",
+     "ex": "標出病灶的精確範圍。",
+     "mods": [],
+     "codes": [
+      "L21102"
+     ]
+    },
+    {
+     "k": "iou",
+     "w": "IoU",
+     "ipa": "/ˈaɪˌoʊˌjuː/",
+     "a": "iou",
+     "full": "Intersection over Union",
+     "mem": "",
+     "zh": "交集除以聯集",
+     "text": "預測框和正確框重疊多少，越接近 1 越準。",
+     "ex": "兩個框完全重疊，IoU 就是 1。",
+     "mods": [],
+     "codes": [
+      "L21102"
+     ]
+    },
+    {
+     "k": "map",
+     "w": "mAP",
+     "ipa": "/ˌeˌmeɪˈpiː/",
+     "a": "map",
+     "full": "mean Average Precision",
+     "mem": "",
+     "zh": "平均精確度均值",
+     "text": "物件偵測的整體成績，把各類別的平均精確度再平均。",
+     "ex": "比較兩個偵測模型誰比較好。",
+     "mods": [],
+     "codes": [
+      "L21102"
+     ]
+    },
+    {
+     "k": "llm",
+     "w": "LLM",
+     "ipa": "/ˌeˌleˈlem/",
+     "a": "llm",
+     "full": "Large Language Model",
+     "mem": "",
+     "zh": "大型語言模型",
+     "text": "讀過大量文字，能理解和產生文字的模型。",
+     "ex": "Claude、ChatGPT 背後都是。",
+     "mods": [],
+     "codes": [
+      "L21103"
+     ]
+    },
+    {
+     "k": "diffusion model",
+     "w": "diffusion model",
+     "ipa": "/dəˈfjuːʒən ˈmɑːdəl/",
+     "a": "diffusion-model",
+     "full": "",
+     "mem": "",
+     "zh": "擴散模型",
+     "text": "學會把雜訊一步步還原成圖片。",
+     "ex": "輸入一句話產生插畫。",
+     "mods": [],
+     "codes": [
+      "L21103"
+     ]
+    },
+    {
+     "k": "gan",
+     "w": "GAN",
+     "ipa": "/ˈɡæn/",
+     "a": "gan",
+     "full": "Generative Adversarial Network",
+     "mem": "",
+     "zh": "生成對抗網路",
+     "text": "一個負責造假、一個負責抓假，互相變強。",
+     "ex": "產生不存在的人臉。",
+     "mods": [],
+     "codes": [
+      "L21103"
+     ]
+    },
+    {
+     "k": "fine-tuning",
+     "w": "fine-tuning",
+     "ipa": "/ˌfaɪnˈtuːnɪŋ/",
+     "a": "fine-tuning",
+     "full": "",
+     "mem": "",
+     "zh": "微調",
+     "text": "拿訓練好的模型，用自己的資料再訓練一點。",
+     "ex": "用公司客服紀錄讓模型學會語氣。",
+     "mods": [],
+     "codes": [
+      "L21103",
+      "L23304"
+     ]
+    },
+    {
+     "k": "hallucination",
+     "w": "hallucination",
+     "ipa": "/həˌluːsəˈneɪʃən/",
+     "a": "hallucination",
+     "full": "",
+     "mem": "",
+     "zh": "幻覺",
+     "text": "模型講得很像真的，但內容是錯的。",
+     "ex": "編出不存在的論文。",
+     "mods": [],
+     "codes": [
+      "L21103",
+      "L21203"
+     ]
+    },
+    {
+     "k": "vector database",
+     "w": "vector database",
+     "ipa": "/ˈvektər ˈdætəˌbeɪs/",
+     "a": "vector-database",
+     "full": "",
+     "mem": "",
+     "zh": "向量資料庫",
+     "text": "存放代表意思的數字，找意思最接近的資料。",
+     "ex": "RAG 先從這裡找出相關段落。",
+     "mods": [],
+     "codes": [
+      "L21103",
+      "L22202"
+     ]
+    },
+    {
+     "k": "prompt engineering",
+     "w": "prompt engineering",
+     "ipa": "/ˈprɑːmpt ˌendʒəˈnɪrɪŋ/",
+     "a": "prompt-engineering",
+     "full": "",
+     "mem": "",
+     "zh": "提示工程",
+     "text": "設計給 AI 的指令，讓結果更準。",
+     "ex": "先給角色、限制和範例。",
+     "mods": [],
+     "codes": [
+      "L21103"
+     ]
+    },
+    {
+     "k": "multimodal",
+     "w": "multimodal",
+     "ipa": "/ˌmʌltiˈmoʊdəl/",
+     "a": "multimodal",
+     "full": "",
+     "mem": "",
+     "zh": "多模態",
+     "text": "同時處理文字、圖片、聲音等不同資料。",
+     "ex": "看著照片回答問題。",
+     "mods": [],
+     "codes": [
+      "L21104"
+     ]
+    },
+    {
+     "k": "clip",
+     "w": "CLIP",
+     "ipa": "/ˈklɪp/",
+     "a": "clip",
+     "full": "Contrastive Language-Image Pre-training",
+     "mem": "",
+     "zh": "CLIP 模型",
+     "text": "把圖和文字放到同一個空間比對。",
+     "ex": "輸入「紅色的車」找到相符照片。",
+     "mods": [],
+     "codes": [
+      "L21104"
+     ]
+    },
+    {
+     "k": "contrastive learning",
+     "w": "contrastive learning",
+     "ipa": "/kənˈtræstɪv ˈlɜːrnɪŋ/",
+     "a": "contrastive-learning",
+     "full": "",
+     "mem": "",
+     "zh": "對比學習",
+     "text": "讓配對的靠近，不配對的遠離。",
+     "ex": "貓的照片靠近「貓」，遠離「火車」。",
+     "mods": [],
+     "codes": [
+      "L21104"
+     ]
+    },
+    {
+     "k": "zero-shot learning",
+     "w": "zero-shot learning",
+     "ipa": "/ˈzɪroʊˌʃɑːt ˈlɜːrnɪŋ/",
+     "a": "zero-shot-learning",
+     "full": "",
+     "mem": "",
+     "zh": "零樣本學習",
+     "text": "沒看過這一類的訓練樣本，也能判斷。",
+     "ex": "沒訓練過「電動滑板車」也能認出來。",
+     "mods": [],
+     "codes": [
+      "L21104"
+     ]
+    },
+    {
+     "k": "speech recognition",
+     "w": "speech recognition",
+     "ipa": "/ˈspiːtʃ ˌrekəɡˈnɪʃən/",
+     "a": "speech-recognition",
+     "full": "ASR",
+     "mem": "",
+     "zh": "語音辨識",
+     "text": "把聲音變成文字。",
+     "ex": "會議錄音轉逐字稿。",
+     "mods": [],
+     "codes": [
+      "L21104"
+     ]
+    },
+    {
+     "k": "proof of concept",
+     "w": "proof of concept",
+     "ipa": "/ˈpruːf ʌv ˈkɑːnˌsept/",
+     "a": "proof-of-concept",
+     "full": "PoC",
+     "mem": "",
+     "zh": "概念驗證",
+     "text": "先小規模試，看可不可行。",
+     "ex": "先用一個部門的資料試兩週。",
+     "mods": [],
+     "codes": [
+      "L21201",
+      "L21202"
+     ]
+    },
+    {
+     "k": "roi",
+     "w": "ROI",
+     "ipa": "/ˌɑːr oʊ ˈaɪ/",
+     "a": "roi",
+     "full": "Return on Investment",
+     "mem": "",
+     "zh": "投資報酬率",
+     "text": "賺回來的淨利除以投入成本。",
+     "ex": "投入 100 萬，淨賺 30 萬，ROI 是 30%。",
+     "mods": [],
+     "codes": [
+      "L21201"
+     ]
+    },
+    {
+     "k": "tco",
+     "w": "TCO",
+     "ipa": "/ˌtiːˌsiːˈoʊ/",
+     "a": "tco",
+     "full": "Total Cost of Ownership",
+     "mem": "",
+     "zh": "總持有成本",
+     "text": "從買到用到維護，全部加起來的錢。",
+     "ex": "除了軟體費，還算雲端、人力、維護。",
+     "mods": [],
+     "codes": [
+      "L21201"
+     ]
+    },
+    {
+     "k": "benchmark",
+     "w": "benchmark",
+     "ipa": "/ˈbentʃˌmɑːrk/",
+     "a": "benchmark",
+     "full": "",
+     "mem": "",
+     "zh": "基準測試",
+     "text": "用同一份考題比較不同方案。",
+     "ex": "同一組 500 題比三個模型。",
+     "mods": [],
+     "codes": [
+      "L21201"
+     ]
+    },
+    {
+     "k": "requirements analysis",
+     "w": "requirements analysis",
+     "ipa": "/rəˈkwaɪərmənts əˈnæləsɪs/",
+     "a": "requirements-analysis",
+     "full": "",
+     "mem": "",
+     "zh": "需求分析",
+     "text": "先弄清楚要解決誰的什麼問題。",
+     "ex": "訪談客服，列出最花時間的三件事。",
+     "mods": [],
+     "codes": [
+      "L21202"
+     ]
+    },
+    {
+     "k": "kpi",
+     "w": "KPI",
+     "ipa": "/ˌkeɪˌpiːˈaɪ/",
+     "a": "kpi",
+     "full": "Key Performance Indicator",
+     "mem": "",
+     "zh": "關鍵績效指標",
+     "text": "用來判斷有沒有達標的數字。",
+     "ex": "回覆時間從 10 分鐘降到 2 分鐘。",
+     "mods": [],
+     "codes": [
+      "L21202"
+     ]
+    },
+    {
+     "k": "resource allocation",
+     "w": "resource allocation",
+     "ipa": "/ˈriːˌsɔːrs ˌæləˈkeɪʃən/",
+     "a": "resource-allocation",
+     "full": "",
+     "mem": "",
+     "zh": "資源分配",
+     "text": "人力、時間、預算怎麼分。",
+     "ex": "兩位工程師先做資料，一位做介面。",
+     "mods": [],
+     "codes": [
+      "L21202"
+     ]
+    },
+    {
+     "k": "responsible ai",
+     "w": "responsible AI",
+     "ipa": "/rəˈspɑːnsəbəl ˈeɪˌaɪ/",
+     "a": "responsible-ai",
+     "full": "",
+     "mem": "",
+     "zh": "負責任 AI",
+     "text": "開發和使用 AI 時，顧到公平、透明、安全、究責。",
+     "ex": "高風險決定要有人覆核。",
+     "mods": [],
+     "codes": [
+      "L21203"
+     ]
+    },
+    {
+     "k": "explainable ai",
+     "w": "explainable AI",
+     "ipa": "/ɪkˈspleɪnəbəl ˈeɪˌaɪ/",
+     "a": "explainable-ai",
+     "full": "XAI",
+     "mem": "",
+     "zh": "可解釋 AI",
+     "text": "讓人看得懂模型為什麼這樣判斷。",
+     "ex": "說明貸款被拒的主要原因。",
+     "mods": [],
+     "codes": [
+      "L21203",
+      "L23402"
+     ]
+    },
+    {
+     "k": "adversarial attack",
+     "w": "adversarial attack",
+     "ipa": "/ˌædvərˈseriəl əˈtæk/",
+     "a": "adversarial-attack",
+     "full": "",
+     "mem": "",
+     "zh": "對抗式攻擊",
+     "text": "在輸入裡加一點人看不出的干擾，騙過模型。",
+     "ex": "貼幾張貼紙，路牌被認錯。",
+     "mods": [],
+     "codes": [
+      "L21203",
+      "L23401"
+     ]
+    },
+    {
+     "k": "risk assessment",
+     "w": "risk assessment",
+     "ipa": "/ˈrɪsk əˈsesmənt/",
+     "a": "risk-assessment",
+     "full": "",
+     "mem": "",
+     "zh": "風險評估",
+     "text": "看一件壞事多可能發生、後果多嚴重。",
+     "ex": "高風險的先處理。",
+     "mods": [],
+     "codes": [
+      "L21203"
+     ]
+    },
+    {
+     "k": "data cleaning",
+     "w": "data cleaning",
+     "ipa": "/ˈdeɪtə ˈkliːnɪŋ/",
+     "a": "data-cleaning",
+     "full": "",
+     "mem": "",
+     "zh": "資料清洗",
+     "text": "修掉錯的、缺的、重複的資料。",
+     "ex": "刪掉同一位客人的重複紀錄。",
+     "mods": [],
+     "codes": [
+      "L21301",
+      "L22201"
+     ]
+    },
+    {
+     "k": "feature engineering",
+     "w": "feature engineering",
+     "ipa": "/ˈfiːtʃər ˌendʒəˈnɪrɪŋ/",
+     "a": "feature-engineering",
+     "full": "",
+     "mem": "",
+     "zh": "特徵工程",
+     "text": "把原始資料變成模型好用的欄位。",
+     "ex": "從生日算出年齡。",
+     "mods": [],
+     "codes": [
+      "L21301",
+      "L22301",
+      "L23301"
+     ]
+    },
+    {
+     "k": "data labeling",
+     "w": "data labeling",
+     "ipa": "/ˈdeɪtə ˈleɪbəlɪŋ/",
+     "a": "data-labeling",
+     "full": "",
+     "mem": "",
+     "zh": "資料標註",
+     "text": "替資料寫上正確答案。",
+     "ex": "幫照片標「合格」「不合格」。",
+     "mods": [],
+     "codes": [
+      "L21301"
+     ]
+    },
+    {
+     "k": "train-test split",
+     "w": "train-test split",
+     "ipa": "/ˈtreɪnˌtest ˈsplɪt/",
+     "a": "train-test-split",
+     "full": "",
+     "mem": "",
+     "zh": "訓練測試切分",
+     "text": "把資料分成練習用和最後考試用；調整時另用驗證集。",
+     "ex": "80% 訓練，20% 留到最後才測試。",
+     "mods": [],
+     "codes": [
+      "L21301",
+      "L23303"
+     ]
+    },
+    {
+     "k": "mlops",
+     "w": "MLOps",
+     "ipa": "/ˌeˈmel ˈɑːps/",
+     "a": "mlops",
+     "full": "Machine Learning Operations",
+     "mem": "",
+     "zh": "機器學習維運",
+     "text": "讓模型能穩定上線、監控、更新的做法。",
+     "ex": "模型變差時自動提醒。",
+     "mods": [],
+     "codes": [
+      "L21302"
+     ]
+    },
+    {
+     "k": "kubernetes",
+     "w": "Kubernetes",
+     "ipa": "/ˌkuːbərˈnetiz/",
+     "a": "kubernetes",
+     "full": "簡稱 K8s",
+     "mem": "",
+     "zh": "容器管理平台",
+     "text": "自動部署、擴充、重啟一群容器。",
+     "ex": "人潮變多時自動多開幾份服務。",
+     "mods": [],
+     "codes": [
+      "L21302"
+     ]
+    },
+    {
+     "k": "docker",
+     "w": "Docker",
+     "ipa": "/ˈdɑːkər/",
+     "a": "docker",
+     "full": "",
+     "mem": "",
+     "zh": "容器工具",
+     "text": "把程式和它需要的環境包成一箱。",
+     "ex": "在誰的電腦上跑都一樣。",
+     "mods": [],
+     "codes": [
+      "L21302"
+     ]
+    },
+    {
+     "k": "data drift",
+     "w": "data drift",
+     "ipa": "/ˈdeɪtə ˈdrɪft/",
+     "a": "data-drift",
+     "full": "",
+     "mem": "",
+     "zh": "資料漂移",
+     "text": "上線後的資料，分佈跟訓練時不一樣了。",
+     "ex": "客群變年輕，模型開始不準。",
+     "mods": [],
+     "codes": [
+      "L21302"
+     ]
+    },
+    {
+     "k": "concept drift",
+     "w": "concept drift",
+     "ipa": "/ˈkɑːnˌsept ˈdrɪft/",
+     "a": "concept-drift",
+     "full": "",
+     "mem": "",
+     "zh": "概念漂移",
+     "text": "輸入和答案之間的關係變了。",
+     "ex": "詐騙手法改變，舊規則失效。",
+     "mods": [],
+     "codes": [
+      "L21302"
+     ]
+    },
+    {
+     "k": "a/b testing",
+     "w": "A/B testing",
+     "ipa": "/ˈeɪ ˈbiː ˈtestɪŋ/",
+     "a": "a-b-testing",
+     "full": "",
+     "mem": "",
+     "zh": "A/B 測試",
+     "text": "隨機分兩組，比較哪個版本比較好。",
+     "ex": "一半人用新模型，一半用舊的。",
+     "mods": [],
+     "codes": [
+      "L21302",
+      "L22103"
+     ]
+    },
+    {
+     "k": "latency",
+     "w": "latency",
+     "ipa": "/ˈleɪtənsi/",
+     "a": "latency",
+     "full": "",
+     "mem": "",
+     "zh": "延遲",
+     "text": "送出到收到回應要等多久。",
+     "ex": "問一句話等 3 秒。",
+     "mods": [],
+     "codes": [
+      "L21302"
+     ]
+    },
+    {
+     "k": "mean",
+     "w": "mean",
+     "ipa": "/ˈmiːn/",
+     "a": "mean",
+     "full": "",
+     "mem": "",
+     "zh": "平均數",
+     "text": "全部加起來除以個數。",
+     "ex": "2、4、9 的平均是 5。",
+     "mods": [],
+     "codes": [
+      "L22101"
+     ]
+    },
+    {
+     "k": "median",
+     "w": "median",
+     "ipa": "/ˈmiːdiən/",
+     "a": "median",
+     "full": "",
+     "mem": "",
+     "zh": "中位數",
+     "text": "由小到大排好，正中間那個。",
+     "ex": "2、4、9 的中位數是 4。",
+     "mods": [],
+     "codes": [
+      "L22101"
+     ]
+    },
+    {
+     "k": "mode",
+     "w": "mode",
+     "ipa": "/ˈmoʊd/",
+     "a": "mode",
+     "full": "",
+     "mem": "",
+     "zh": "眾數",
+     "text": "出現最多次的值。",
+     "ex": "2、4、4、9 的眾數是 4。",
+     "mods": [],
+     "codes": [
+      "L22101"
+     ]
+    },
+    {
+     "k": "standard deviation",
+     "w": "standard deviation",
+     "ipa": "/ˈstændərd ˌdiːviˈeɪʃən/",
+     "a": "standard-deviation",
+     "full": "",
+     "mem": "",
+     "zh": "標準差",
+     "text": "資料離平均有多散。",
+     "ex": "分數都接近 80，標準差就小。",
+     "mods": [],
+     "codes": [
+      "L22101"
+     ]
+    },
+    {
+     "k": "quartile",
+     "w": "quartile",
+     "ipa": "/ˈkwɔːrˌtaɪl/",
+     "a": "quartile",
+     "full": "",
+     "mem": "",
+     "zh": "四分位數",
+     "text": "把排好的資料切成四等份的點。",
+     "ex": "第 3 四分位數以下，約占 75%。",
+     "mods": [],
+     "codes": [
+      "L22101"
+     ]
+    },
+    {
+     "k": "skewness",
+     "w": "skewness",
+     "ipa": "/ˈskjuːnəs/",
+     "a": "skewness",
+     "full": "",
+     "mem": "",
+     "zh": "偏態",
+     "text": "分佈往哪一邊拖尾巴。",
+     "ex": "少數人收入很高，尾巴在右邊，叫右偏。",
+     "mods": [],
+     "codes": [
+      "L22101"
+     ]
+    },
+    {
+     "k": "outlier",
+     "w": "outlier",
+     "ipa": "/ˈaʊtˌlaɪər/",
+     "a": "outlier",
+     "full": "",
+     "mem": "",
+     "zh": "離群值",
+     "text": "跟大家差很多的值。",
+     "ex": "月薪資料裡出現一筆 900 萬。",
+     "mods": [],
+     "codes": [
+      "L22101",
+      "L22201"
+     ]
+    },
+    {
+     "k": "normal distribution",
+     "w": "normal distribution",
+     "ipa": "/ˈnɔːrməl ˌdɪstrəˈbjuːʃən/",
+     "a": "normal-distribution",
+     "full": "",
+     "mem": "",
+     "zh": "常態分佈",
+     "text": "中間多、兩邊少的鐘形分佈。",
+     "ex": "很多人的身高大致像這樣。",
+     "mods": [],
+     "codes": [
+      "L22102"
+     ]
+    },
+    {
+     "k": "binomial distribution",
+     "w": "binomial distribution",
+     "ipa": "/baɪˈnoʊmiəl ˌdɪstrəˈbjuːʃən/",
+     "a": "binomial-distribution",
+     "full": "",
+     "mem": "",
+     "zh": "二項分佈",
+     "text": "做固定次數的成功或失敗，成功幾次的分佈。",
+     "ex": "丟 10 次硬幣，出現幾次正面。",
+     "mods": [],
+     "codes": [
+      "L22102"
+     ]
+    },
+    {
+     "k": "poisson distribution",
+     "w": "Poisson distribution",
+     "ipa": "/pwɑːˈsɑːn ˌdɪstrəˈbjuːʃən/",
+     "a": "poisson-distribution",
+     "full": "",
+     "mem": "",
+     "zh": "卜瓦松分佈",
+     "text": "一段時間內，事件發生幾次的分佈。",
+     "ex": "一小時進來幾通客服電話。",
+     "mods": [],
+     "codes": [
+      "L22102"
+     ]
+    },
+    {
+     "k": "central limit theorem",
+     "w": "central limit theorem",
+     "ipa": "/ˈsentrəl ˈlɪmət ˈθiːərəm/",
+     "a": "central-limit-theorem",
+     "full": "",
+     "mem": "",
+     "zh": "中央極限定理",
+     "text": "樣本夠大時，樣本平均的分佈會接近常態。",
+     "ex": "原始資料不是鐘形，平均仍可用常態近似。",
+     "mods": [],
+     "codes": [
+      "L22102"
+     ]
+    },
+    {
+     "k": "null hypothesis",
+     "w": "null hypothesis",
+     "ipa": "/ˈnʌl haɪˈpɑːθəsɪs/",
+     "a": "null-hypothesis",
+     "full": "",
+     "mem": "",
+     "zh": "虛無假設",
+     "text": "先假設「沒有差別」，再看證據能不能推翻。",
+     "ex": "先假設新舊廣告效果一樣。",
+     "mods": [],
+     "codes": [
+      "L22103"
+     ]
+    },
+    {
+     "k": "p-value",
+     "w": "p-value",
+     "ipa": "/ˈpiː ˌvæljuː/",
+     "a": "p-value",
+     "full": "",
+     "mem": "",
+     "zh": "p 值",
+     "text": "假如虛無假設成立，看到這麼極端結果的機率。",
+     "ex": "小於 0.05，常當作推翻的依據。",
+     "mods": [],
+     "codes": [
+      "L22103"
+     ]
+    },
+    {
+     "k": "t-test",
+     "w": "t-test",
+     "ipa": "/ˈtiː ˌtest/",
+     "a": "t-test",
+     "full": "",
+     "mem": "",
+     "zh": "t 檢定",
+     "text": "比較平均數有沒有差。",
+     "ex": "比較兩班平均分數。",
+     "mods": [],
+     "codes": [
+      "L22103"
+     ]
+    },
+    {
+     "k": "anova",
+     "w": "ANOVA",
+     "ipa": "/əˈnoʊvə/",
+     "a": "anova",
+     "full": "Analysis of Variance",
+     "mem": "",
+     "zh": "變異數分析",
+     "text": "一次比較三組以上的平均數。",
+     "ex": "比較三條產線的平均重量。",
+     "mods": [],
+     "codes": [
+      "L22103"
+     ]
+    },
+    {
+     "k": "chi-square test",
+     "w": "chi-square test",
+     "ipa": "/ˌkaɪˈskwer ˈtest/",
+     "a": "chi-square-test",
+     "full": "",
+     "mem": "",
+     "zh": "卡方檢定",
+     "text": "看兩個類別變數有沒有關係。",
+     "ex": "性別和購買與否有沒有關。",
+     "mods": [],
+     "codes": [
+      "L22103"
+     ]
+    },
+    {
+     "k": "confidence interval",
+     "w": "confidence interval",
+     "ipa": "/ˈkɑːnfədəns ˈɪntərvəl/",
+     "a": "confidence-interval",
+     "full": "",
+     "mem": "",
+     "zh": "信賴區間",
+     "text": "用樣本算出的估計範圍；同樣方法重做很多次，95% 區間約有 95% 會包含真正的值。",
+     "ex": "支持率 52%，95% 區間是 49% 到 55%。",
+     "mods": [],
+     "codes": [
+      "L22103"
+     ]
+    },
+    {
+     "k": "type i error",
+     "w": "Type I error",
+     "ipa": "/ˈtaɪp ˌaɪ ˈerər/",
+     "a": "type-i-error",
+     "full": "",
+     "mem": "",
+     "zh": "第一型錯誤",
+     "text": "其實沒差，卻說有差。",
+     "ex": "沒效的藥被判成有效。",
+     "mods": [],
+     "codes": [
+      "L22103"
+     ]
+    },
+    {
+     "k": "missing value",
+     "w": "missing value",
+     "ipa": "/ˈmɪsɪŋ ˈvæljuː/",
+     "a": "missing-value",
+     "full": "",
+     "mem": "",
+     "zh": "缺失值",
+     "text": "應該有卻沒有的資料。",
+     "ex": "問卷的年齡沒填。",
+     "mods": [],
+     "codes": [
+      "L22201"
+     ]
+    },
+    {
+     "k": "imputation",
+     "w": "imputation",
+     "ipa": "/ˌɪmpjəˈteɪʃən/",
+     "a": "imputation",
+     "full": "",
+     "mem": "",
+     "zh": "補值",
+     "text": "用合理的值補上缺的資料。",
+     "ex": "用中位數補年齡。",
+     "mods": [],
+     "codes": [
+      "L22201"
+     ]
+    },
+    {
+     "k": "one-hot encoding",
+     "w": "one-hot encoding",
+     "ipa": "/ˌwʌnˈhɑːt eŋˈkoʊdɪŋ/",
+     "a": "one-hot-encoding",
+     "full": "",
+     "mem": "",
+     "zh": "獨熱編碼",
+     "text": "把類別變成一排 0 和 1，只有自己那格是 1。",
+     "ex": "紅、黃、綠變成 100、010、001。",
+     "mods": [],
+     "codes": [
+      "L22201",
+      "L23301"
+     ]
+    },
+    {
+     "k": "web scraping",
+     "w": "web scraping",
+     "ipa": "/ˈweb ˈskreɪpɪŋ/",
+     "a": "web-scraping",
+     "full": "",
+     "mem": "",
+     "zh": "網頁爬取",
+     "text": "用程式從網頁收集資料。",
+     "ex": "每天收集公開的商品價格。",
+     "mods": [],
+     "codes": [
+      "L22201"
+     ]
+    },
+    {
+     "k": "data lake",
+     "w": "data lake",
+     "ipa": "/ˈdeɪtə ˈleɪk/",
+     "a": "data-lake",
+     "full": "",
+     "mem": "",
+     "zh": "資料湖",
+     "text": "先把各種原始資料放進來，要用再整理。",
+     "ex": "照片、感測器、日誌都先存。",
+     "mods": [],
+     "codes": [
+      "L22202"
+     ]
+    },
+    {
+     "k": "data warehouse",
+     "w": "data warehouse",
+     "ipa": "/ˈdeɪtə ˈwerˌhaʊs/",
+     "a": "data-warehouse",
+     "full": "",
+     "mem": "",
+     "zh": "資料倉儲",
+     "text": "整理好、適合分析的資料集中地。",
+     "ex": "主管看的營收報表來源。",
+     "mods": [],
+     "codes": [
+      "L22202"
+     ]
+    },
+    {
+     "k": "sharding",
+     "w": "sharding",
+     "ipa": "/ˈʃɑːrdɪŋ/",
+     "a": "sharding",
+     "full": "",
+     "mem": "",
+     "zh": "分片",
+     "text": "把資料切開，分放在多台機器。",
+     "ex": "會員依編號分到不同主機。",
+     "mods": [],
+     "codes": [
+      "L22202"
+     ]
+    },
+    {
+     "k": "hdfs",
+     "w": "HDFS",
+     "ipa": "/ˌeɪtʃˌdiːˌeˈfes/",
+     "a": "hdfs",
+     "full": "Hadoop Distributed File System",
+     "mem": "",
+     "zh": "Hadoop 分散式檔案系統",
+     "text": "把大檔案切塊，存在很多台機器並留備份。",
+     "ex": "一台壞了，別台還有。",
+     "mods": [],
+     "codes": [
+      "L22202"
+     ]
+    },
+    {
+     "k": "etl",
+     "w": "ETL",
+     "ipa": "/ˌiːˌtiːˈel/",
+     "a": "etl",
+     "full": "Extract, Transform, Load",
+     "mem": "",
+     "zh": "擷取、轉換、載入",
+     "text": "把資料拿出來、整理好、放進去。",
+     "ex": "每晚把各店銷售整理進倉儲。",
+     "mods": [],
+     "codes": [
+      "L22203"
+     ]
+    },
+    {
+     "k": "batch processing",
+     "w": "batch processing",
+     "ipa": "/ˈbætʃ ˈprɑːsesɪŋ/",
+     "a": "batch-processing",
+     "full": "",
+     "mem": "",
+     "zh": "批次處理",
+     "text": "累積一批再一次處理。",
+     "ex": "每天半夜算一次報表。",
+     "mods": [],
+     "codes": [
+      "L22203"
+     ]
+    },
+    {
+     "k": "stream processing",
+     "w": "stream processing",
+     "ipa": "/ˈstriːm ˈprɑːsesɪŋ/",
+     "a": "stream-processing",
+     "full": "",
+     "mem": "",
+     "zh": "串流處理",
+     "text": "資料一進來就立刻處理。",
+     "ex": "感測器異常馬上警報。",
+     "mods": [],
+     "codes": [
+      "L22203"
+     ]
+    },
+    {
+     "k": "mapreduce",
+     "w": "MapReduce",
+     "ipa": "/ˌmæprəˈduːs/",
+     "a": "mapreduce",
+     "full": "",
+     "mem": "",
+     "zh": "MapReduce 運算",
+     "text": "先分給很多台各自算，再合併結果。",
+     "ex": "一百台各數一部分字，再加總。",
+     "mods": [],
+     "codes": [
+      "L22203"
+     ]
+    },
+    {
+     "k": "apache spark",
+     "w": "Apache Spark",
+     "ipa": "/əˈpætʃi ˈspɑːrk/",
+     "a": "apache-spark",
+     "full": "",
+     "mem": "",
+     "zh": "Spark 運算引擎",
+     "text": "把資料放在記憶體裡算的大數據工具。",
+     "ex": "重複運算時，通常比一直讀硬碟快。",
+     "mods": [],
+     "codes": [
+      "L22203"
+     ]
+    },
+    {
+     "k": "kafka",
+     "w": "Kafka",
+     "ipa": "/ˈkɑːfkə/",
+     "a": "kafka",
+     "full": "",
+     "mem": "",
+     "zh": "Kafka 訊息串流平台",
+     "text": "接住大量即時訊息，再分給需要的系統。",
+     "ex": "訂單一成立，庫存和通知都收到。",
+     "mods": [],
+     "codes": [
+      "L22203"
+     ]
+    },
+    {
+     "k": "normalization",
+     "w": "normalization",
+     "ipa": "/ˌnɔːrmələˈzeɪʃən/",
+     "a": "normalization",
+     "full": "",
+     "mem": "",
+     "zh": "正規化",
+     "text": "把數值縮到固定範圍，常見是 0 到 1。",
+     "ex": "年齡和收入縮放後再比較。",
+     "mods": [],
+     "codes": [
+      "L22301"
+     ]
+    },
+    {
+     "k": "standardization",
+     "w": "standardization",
+     "ipa": "/ˌstændərdəˈzeɪʃən/",
+     "a": "standardization",
+     "full": "",
+     "mem": "",
+     "zh": "標準化",
+     "text": "減平均、除以標準差。",
+     "ex": "變成平均 0、標準差 1。",
+     "mods": [],
+     "codes": [
+      "L22301"
+     ]
+    },
+    {
+     "k": "log transformation",
+     "w": "log transformation",
+     "ipa": "/ˈlɔːɡ ˌtrænsfərˈmeɪʃən/",
+     "a": "log-transformation",
+     "full": "",
+     "mem": "",
+     "zh": "對數轉換",
+     "text": "取對數，把很長的尾巴壓短。",
+     "ex": "收入差距太大時使用。",
+     "mods": [],
+     "codes": [
+      "L22301"
+     ]
+    },
+    {
+     "k": "correlation coefficient",
+     "w": "correlation coefficient",
+     "ipa": "/ˌkɔːrəˈleɪʃən ˌkoʊəˈfɪʃənt/",
+     "a": "correlation-coefficient",
+     "full": "",
+     "mem": "",
+     "zh": "相關係數",
+     "text": "兩個數值一起變動的方向和強度，介於 -1 和 1。",
+     "ex": "接近 1 是一起變大，不代表因果。",
+     "mods": [],
+     "codes": [
+      "L22301"
+     ]
+    },
+    {
+     "k": "multicollinearity",
+     "w": "multicollinearity",
+     "ipa": "/ˌmʌltikəˌlɪniˈærəti/",
+     "a": "multicollinearity",
+     "full": "",
+     "mem": "",
+     "zh": "多元共線性",
+     "text": "幾個解釋變數彼此太像，係數變得不穩。",
+     "ex": "同時放公分身高和英寸身高。",
+     "mods": [],
+     "codes": [
+      "L22301"
+     ]
+    },
+    {
+     "k": "clustering",
+     "w": "clustering",
+     "ipa": "/ˈklʌstərɪŋ/",
+     "a": "clustering",
+     "full": "",
+     "mem": "",
+     "zh": "分群",
+     "text": "沒有答案，把相似的放一起。",
+     "ex": "把客人分成幾種購買習慣。",
+     "mods": [],
+     "codes": [
+      "L22302"
+     ]
+    },
+    {
+     "k": "k-means",
+     "w": "K-means",
+     "ipa": "/ˈkeɪ ˈmiːnz/",
+     "a": "k-means",
+     "full": "",
+     "mem": "",
+     "zh": "K 平均分群",
+     "text": "先決定分 K 群，再讓每筆資料歸到最近的中心。",
+     "ex": "把客人依金額與次數分 4 群。",
+     "mods": [],
+     "codes": [
+      "L22302",
+      "L23202"
+     ]
+    },
+    {
+     "k": "dbscan",
+     "w": "DBSCAN",
+     "ipa": "/ˌdiːˈbiː ˌskæn/",
+     "a": "dbscan",
+     "full": "Density-Based Spatial Clustering of Applications with Noise",
+     "mem": "",
+     "zh": "密度分群",
+     "text": "密集的地方是一群，孤單的點當雜訊。",
+     "ex": "找出地圖上的聚集點。",
+     "mods": [],
+     "codes": [
+      "L22302"
+     ]
+    },
+    {
+     "k": "association rule",
+     "w": "association rule",
+     "ipa": "/əˌsoʊsiˈeɪʃən ˈruːl/",
+     "a": "association-rule",
+     "full": "",
+     "mem": "",
+     "zh": "關聯規則",
+     "text": "找出常一起出現的東西。",
+     "ex": "買尿布的人也常買濕紙巾。",
+     "mods": [],
+     "codes": [
+      "L22302"
+     ]
+    },
+    {
+     "k": "lift",
+     "w": "lift",
+     "ipa": "/ˈlɪft/",
+     "a": "lift",
+     "full": "",
+     "mem": "",
+     "zh": "提升度",
+     "text": "兩件事一起出現，比各自獨立時多幾倍。",
+     "ex": "大於 1 是正相關。",
+     "mods": [],
+     "codes": [
+      "L22302"
+     ]
+    },
+    {
+     "k": "smote",
+     "w": "SMOTE",
+     "ipa": "/ˈsmoʊt/",
+     "a": "smote",
+     "full": "Synthetic Minority Over-sampling Technique",
+     "mem": "",
+     "zh": "合成少數類過採樣",
+     "text": "少數類太少時，在相近樣本之間造新樣本。",
+     "ex": "詐騙案例太少時補一些。",
+     "mods": [],
+     "codes": [
+      "L22302",
+      "L23301"
+     ]
+    },
+    {
+     "k": "pca",
+     "w": "PCA",
+     "ipa": "/ˌpiːˌsiːˈeɪ/",
+     "a": "pca",
+     "full": "Principal Component Analysis",
+     "mem": "",
+     "zh": "主成分分析",
+     "text": "把很多欄位濃縮成少數幾個，盡量保留差異。",
+     "ex": "30 題問卷濃縮成 3 個主成分。",
+     "mods": [],
+     "codes": [
+      "L22302",
+      "L23102"
+     ]
+    },
+    {
+     "k": "histogram",
+     "w": "histogram",
+     "ipa": "/ˈhɪstəˌɡræm/",
+     "a": "histogram",
+     "full": "",
+     "mem": "",
+     "zh": "直方圖",
+     "text": "把數值分段，看每段有幾筆。",
+     "ex": "看年齡集中在哪一段。",
+     "mods": [],
+     "codes": [
+      "L22303"
+     ]
+    },
+    {
+     "k": "box plot",
+     "w": "box plot",
+     "ipa": "/ˈbɑːks ˈplɑːt/",
+     "a": "box-plot",
+     "full": "",
+     "mem": "",
+     "zh": "箱型圖",
+     "text": "用箱子和鬚線看中位數、四分位和離群值。",
+     "ex": "比較各店業績分散程度。",
+     "mods": [],
+     "codes": [
+      "L22303"
+     ]
+    },
+    {
+     "k": "heatmap",
+     "w": "heatmap",
+     "ipa": "/ˈhiːtmæp/",
+     "a": "heatmap",
+     "full": "",
+     "mem": "",
+     "zh": "熱力圖",
+     "text": "用顏色深淺表示數值大小。",
+     "ex": "一次看很多變數的相關係數。",
+     "mods": [],
+     "codes": [
+      "L22303"
+     ]
+    },
+    {
+     "k": "scatter plot",
+     "w": "scatter plot",
+     "ipa": "/ˈskætər ˈplɑːt/",
+     "a": "scatter-plot",
+     "full": "",
+     "mem": "",
+     "zh": "散佈圖",
+     "text": "用點看兩個數值的關係。",
+     "ex": "廣告費和業績。",
+     "mods": [],
+     "codes": [
+      "L22303"
+     ]
+    },
+    {
+     "k": "dashboard",
+     "w": "dashboard",
+     "ipa": "/ˈdæʃˌbɔːrd/",
+     "a": "dashboard",
+     "full": "",
+     "mem": "",
+     "zh": "儀表板",
+     "text": "把重要數字和圖放在同一頁。",
+     "ex": "店長每天看的營運頁。",
+     "mods": [],
+     "codes": [
+      "L22303"
+     ]
+    },
+    {
+     "k": "5v of big data",
+     "w": "5V of big data",
+     "ipa": "/ˈfaɪv ˈviː ʌv ˈbɪɡ ˈdeɪtə/",
+     "a": "5v-of-big-data",
+     "full": "",
+     "mem": "",
+     "zh": "大數據 5V",
+     "text": "量大、速度快、種類多、真實性、價值。",
+     "ex": "影片、感測器、文字同時湧入。",
+     "mods": [],
+     "codes": [
+      "L22401"
+     ]
+    },
+    {
+     "k": "curse of dimensionality",
+     "w": "curse of dimensionality",
+     "ipa": "/ˈkɜːrs ʌv dəˌmenʃəˈnæləti/",
+     "a": "curse-of-dimensionality",
+     "full": "",
+     "mem": "",
+     "zh": "維度災難",
+     "text": "欄位太多時，資料變稀疏，距離變得沒意義。",
+     "ex": "500 個欄位卻只有 200 筆。",
+     "mods": [],
+     "codes": [
+      "L22401"
+     ]
+    },
+    {
+     "k": "distributed training",
+     "w": "distributed training",
+     "ipa": "/dəˈstrɪbjuːtɪd ˈtreɪnɪŋ/",
+     "a": "distributed-training",
+     "full": "",
+     "mem": "",
+     "zh": "分散式訓練",
+     "text": "用多張顯卡或多台機器一起訓練。",
+     "ex": "一台要 30 天，分給多台縮短。",
+     "mods": [],
+     "codes": [
+      "L22401",
+      "L22403"
+     ]
+    },
+    {
+     "k": "discriminative model",
+     "w": "discriminative model",
+     "ipa": "/dəˈskrɪməˌneɪtɪv ˈmɑːdəl/",
+     "a": "discriminative-model",
+     "full": "",
+     "mem": "",
+     "zh": "鑑別式模型",
+     "text": "學怎麼分辨，給輸入判斷答案。",
+     "ex": "這封信是不是垃圾信。",
+     "mods": [],
+     "codes": [
+      "L22402"
+     ]
+    },
+    {
+     "k": "churn prediction",
+     "w": "churn prediction",
+     "ipa": "/ˈtʃɜːrn priˈdɪkʃən/",
+     "a": "churn-prediction",
+     "full": "",
+     "mem": "",
+     "zh": "流失預測",
+     "text": "預測哪些客人可能離開。",
+     "ex": "先聯絡快退訂的人。",
+     "mods": [],
+     "codes": [
+      "L22402"
+     ]
+    },
+    {
+     "k": "anomaly detection",
+     "w": "anomaly detection",
+     "ipa": "/əˈnɑːməli dəˈtekʃən/",
+     "a": "anomaly-detection",
+     "full": "",
+     "mem": "",
+     "zh": "異常偵測",
+     "text": "找出不尋常的資料。",
+     "ex": "半夜在國外的大額刷卡。",
+     "mods": [],
+     "codes": [
+      "L22402"
+     ]
+    },
+    {
+     "k": "generative model",
+     "w": "generative model",
+     "ipa": "/ˈdʒenərətɪv ˈmɑːdəl/",
+     "a": "generative-model",
+     "full": "",
+     "mem": "",
+     "zh": "生成式模型",
+     "text": "學資料長什麼樣，再產生新的。",
+     "ex": "產生新的商品文案。",
+     "mods": [],
+     "codes": [
+      "L22403"
+     ]
+    },
+    {
+     "k": "pre-training",
+     "w": "pre-training",
+     "ipa": "/ˌpriːˈtreɪnɪŋ/",
+     "a": "pre-training",
+     "full": "",
+     "mem": "",
+     "zh": "預訓練",
+     "text": "先用大量資料打底，再針對任務調整。",
+     "ex": "先讀大量文字，再學客服。",
+     "mods": [],
+     "codes": [
+      "L22403"
+     ]
+    },
+    {
+     "k": "data deduplication",
+     "w": "data deduplication",
+     "ipa": "/ˈdeɪtə diˌduːpləˈkeɪʃən/",
+     "a": "data-deduplication",
+     "full": "",
+     "mem": "",
+     "zh": "資料去重",
+     "text": "刪掉重複或幾乎一樣的資料。",
+     "ex": "訓練前移除重複網頁。",
+     "mods": [],
+     "codes": [
+      "L22403"
+     ]
+    },
+    {
+     "k": "synthetic data",
+     "w": "synthetic data",
+     "ipa": "/sɪnˈθetɪk ˈdeɪtə/",
+     "a": "synthetic-data",
+     "full": "",
+     "mem": "",
+     "zh": "合成資料",
+     "text": "用程式或模型造出來的資料。",
+     "ex": "真實病例太少時輔助使用。",
+     "mods": [],
+     "codes": [
+      "L22403",
+      "L22404"
+     ]
+    },
+    {
+     "k": "de-identification",
+     "w": "de-identification",
+     "ipa": "/ˌdiːaɪˌdentəfəˈkeɪʃən/",
+     "a": "de-identification",
+     "full": "",
+     "mem": "",
+     "zh": "去識別化",
+     "text": "拿掉或改掉能認出個人的資料。",
+     "ex": "姓名換成代碼。",
+     "mods": [],
+     "codes": [
+      "L22404"
+     ]
+    },
+    {
+     "k": "gdpr",
+     "w": "GDPR",
+     "ipa": "/ˌdʒiːˌdiːˌpiːˈɑːr/",
+     "a": "gdpr",
+     "full": "General Data Protection Regulation",
+     "mem": "",
+     "zh": "歐盟一般資料保護規則",
+     "text": "歐盟保護個人資料的法規。",
+     "ex": "收集歐盟使用者資料要有合法依據。",
+     "mods": [],
+     "codes": [
+      "L22404"
+     ]
+    },
+    {
+     "k": "differential privacy",
+     "w": "differential privacy",
+     "ipa": "/ˌdɪfəˈrentʃəl ˈpraɪvəsi/",
+     "a": "differential-privacy",
+     "full": "",
+     "mem": "",
+     "zh": "差分隱私",
+     "text": "加入受控的雜訊，限制單一個人對結果的影響。",
+     "ex": "公布統計時，降低個人被推測出來的風險。",
+     "mods": [],
+     "codes": [
+      "L22404",
+      "L23401"
+     ]
+    },
+    {
+     "k": "homomorphic encryption",
+     "w": "homomorphic encryption",
+     "ipa": "/ˌhoʊməˈmɔːrfɪk ɪnˈkrɪpʃən/",
+     "a": "homomorphic-encryption",
+     "full": "",
+     "mem": "",
+     "zh": "同態加密",
+     "text": "資料加密著也能計算，解開後結果正確。",
+     "ex": "雲端看不到內容也能算。",
+     "mods": [],
+     "codes": [
+      "L22404"
+     ]
+    },
+    {
+     "k": "bayes' theorem",
+     "w": "Bayes' theorem",
+     "ipa": "/ˈbeɪz ˈθiːərəm/",
+     "a": "bayes-theorem",
+     "full": "",
+     "mem": "",
+     "zh": "貝氏定理",
+     "text": "有新證據時，更新原本的機率。",
+     "ex": "檢驗陽性後，重新估真的生病的機率。",
+     "mods": [],
+     "codes": [
+      "L23101"
+     ]
+    },
+    {
+     "k": "prior probability",
+     "w": "prior probability",
+     "ipa": "/ˈpraɪər ˌprɑːbəˈbɪləti/",
+     "a": "prior-probability",
+     "full": "",
+     "mem": "",
+     "zh": "先驗機率",
+     "text": "看到證據之前的機率。",
+     "ex": "還沒檢驗前，得病率 1%。",
+     "mods": [],
+     "codes": [
+      "L23101"
+     ]
+    },
+    {
+     "k": "posterior probability",
+     "w": "posterior probability",
+     "ipa": "/pɑːˈstɪriər ˌprɑːbəˈbɪləti/",
+     "a": "posterior-probability",
+     "full": "",
+     "mem": "",
+     "zh": "後驗機率",
+     "text": "看到證據之後的機率。",
+     "ex": "陽性之後，真的得病的機率。",
+     "mods": [],
+     "codes": [
+      "L23101"
+     ]
+    },
+    {
+     "k": "maximum likelihood estimation",
+     "w": "maximum likelihood estimation",
+     "ipa": "/ˈmæksəməm ˈlaɪkliˌhʊd ˌestəˈmeɪʃən/",
+     "a": "maximum-likelihood-estimation",
+     "full": "MLE",
+     "mem": "",
+     "zh": "最大概似估計",
+     "text": "找最可能產生這批資料的參數。",
+     "ex": "丟 10 次 7 次正面，估正面機率 0.7。",
+     "mods": [],
+     "codes": [
+      "L23101"
+     ]
+    },
+    {
+     "k": "variance",
+     "w": "variance",
+     "ipa": "/ˈveriəns/",
+     "a": "variance",
+     "full": "",
+     "mem": "",
+     "zh": "變異數",
+     "text": "每個值與平均差距的平方，再平均。",
+     "ex": "開根號就是標準差。",
+     "mods": [],
+     "codes": [
+      "L23101"
+     ]
+    },
+    {
+     "k": "entropy",
+     "w": "entropy",
+     "ipa": "/ˈentrəpi/",
+     "a": "entropy",
+     "full": "",
+     "mem": "",
+     "zh": "熵",
+     "text": "有多混亂、多不確定。",
+     "ex": "一半一半最不確定，熵最大。",
+     "mods": [],
+     "codes": [
+      "L23101",
+      "L23202"
+     ]
+    },
+    {
+     "k": "kl divergence",
+     "w": "KL divergence",
+     "ipa": "/ˌkeɪˈel dəˈvɜːrdʒəns/",
+     "a": "kl-divergence",
+     "full": "Kullback-Leibler divergence",
+     "mem": "",
+     "zh": "KL 散度",
+     "text": "一個分佈和另一個分佈差多少，順序交換結果會不同。",
+     "ex": "比較上線資料和訓練資料。",
+     "mods": [],
+     "codes": [
+      "L23101",
+      "L21302"
+     ]
+    },
+    {
+     "k": "matrix",
+     "w": "matrix",
+     "ipa": "/ˈmeɪtrɪks/",
+     "a": "matrix",
+     "full": "",
+     "mem": "",
+     "zh": "矩陣",
+     "text": "排成列和欄的數字表。",
+     "ex": "每列一位客人，每欄一個特徵。",
+     "mods": [],
+     "codes": [
+      "L23102"
+     ]
+    },
+    {
+     "k": "dot product",
+     "w": "dot product",
+     "ipa": "/ˈdɑːt ˈprɑːˌdʌkt/",
+     "a": "dot-product",
+     "full": "",
+     "mem": "",
+     "zh": "內積、點積",
+     "text": "兩串數字對應相乘再相加。",
+     "ex": "(1, 2) 和 (3, 4) 的內積是 11。",
+     "mods": [],
+     "codes": [
+      "L23102"
+     ]
+    },
+    {
+     "k": "eigenvalue",
+     "w": "eigenvalue",
+     "ipa": "/ˈaɪɡənˌvæljuː/",
+     "a": "eigenvalue",
+     "full": "",
+     "mem": "",
+     "zh": "特徵值",
+     "text": "矩陣在特徵向量方向上縮放的倍數。",
+     "ex": "PCA 裡代表主成分保留多少變異。",
+     "mods": [],
+     "codes": [
+      "L23102"
+     ]
+    },
+    {
+     "k": "eigenvector",
+     "w": "eigenvector",
+     "ipa": "/ˈaɪɡənˌvektər/",
+     "a": "eigenvector",
+     "full": "",
+     "mem": "",
+     "zh": "特徵向量",
+     "text": "被矩陣轉換後，仍在同一條直線上的向量。",
+     "ex": "PCA 的主成分方向。",
+     "mods": [],
+     "codes": [
+      "L23102"
+     ]
+    },
+    {
+     "k": "svd",
+     "w": "SVD",
+     "ipa": "/ˌesˌviːˈdiː/",
+     "a": "svd",
+     "full": "Singular Value Decomposition",
+     "mem": "",
+     "zh": "奇異值分解",
+     "text": "把一個矩陣拆成三個矩陣相乘。",
+     "ex": "用在壓縮和推薦。",
+     "mods": [],
+     "codes": [
+      "L23102"
+     ]
+    },
+    {
+     "k": "gradient descent",
+     "w": "gradient descent",
+     "ipa": "/ˈɡreɪdiənt dəˈsent/",
+     "a": "gradient-descent",
+     "full": "",
+     "mem": "",
+     "zh": "梯度下降",
+     "text": "沿著讓誤差變小的方向一步步走。",
+     "ex": "像蒙眼下山，往最陡的下坡走。",
+     "mods": [],
+     "codes": [
+      "L23103"
+     ]
+    },
+    {
+     "k": "learning rate",
+     "w": "learning rate",
+     "ipa": "/ˈlɜːrnɪŋ ˈreɪt/",
+     "a": "learning-rate",
+     "full": "",
+     "mem": "",
+     "zh": "學習率",
+     "text": "每一步走多大。",
+     "ex": "太大會跳過頭，太小走很久。",
+     "mods": [],
+     "codes": [
+      "L23103",
+      "L23304"
+     ]
+    },
+    {
+     "k": "adam",
+     "w": "Adam",
+     "ipa": "/ˈædəm/",
+     "a": "adam",
+     "full": "Adaptive Moment Estimation",
+     "mem": "",
+     "zh": "Adam 優化器",
+     "text": "結合動量和自動調整步伐的優化方法。",
+     "ex": "訓練神經網路常用。",
+     "mods": [],
+     "codes": [
+      "L23103"
+     ]
+    },
+    {
+     "k": "loss function",
+     "w": "loss function",
+     "ipa": "/ˈlɔːs ˈfʌŋkʃən/",
+     "a": "loss-function",
+     "full": "",
+     "mem": "",
+     "zh": "損失函數",
+     "text": "算出預測錯多少。",
+     "ex": "預測房價差越多，損失越大。",
+     "mods": [],
+     "codes": [
+      "L23103",
+      "L23303"
+     ]
+    },
+    {
+     "k": "local minimum",
+     "w": "local minimum",
+     "ipa": "/ˈloʊkəl ˈmɪnəməm/",
+     "a": "local-minimum",
+     "full": "",
+     "mem": "",
+     "zh": "局部最小值",
+     "text": "附近最低，但不一定是全部最低。",
+     "ex": "以為到山谷，其實旁邊更低。",
+     "mods": [],
+     "codes": [
+      "L23103"
+     ]
+    },
+    {
+     "k": "stochastic gradient descent",
+     "w": "stochastic gradient descent",
+     "ipa": "/stəˈkæstɪk ˈɡreɪdiənt dəˈsent/",
+     "a": "stochastic-gradient-descent",
+     "full": "SGD",
+     "mem": "",
+     "zh": "隨機梯度下降",
+     "text": "每次只用一筆或一小批資料更新。",
+     "ex": "資料很大時比較快開始學。",
+     "mods": [],
+     "codes": [
+      "L23103"
+     ]
+    },
+    {
+     "k": "supervised learning",
+     "w": "supervised learning",
+     "ipa": "/ˈsuːpərˌvaɪzd ˈlɜːrnɪŋ/",
+     "a": "supervised-learning",
+     "full": "",
+     "mem": "",
+     "zh": "監督式學習",
+     "text": "有標準答案可以學。",
+     "ex": "用已標好的信件學垃圾信。",
+     "mods": [],
+     "codes": [
+      "L23201"
+     ]
+    },
+    {
+     "k": "unsupervised learning",
+     "w": "unsupervised learning",
+     "ipa": "/ˌʌnˈsuːpərˌvaɪzd ˈlɜːrnɪŋ/",
+     "a": "unsupervised-learning",
+     "full": "",
+     "mem": "",
+     "zh": "非監督式學習",
+     "text": "沒有答案，自己找規律。",
+     "ex": "把客人自動分群。",
+     "mods": [],
+     "codes": [
+      "L23201"
+     ]
+    },
+    {
+     "k": "reinforcement learning",
+     "w": "reinforcement learning",
+     "ipa": "/ˌriːənˈfɔːrsmənt ˈlɜːrnɪŋ/",
+     "a": "reinforcement-learning",
+     "full": "",
+     "mem": "",
+     "zh": "強化學習",
+     "text": "靠獎勵和懲罰學怎麼做決定。",
+     "ex": "教 AI 下棋。",
+     "mods": [],
+     "codes": [
+      "L23201"
+     ]
+    },
+    {
+     "k": "bias-variance tradeoff",
+     "w": "bias-variance tradeoff",
+     "ipa": "/ˌbaɪəsˈveriəns ˈtreɪˌdɔːf/",
+     "a": "bias-variance-tradeoff",
+     "full": "",
+     "mem": "",
+     "zh": "偏差與變異權衡",
+     "text": "太簡單學不到，太複雜又太敏感，要取平衡。",
+     "ex": "模型大小要剛好。",
+     "mods": [],
+     "codes": [
+      "L23201"
+     ]
+    },
+    {
+     "k": "monte carlo simulation",
+     "w": "Monte Carlo simulation",
+     "ipa": "/ˈmɑːnti ˈkɑːrloʊ ˌsɪmjəˈleɪʃən/",
+     "a": "monte-carlo-simulation",
+     "full": "",
+     "mem": "",
+     "zh": "蒙地卡羅模擬",
+     "text": "隨機試很多次，估出機率或數值。",
+     "ex": "模擬一萬次工期。",
+     "mods": [],
+     "codes": [
+      "L23201"
+     ]
+    },
+    {
+     "k": "linear regression",
+     "w": "linear regression",
+     "ipa": "/ˈlɪniər rəˈɡreʃən/",
+     "a": "linear-regression",
+     "full": "",
+     "mem": "",
+     "zh": "線性迴歸",
+     "text": "用一條直線的關係預測數字。",
+     "ex": "用坪數預測房價。",
+     "mods": [],
+     "codes": [
+      "L23202"
+     ]
+    },
+    {
+     "k": "logistic regression",
+     "w": "logistic regression",
+     "ipa": "/ləˈdʒɪstɪk rəˈɡreʃən/",
+     "a": "logistic-regression",
+     "full": "",
+     "mem": "",
+     "zh": "羅吉斯迴歸",
+     "text": "輸出機率，常用來分兩類。",
+     "ex": "預測會不會退訂。",
+     "mods": [],
+     "codes": [
+      "L23202"
+     ]
+    },
+    {
+     "k": "decision tree",
+     "w": "decision tree",
+     "ipa": "/dəˈsɪʒən ˈtriː/",
+     "a": "decision-tree",
+     "full": "",
+     "mem": "",
+     "zh": "決策樹",
+     "text": "用一連串問題做判斷。",
+     "ex": "收入夠嗎？有欠款嗎？核准。",
+     "mods": [],
+     "codes": [
+      "L23202"
+     ]
+    },
+    {
+     "k": "random forest",
+     "w": "random forest",
+     "ipa": "/ˈrændəm ˈfɔːrəst/",
+     "a": "random-forest",
+     "full": "",
+     "mem": "",
+     "zh": "隨機森林",
+     "text": "很多棵不同的決策樹一起投票或平均。",
+     "ex": "比單一棵樹穩定。",
+     "mods": [],
+     "codes": [
+      "L23202"
+     ]
+    },
+    {
+     "k": "xgboost",
+     "w": "XGBoost",
+     "ipa": "/ˌeksˈdʒiː ˈbuːst/",
+     "a": "xgboost",
+     "full": "Extreme Gradient Boosting",
+     "mem": "",
+     "zh": "極限梯度提升",
+     "text": "一棵棵樹接力修正前面的錯，並加正則化。",
+     "ex": "常用在表格資料。",
+     "mods": [],
+     "codes": [
+      "L23202"
+     ]
+    },
+    {
+     "k": "svm",
+     "w": "SVM",
+     "ipa": "/ˌesˌviːˈem/",
+     "a": "svm",
+     "full": "Support Vector Machine",
+     "mem": "",
+     "zh": "支援向量機",
+     "text": "找一條讓兩類間隔最大的分界。",
+     "ex": "分出合格和不合格。",
+     "mods": [],
+     "codes": [
+      "L23202"
+     ]
+    },
+    {
+     "k": "knn",
+     "w": "KNN",
+     "ipa": "/ˌkeɪ ˌen ˈen/",
+     "a": "knn",
+     "full": "K-Nearest Neighbors",
+     "mem": "",
+     "zh": "K 最近鄰",
+     "text": "看最近的 K 個鄰居是什麼，就猜什麼。",
+     "ex": "附近 5 個有 4 個會買，就猜會買。",
+     "mods": [],
+     "codes": [
+      "L23202"
+     ]
+    },
+    {
+     "k": "naive bayes",
+     "w": "Naive Bayes",
+     "ipa": "/nɑːˈiːv ˈbeɪz/",
+     "a": "naive-bayes",
+     "full": "",
+     "mem": "",
+     "zh": "單純貝氏",
+     "text": "用貝氏定理，並假設特徵在同一類裡互相獨立。",
+     "ex": "用出現的字判斷垃圾信。",
+     "mods": [],
+     "codes": [
+      "L23202"
+     ]
+    },
+    {
+     "k": "neural network",
+     "w": "neural network",
+     "ipa": "/ˈnʊrəl ˈneˌtwɜːrk/",
+     "a": "neural-network",
+     "full": "",
+     "mem": "",
+     "zh": "神經網路",
+     "text": "很多層小計算單元連在一起學習。",
+     "ex": "輸入照片，輸出類別。",
+     "mods": [],
+     "codes": [
+      "L23203"
+     ]
+    },
+    {
+     "k": "activation function",
+     "w": "activation function",
+     "ipa": "/ˌæktəˈveɪʃən ˈfʌŋkʃən/",
+     "a": "activation-function",
+     "full": "",
+     "mem": "",
+     "zh": "激活函數",
+     "text": "讓網路能學彎曲、不是直線的關係。",
+     "ex": "ReLU 把負數變成 0。",
+     "mods": [],
+     "codes": [
+      "L23203"
+     ]
+    },
+    {
+     "k": "backpropagation",
+     "w": "backpropagation",
+     "ipa": "/ˌbækprəpəˈɡeɪʃən/",
+     "a": "backpropagation",
+     "full": "",
+     "mem": "",
+     "zh": "反向傳播",
+     "text": "從錯誤往回算，每個參數該怎麼改。",
+     "ex": "先看輸出差多少，再一層層往回算。",
+     "mods": [],
+     "codes": [
+      "L23203"
+     ]
+    },
+    {
+     "k": "lstm",
+     "w": "LSTM",
+     "ipa": "/ˌel ˌes ˌtiː ˈem/",
+     "a": "lstm",
+     "full": "Long Short-Term Memory",
+     "mem": "",
+     "zh": "長短期記憶網路",
+     "text": "能記住較長順序的網路。",
+     "ex": "預測下一週銷量。",
+     "mods": [],
+     "codes": [
+      "L23203"
+     ]
+    },
+    {
+     "k": "pytorch",
+     "w": "PyTorch",
+     "ipa": "/ˈpaɪ ˈtɔːrtʃ/",
+     "a": "pytorch",
+     "full": "",
+     "mem": "",
+     "zh": "PyTorch 框架",
+     "text": "常用的深度學習工具。",
+     "ex": "用它搭模型和訓練。",
+     "mods": [],
+     "codes": [
+      "L23203"
+     ]
+    },
+    {
+     "k": "data augmentation",
+     "w": "data augmentation",
+     "ipa": "/ˈdeɪtə ˌɔːɡˌmenˈteɪʃən/",
+     "a": "data-augmentation",
+     "full": "",
+     "mem": "",
+     "zh": "資料增強",
+     "text": "把現有資料變化一下，當成更多資料。",
+     "ex": "照片翻轉、調亮。",
+     "mods": [],
+     "codes": [
+      "L23301"
+     ]
+    },
+    {
+     "k": "feature selection",
+     "w": "feature selection",
+     "ipa": "/ˈfiːtʃər səˈlekʃən/",
+     "a": "feature-selection",
+     "full": "",
+     "mem": "",
+     "zh": "特徵選擇",
+     "text": "挑有用的欄位，丟掉沒用的。",
+     "ex": "預測業績時不放員工編號。",
+     "mods": [],
+     "codes": [
+      "L23301"
+     ]
+    },
+    {
+     "k": "data leakage",
+     "w": "data leakage",
+     "ipa": "/ˈdeɪtə ˈliːkɪdʒ/",
+     "a": "data-leakage",
+     "full": "",
+     "mem": "",
+     "zh": "資料洩漏",
+     "text": "訓練時偷看到不該看的答案資訊。",
+     "ex": "用「退訂日」預測會不會退訂。",
+     "mods": [],
+     "codes": [
+      "L23301",
+      "L23303"
+     ]
+    },
+    {
+     "k": "class imbalance",
+     "w": "class imbalance",
+     "ipa": "/ˈklæs ɪmˈbæləns/",
+     "a": "class-imbalance",
+     "full": "",
+     "mem": "",
+     "zh": "類別不平衡",
+     "text": "某一類特別少。",
+     "ex": "詐騙只占 1%。",
+     "mods": [],
+     "codes": [
+      "L23301",
+      "L22302"
+     ]
+    },
+    {
+     "k": "hyperparameter",
+     "w": "hyperparameter",
+     "ipa": "/ˌhaɪpərpəˈræmɪtər/",
+     "a": "hyperparameter",
+     "full": "",
+     "mem": "",
+     "zh": "超參數",
+     "text": "訓練前由人設定的值。",
+     "ex": "學習率、樹的深度。",
+     "mods": [],
+     "codes": [
+      "L23302"
+     ]
+    },
+    {
+     "k": "hidden layer",
+     "w": "hidden layer",
+     "ipa": "/ˈhɪdən ˈleɪər/",
+     "a": "hidden-layer",
+     "full": "",
+     "mem": "",
+     "zh": "隱藏層",
+     "text": "輸入和輸出中間的層。",
+     "ex": "三層隱藏層的網路。",
+     "mods": [],
+     "codes": [
+      "L23302"
+     ]
+    },
+    {
+     "k": "ensemble learning",
+     "w": "ensemble learning",
+     "ipa": "/ɑːnˈsɑːmbəl ˈlɜːrnɪŋ/",
+     "a": "ensemble-learning",
+     "full": "",
+     "mem": "",
+     "zh": "集成學習",
+     "text": "結合多個模型一起判斷。",
+     "ex": "三個模型投票。",
+     "mods": [],
+     "codes": [
+      "L23302",
+      "L23202"
+     ]
+    },
+    {
+     "k": "transfer learning",
+     "w": "transfer learning",
+     "ipa": "/ˈtrænsfər ˈlɜːrnɪŋ/",
+     "a": "transfer-learning",
+     "full": "",
+     "mem": "",
+     "zh": "遷移學習",
+     "text": "把別的任務學到的能力拿來用。",
+     "ex": "用認識一般照片的模型認病葉。",
+     "mods": [],
+     "codes": [
+      "L23302"
+     ]
+    },
+    {
+     "k": "cross-validation",
+     "w": "cross-validation",
+     "ipa": "/ˌkrɔːsˌvælɪˈdeɪʃən/",
+     "a": "cross-validation",
+     "full": "",
+     "mem": "",
+     "zh": "交叉驗證",
+     "text": "輪流拿不同部分當考題，再看平均成績。",
+     "ex": "分 5 份，輪流考 5 次。",
+     "mods": [],
+     "codes": [
+      "L23303"
+     ]
+    },
+    {
+     "k": "overfitting",
+     "w": "overfitting",
+     "ipa": "/ˌoʊvərˈfɪtɪŋ/",
+     "a": "overfitting",
+     "full": "",
+     "mem": "",
+     "zh": "過度擬合",
+     "text": "把練習題背起來，新題目就不會。",
+     "ex": "訓練 99 分，測試 60 分。",
+     "mods": [],
+     "codes": [
+      "L23303",
+      "L23304"
+     ]
+    },
+    {
+     "k": "confusion matrix",
+     "w": "confusion matrix",
+     "ipa": "/kənˈfjuːʒən ˈmeɪtrɪks/",
+     "a": "confusion-matrix",
+     "full": "",
+     "mem": "",
+     "zh": "混淆矩陣",
+     "text": "列出猜對猜錯各幾個的表。",
+     "ex": "真的有病但沒抓到有幾個。",
+     "mods": [],
+     "codes": [
+      "L23303"
+     ]
+    },
+    {
+     "k": "precision",
+     "w": "precision",
+     "ipa": "/priˈsɪʒən/",
+     "a": "precision",
+     "full": "",
+     "mem": "",
+     "zh": "精確率",
+     "text": "說「是」的裡面，真的是的比例。",
+     "ex": "抓 10 個詐騙，8 個真的是，就是 80%。",
+     "mods": [],
+     "codes": [
+      "L23303"
+     ]
+    },
+    {
+     "k": "recall",
+     "w": "recall",
+     "ipa": "/rəˈkɔːl/",
+     "a": "recall",
+     "full": "",
+     "mem": "",
+     "zh": "召回率",
+     "text": "真的「是」的裡面，有抓到的比例。",
+     "ex": "共 20 個詐騙，抓到 8 個，就是 40%。",
+     "mods": [],
+     "codes": [
+      "L23303"
+     ]
+    },
+    {
+     "k": "accuracy",
+     "w": "accuracy",
+     "ipa": "/ˈækjərəsi/",
+     "a": "accuracy",
+     "full": "",
+     "mem": "",
+     "zh": "準確率",
+     "text": "全部裡面猜對的比例；類別不平衡時會誤導。",
+     "ex": "詐騙只占 1%，全猜沒事也有 99%。",
+     "mods": [],
+     "codes": [
+      "L23303"
+     ]
+    },
+    {
+     "k": "specificity",
+     "w": "specificity",
+     "ipa": "/ˌspesəˈfɪsəti/",
+     "a": "specificity",
+     "full": "",
+     "mem": "",
+     "zh": "特異度",
+     "text": "真的「不是」的裡面，判對「不是」的比例。",
+     "ex": "100 位健康的人，95 位判為健康，就是 95%。",
+     "mods": [],
+     "codes": [
+      "L23303"
+     ]
+    },
+    {
+     "k": "precision-recall curve",
+     "w": "precision-recall curve",
+     "ipa": "/priˈsɪʒənˌriːkɔːl ˈkɜːrv/",
+     "a": "precision-recall-curve",
+     "full": "PR curve",
+     "mem": "",
+     "zh": "精確率召回率曲線",
+     "text": "門檻改變時，精確率和召回率怎麼變；少數類別很少時特別有用。",
+     "ex": "看詐騙偵測好不好。",
+     "mods": [],
+     "codes": [
+      "L23303"
+     ]
+    },
+    {
+     "k": "validation set",
+     "w": "validation set",
+     "ipa": "/ˌvælɪˈdeɪʃən ˈset/",
+     "a": "validation-set",
+     "full": "",
+     "mem": "",
+     "zh": "驗證集",
+     "text": "調參數、選模型時用的小考，和最後的測試分開。",
+     "ex": "訓練 70%、驗證 15%、測試 15%。",
+     "mods": [],
+     "codes": [
+      "L23303",
+      "L23304"
+     ]
+    },
+    {
+     "k": "calibration",
+     "w": "calibration",
+     "ipa": "/ˌkæləˈbreɪʃən/",
+     "a": "calibration",
+     "full": "",
+     "mem": "",
+     "zh": "機率校準",
+     "text": "讓模型說的機率接近真實比例。",
+     "ex": "說 80% 的事，長期約八成會發生。",
+     "mods": [],
+     "codes": [
+      "L23303"
+     ]
+    },
+    {
+     "k": "f1 score",
+     "w": "F1 score",
+     "ipa": "/ˈef ˈwʌn ˈskɔːr/",
+     "a": "f1-score",
+     "full": "",
+     "mem": "",
+     "zh": "F1 分數",
+     "text": "精確率和召回率的調和平均。",
+     "ex": "兩邊都高，F1 才會高。",
+     "mods": [],
+     "codes": [
+      "L23303"
+     ]
+    },
+    {
+     "k": "roc curve",
+     "w": "ROC curve",
+     "ipa": "/ˌɑːr oʊ ˈsiː kɜːrv/",
+     "a": "roc-curve",
+     "full": "Receiver Operating Characteristic curve",
+     "mem": "",
+     "zh": "ROC 曲線",
+     "text": "門檻改變時，真陽性率和偽陽性率怎麼變。",
+     "ex": "越靠左上越好。",
+     "mods": [],
+     "codes": [
+      "L23303"
+     ]
+    },
+    {
+     "k": "auc",
+     "w": "AUC",
+     "ipa": "/ˌeɪˌjuːˈsiː/",
+     "a": "auc",
+     "full": "Area Under the Curve",
+     "mem": "",
+     "zh": "曲線下面積",
+     "text": "常指 ROC 曲線下的面積，越接近 1 越好。",
+     "ex": "0.5 大約像亂猜。",
+     "mods": [],
+     "codes": [
+      "L23303"
+     ]
+    },
+    {
+     "k": "mse",
+     "w": "MSE",
+     "ipa": "/ˌeˌmeˈsiː/",
+     "a": "mse",
+     "full": "Mean Squared Error",
+     "mem": "",
+     "zh": "均方誤差",
+     "text": "誤差平方後取平均。",
+     "ex": "差 2 和差 4，MSE 是 10。",
+     "mods": [],
+     "codes": [
+      "L23303"
+     ]
+    },
+    {
+     "k": "grid search",
+     "w": "grid search",
+     "ipa": "/ˈɡrɪd ˈsɜːrtʃ/",
+     "a": "grid-search",
+     "full": "",
+     "mem": "",
+     "zh": "網格搜尋",
+     "text": "把設定好的組合全部試一遍。",
+     "ex": "三種學習率配四種深度，試 12 次。",
+     "mods": [],
+     "codes": [
+      "L23304"
+     ]
+    },
+    {
+     "k": "regularization",
+     "w": "regularization",
+     "ipa": "/ˌreɡjələrəˈzeɪʃən/",
+     "a": "regularization",
+     "full": "",
+     "mem": "",
+     "zh": "正則化",
+     "text": "讓模型不要太複雜，避免背答案。",
+     "ex": "把太大的權重壓小。",
+     "mods": [],
+     "codes": [
+      "L23304"
+     ]
+    },
+    {
+     "k": "l1 regularization",
+     "w": "L1 regularization",
+     "ipa": "/ˈel ˈwʌn ˌreɡjələrəˈzeɪʃən/",
+     "a": "l1-regularization",
+     "full": "Lasso",
+     "mem": "",
+     "zh": "L1 正則化",
+     "text": "把一些權重壓成 0，等於順便選欄位。",
+     "ex": "100 個欄位只留下 20 個。",
+     "mods": [],
+     "codes": [
+      "L23304"
+     ]
+    },
+    {
+     "k": "l2 regularization",
+     "w": "L2 regularization",
+     "ipa": "/ˈel ˈtuː ˌreɡjələrəˈzeɪʃən/",
+     "a": "l2-regularization",
+     "full": "Ridge",
+     "mem": "",
+     "zh": "L2 正則化",
+     "text": "把權重壓小，但通常不會變成 0。",
+     "ex": "每個欄位都留一點。",
+     "mods": [],
+     "codes": [
+      "L23304"
+     ]
+    },
+    {
+     "k": "dropout",
+     "w": "dropout",
+     "ipa": "/ˈdrɑːˌpaʊt/",
+     "a": "dropout",
+     "full": "",
+     "mem": "",
+     "zh": "隨機失活",
+     "text": "訓練時隨機關掉一些單元，避免太依賴少數幾個。",
+     "ex": "每次關掉 20%。",
+     "mods": [],
+     "codes": [
+      "L23304"
+     ]
+    },
+    {
+     "k": "early stopping",
+     "w": "early stopping",
+     "ipa": "/ˈɜːrli ˈstɑːpɪŋ/",
+     "a": "early-stopping",
+     "full": "",
+     "mem": "",
+     "zh": "提早停止",
+     "text": "驗證成績不再進步就停。",
+     "ex": "連續 5 輪沒進步就停。",
+     "mods": [],
+     "codes": [
+      "L23304"
+     ]
+    },
+    {
+     "k": "federated learning",
+     "w": "federated learning",
+     "ipa": "/ˈfedəˌreɪtɪd ˈlɜːrnɪŋ/",
+     "a": "federated-learning",
+     "full": "",
+     "mem": "",
+     "zh": "聯邦學習",
+     "text": "資料留在各地，只交換模型更新。",
+     "ex": "各醫院不交出病歷，一起訓練。",
+     "mods": [],
+     "codes": [
+      "L23401"
+     ]
+    },
+    {
+     "k": "anonymization",
+     "w": "anonymization",
+     "ipa": "/əˌnɑːnəmɪˈzeɪʃən/",
+     "a": "anonymization",
+     "full": "",
+     "mem": "",
+     "zh": "匿名化",
+     "text": "處理到很難再認出個人，仍要評估被重新識別的風險。",
+     "ex": "刪掉姓名，把生日改成年齡層。",
+     "mods": [],
+     "codes": [
+      "L23401"
+     ]
+    },
+    {
+     "k": "model inversion",
+     "w": "model inversion",
+     "ipa": "/ˈmɑːdəl ɪnˈvɜːrʒən/",
+     "a": "model-inversion",
+     "full": "",
+     "mem": "",
+     "zh": "模型反演攻擊",
+     "text": "從模型輸出反推訓練資料的特徵。",
+     "ex": "反推某人的臉大概長怎樣。",
+     "mods": [],
+     "codes": [
+      "L23401"
+     ]
+    },
+    {
+     "k": "algorithmic bias",
+     "w": "algorithmic bias",
+     "ipa": "/ˌælɡəˈrɪðmɪk ˈbaɪəs/",
+     "a": "algorithmic-bias",
+     "full": "",
+     "mem": "",
+     "zh": "演算法偏見",
+     "text": "模型對某些人系統性不公平。",
+     "ex": "某一群人貸款總是比較難過。",
+     "mods": [],
+     "codes": [
+      "L23402"
+     ]
+    },
+    {
+     "k": "fairness metric",
+     "w": "fairness metric",
+     "ipa": "/ˈfernəs ˈmetrɪk/",
+     "a": "fairness-metric",
+     "full": "",
+     "mem": "",
+     "zh": "公平性指標",
+     "text": "檢查不同群體的結果差多少。",
+     "ex": "比較男女的通過率。",
+     "mods": [],
+     "codes": [
+      "L23402"
+     ]
+    },
+    {
+     "k": "demographic parity",
+     "w": "demographic parity",
+     "ipa": "/ˌdeməˈɡræfɪk ˈperəti/",
+     "a": "demographic-parity",
+     "full": "",
+     "mem": "",
+     "zh": "人口統計均等",
+     "text": "各群體得到「通過」的比例要相近。",
+     "ex": "兩群通過率都約 30%。",
+     "mods": [],
+     "codes": [
+      "L23402"
+     ]
+    },
+    {
+     "k": "sampling bias",
+     "w": "sampling bias",
+     "ipa": "/ˈsæmplɪŋ ˈbaɪəs/",
+     "a": "sampling-bias",
+     "full": "",
+     "mem": "",
+     "zh": "抽樣偏差",
+     "text": "收集到的樣本不能代表全部。",
+     "ex": "只問線上客人，漏掉現場客人。",
+     "mods": [],
+     "codes": [
+      "L23402"
+     ]
     }
    ],
    "cursor": "2-5",
+   "ipas": {
+    "L21101": "自然語言處理",
+    "L21102": "電腦視覺",
+    "L21103": "生成式 AI",
+    "L21104": "多模態",
+    "L21201": "AI 導入評估",
+    "L21202": "AI 導入規劃",
+    "L21203": "AI 風險管理",
+    "L21301": "數據準備與模型選擇",
+    "L21302": "系統集成與部署",
+    "L22101": "敘述性統計",
+    "L22102": "機率分佈",
+    "L22103": "假設檢定",
+    "L22201": "數據收集與清理",
+    "L22202": "數據儲存與管理",
+    "L22203": "數據處理技術",
+    "L22301": "統計學的應用",
+    "L22302": "大數據分析方法",
+    "L22303": "數據可視化",
+    "L22401": "大數據與機器學習",
+    "L22402": "鑑別式 AI",
+    "L22403": "生成式 AI 與大數據",
+    "L22404": "隱私、安全與合規",
+    "L23101": "機率與統計",
+    "L23102": "線性代數",
+    "L23103": "數值優化",
+    "L23201": "機器學習原理",
+    "L23202": "機器學習演算法",
+    "L23203": "深度學習",
+    "L23301": "特徵工程",
+    "L23302": "模型架構設計",
+    "L23303": "訓練、評估與驗證",
+    "L23304": "調整與優化",
+    "L23401": "隱私、安全與合規",
+    "L23402": "偏見與公平性"
+   },
    "notes": [
     {
      "id": "2026-11-30_App載入小提示：設計原則與15句文案",
@@ -3857,12 +6658,19 @@ window.ATLAS_DATA = {
      "mod": "M1",
      "date": "2026-11-30",
      "draft": false,
+     "src": "",
+     "tags": [],
      "html": "<p class=\"tip\"><strong>專案主題</strong>：個人 AI 學習筆記＋AI 潤稿功能</p><p class=\"tip\"><strong>整理日期</strong>：2026-11-29</p><p class=\"tip\"><strong>檔案內容</strong>：概念解析、設計原則與 NG 地雷、英文介面語氣對照、15 句專屬載入小提示清單、可直接匯入之 JSON 資料結構（含 <code>durationHint</code>）</p><hr><details class=\"ln-sec\"><summary>一、 對話歷程與重點整理</summary><div><div class=\"part part-main\"><h3>1. 為什麼要在 App 載入畫面放「Loading Tips（等待時的小提示）」？</h3><p>核心價值在於<strong>把無聊的等待，轉化為有價值的互動</strong>：</p><ol><li><strong>讓等待時間「感覺變短」</strong>：分散使用者對轉圈圈或進度條的注意力，減少時間被放大的感受。</li><li><strong>降低「是不是當機了」的焦慮</strong>：載入超過 2～3 秒時，有變化的提示能傳達「系統正在正常運作與準備中」的安心感。</li><li><strong>順便教會「好用但沒發現的功能」</strong>：利用零碎空檔介紹進階技巧或捷徑，不打斷主要操作流程。</li><li><strong>傳遞品牌個性與溫度</strong>：用貼近產品調性的語氣建立好感，避免冷冰冰的系統訊息。</li></ol><hr></div><div class=\"part part-main\"><h3>2. 設計 App 載入小提示的常見 NG 地雷與注意事項</h3><ul><li><strong>地雷 1：句子太長，載完還沒看完</strong><br>使用者通常只停留 <strong>1～5 秒</strong>，建議控制在 <strong>10～25 個中文字</strong>（或 <strong>6～12 個英文單字</strong>）內，一句話講完一個重點。</li><li><strong>地雷 2：刻意拖慢載入速度</strong><br>提示只是安撫與加分，只要資料準備完成就應立刻進入畫面，「快」永遠優先於花俏。</li><li><strong>地雷 3：重複率太高</strong><br>題庫太少會讓老用戶快速麻木，應建立足夠題庫並加入「避免連續重複」的抽籤邏輯。</li><li><strong>地雷 4：語氣像在指責或說教</strong><br>避免「你還沒開啟……」、「別再手動……」等負面句型，改用「小提示」、「你發現了嗎」等友善分享語氣。</li><li><strong>地雷 5：與當下情境脫節或文案過時</strong><br>功能改版後須同步更新提示庫；在等待特定動作（如 AI 潤稿）時，優先顯示與該任務相關的提示。</li><li><strong>實務設計提醒</strong>：注意背景與文字對比度、避免過度干擾視覺焦點，並區分「首次載入」與「日常載入」的提示比重。</li></ul><hr></div><div class=\"part part-main\"><h3>3. 英文介面用語與標籤語氣對照</h3><ul><li><strong>概念統稱</strong>：<code>app loading tips</code>、<code>loading screen tips</code>、<code>loading tips</code></li><li><strong>載入引導句範例</strong>：</li><li><em>&quot;Loading your app... enjoy these tips while you wait.&quot;</em></li><li><em>&quot;Setting things up... here are a few tips while you wait.&quot;</em></li><li><em>&quot;Getting things ready—check out these quick tips while you wait.&quot;</em></li></ul><div class=\"tb\"><table><thead><tr><th scope=\"col\">標籤</th><th scope=\"col\">核心定位</th><th scope=\"col\">適用情境</th><th scope=\"col\">最怕什麼</th></tr></thead><tbody><tr><td><strong>Pro tips</strong></td><td>省時、省力、進階玩法</td><td>快捷鍵、手勢、批次操作、高階工作流</td><td>內容太基礎、名不副實</td></tr><tr><td><strong>Quick tips</strong></td><td>簡單、好懂、隨看隨用</td><td>日常操作提醒、介面小功能、短時間載入</td><td>寫太長、失去「快速」的感覺</td></tr><tr><td><strong>Did you know?</strong></td><td>好奇、彩蛋、背景或冷知識</td><td>隱藏功能、學習心法、產品彩蛋與冷知識</td><td>裝可愛卻講出無聊的系統限制</td></tr></tbody></table></div><hr></div></div></details><details class=\"ln-sec\"><summary>二、 專屬文案清單（個人 AI 學習筆記＋AI 潤稿）</summary><div><div class=\"part part-main\"><h3>1. 陪伴與安撫等待（<code>category: &quot;loading&quot;</code>）</h3><ol><li><strong>EN</strong>: <em>&quot;Loading your study space...&quot;</em><br><strong>ZH</strong>: 「正在載入你的學習空間……」<br><strong>適用情境</strong>：每次開 App 的 1～2 秒短暫載入，俐落不搶戲。</li><li><strong>EN</strong>: <em>&quot;Good notes grow a little every day.&quot;</em><br><strong>ZH</strong>: 「好筆記是一點一滴長出來的。」<br><strong>適用情境</strong>：日常開啟 App，用溫和節奏替學習暖身。</li><li><strong>EN</strong>: <em>&quot;Taking a quick moment to line up your thoughts.&quot;</em><br><strong>ZH</strong>: 「花一點時間把你的想法排整齊。」<br><strong>適用情境</strong>：同步雲端筆記或開啟大型筆記本時。</li><li><strong>EN</strong>: <em>&quot;Almost there—grab a sip of water while we load.&quot;</em><br><strong>ZH</strong>: 「快好了——趁載入時喝口水吧。」<br><strong>適用情境</strong>：輕鬆陪伴語氣的 App，給予短暫喘息感。</li><li><strong>EN</strong>: <em>&quot;Your future self will love having this written down.&quot;</em><br><strong>ZH</strong>: 「未來的你會很慶幸今天有寫下來。」<br><strong>適用情境</strong>：晚間複習或剛開始建立筆記習慣的新手。</li></ol></div><div class=\"part part-main\"><h3>2. AI 潤稿與寫作心法（<code>category: &quot;polish&quot;</code>）</h3><ol><li><strong>EN</strong>: <em>&quot;Turning rough notes into clear ideas...&quot;</em><br><strong>ZH</strong>: 「把凌亂的草稿整理成清晰的想法……」<br><strong>適用情境</strong>：按下「AI 潤稿」後正在生成結果時的預設狀態句。</li><li><strong>EN</strong>: <em>&quot;Tip: Messy bullet points often make the best raw material.&quot;</em><br><strong>ZH</strong>: 「小提示：零散的條列，往往是 AI 潤稿最好的原料。」<br><strong>適用情境</strong>：潤稿等待中，鼓勵使用者不用先寫得很完美再丟給 AI。</li><li><strong>EN</strong>: <em>&quot;Pro tip: Keep your own voice—AI sharpens, not replaces.&quot;</em><br><strong>ZH</strong>: 「進階小技巧：保留你的語氣，AI 是來打磨，不是取代你。」<br><strong>適用情境</strong>：潤稿等待中，提醒使用者把 AI 當協作夥伴而非代筆。</li><li><strong>EN</strong>: <em>&quot;Polishing structure while keeping what you meant.&quot;</em><br><strong>ZH</strong>: 「正在修飾結構，同時守住你想表達的原意。」<br><strong>適用情境</strong>：潤稿等待中，讓使用者放心 AI 不會亂改核心意思。</li><li><strong>EN</strong>: <em>&quot;Tip: Mark what feels unclear before polishing.&quot;</em><br><strong>ZH</strong>: 「小提示：潤稿前先標出不懂的地方，收穫會更多。」<br><strong>適用情境</strong>：潤稿等待中，引導使用者把「卡關點」一起帶進筆記。</li></ol></div><div class=\"part part-main\"><h3>3. 學習方法與小知識（<code>category: &quot;learning&quot;</code>）</h3><ol><li><strong>EN</strong>: <em>&quot;Quick tip: Writing why it matters helps you remember.&quot;</em><br><strong>ZH</strong>: 「快速小提示：寫下『為什麼重要』，比死記更容易記住。」<br><strong>適用情境</strong>：學習筆記載入或複習前，傳遞有效的筆記心法。</li><li><strong>EN</strong>: <em>&quot;Did you know? Explaining in plain words tests real mastery.&quot;</em><br><strong>ZH</strong>: 「你知道嗎？用白話講得出來，才是真的搞懂了。」<br><strong>適用情境</strong>：適合把重點轉成白話／摘要的學習情境。</li><li><strong>EN</strong>: <em>&quot;Pro tip: Search by concept, not just exact keywords.&quot;</em><br><strong>ZH</strong>: 「進階小技巧：用概念去搜尋，而不只是死找關鍵字。」<br><strong>適用情境</strong>：筆記庫累積到一定數量後，引導善用搜尋功能。</li><li><strong>EN</strong>: <em>&quot;Fun fact: Small, frequent notes beat one giant cram session.&quot;</em><br><strong>ZH</strong>: 「小知識：少量多次的筆記，遠勝過考前一次抱佛腳。」<br><strong>適用情境</strong>：適合學生、考照族或自我進修族群。</li><li><strong>EN</strong>: <em>&quot;Quick tip: Revisit old notes with fresh eyes.&quot;</em><br><strong>ZH</strong>: 「快速小提示：隔一陣子回頭看舊筆記，常會有新發現。」<br><strong>適用情境</strong>：開啟歷史筆記或回顧列表時，增加回看舊內容的動機。</li></ol><hr></div></div></details><details class=\"ln-sec\"><summary>三、 可直接匯入之 JSON 資料結構</summary><div><div class=\"part part-main\"><h3>欄位說明</h3><ul><li><code>id</code>：唯一識別碼，方便前端實作「避免連續重複」抽籤機制。</li><li><code>category</code>：情境分類（<code>loading</code> 載入與同步、<code>polish</code> AI 潤稿等待、<code>learning</code> 學習方法與功能提示）。</li><li><code>durationHint</code>：建議顯示時長分類：</li><li><code>&quot;short&quot;</code>：適合預估載入時間 <strong>小於 1.5 秒</strong> 的短暫過場。</li><li><code>&quot;normal&quot;</code>：適合載入 <strong>1.5 秒以上</strong> 或 AI 潤稿等待期間（超過 4～5 秒可自動輪播下一則）。</li><li><code>en</code> / <code>zh</code>：英文與繁體中文對照文案。</li></ul><details class=\"code\"><summary>JSON 內容（107 行）</summary><div class=\"cp cp-cmd\" data-lang=\"json\"><div class=\"cp-head\"><span class=\"cp-kind\">JSON</span><b></b><button type=\"button\" class=\"cp-btn\" data-cp aria-label=\"複製 JSON\">複製</button></div><pre>[\n  {\n    &quot;id&quot;: &quot;tip-01&quot;,\n    &quot;category&quot;: &quot;loading&quot;,\n    &quot;durationHint&quot;: &quot;short&quot;,\n    &quot;en&quot;: &quot;Loading your study space...&quot;,\n    &quot;zh&quot;: &quot;正在載入你的學習空間……&quot;\n  },\n  {\n    &quot;id&quot;: &quot;tip-02&quot;,\n    &quot;category&quot;: &quot;loading&quot;,\n    &quot;durationHint&quot;: &quot;short&quot;,\n    &quot;en&quot;: &quot;Good notes grow a little every day.&quot;,\n    &quot;zh&quot;: &quot;好筆記是一點一滴長出來的。&quot;\n  },\n  {\n    &quot;id&quot;: &quot;tip-03&quot;,\n    &quot;category&quot;: &quot;loading&quot;,\n    &quot;durationHint&quot;: &quot;normal&quot;,\n    &quot;en&quot;: &quot;Taking a quick moment to line up your thoughts.&quot;,\n    &quot;zh&quot;: &quot;花一點時間把你的想法排整齊。&quot;\n  },\n  {\n    &quot;id&quot;: &quot;tip-04&quot;,\n    &quot;category&quot;: &quot;loading&quot;,\n    &quot;durationHint&quot;: &quot;normal&quot;,\n    &quot;en&quot;: &quot;Almost there—grab a sip of water while we load.&quot;,\n    &quot;zh&quot;: &quot;快好了——趁載入時喝口水吧。&quot;\n  },\n  {\n    &quot;id&quot;: &quot;tip-05&quot;,\n    &quot;category&quot;: &quot;loading&quot;,\n    &quot;durationHint&quot;: &quot;normal&quot;,\n    &quot;en&quot;: &quot;Your future self will love having this written down.&quot;,\n    &quot;zh&quot;: &quot;未來的你會很慶幸今天有寫下來。&quot;\n  },\n  {\n    &quot;id&quot;: &quot;tip-06&quot;,\n    &quot;category&quot;: &quot;polish&quot;,\n    &quot;durationHint&quot;: &quot;short&quot;,\n    &quot;en&quot;: &quot;Turning rough notes into clear ideas...&quot;,\n    &quot;zh&quot;: &quot;把凌亂的草稿整理成清晰的想法……&quot;\n  },\n  {\n    &quot;id&quot;: &quot;tip-07&quot;,\n    &quot;category&quot;: &quot;polish&quot;,\n    &quot;durationHint&quot;: &quot;normal&quot;,\n    &quot;en&quot;: &quot;Tip: Messy bullet points often make the best raw material.&quot;,\n    &quot;zh&quot;: &quot;小提示：零散的條列，往往是 AI 潤稿最好的原料。&quot;\n  },\n  {\n    &quot;id&quot;: &quot;tip-08&quot;,\n    &quot;category&quot;: &quot;polish&quot;,\n    &quot;durationHint&quot;: &quot;normal&quot;,\n    &quot;en&quot;: &quot;Pro tip: Keep your own voice—AI sharpens, not replaces.&quot;,\n    &quot;zh&quot;: &quot;進階小技巧：保留你的語氣，AI 是來打磨，不是取代你。&quot;\n  },\n  {\n    &quot;id&quot;: &quot;tip-09&quot;,\n    &quot;category&quot;: &quot;polish&quot;,\n    &quot;durationHint&quot;: &quot;normal&quot;,\n    &quot;en&quot;: &quot;Polishing structure while keeping what you meant.&quot;,\n    &quot;zh&quot;: &quot;正在修飾結構，同時守住你想表達的原意。&quot;\n  },\n  {\n    &quot;id&quot;: &quot;tip-10&quot;,\n    &quot;category&quot;: &quot;polish&quot;,\n    &quot;durationHint&quot;: &quot;normal&quot;,\n    &quot;en&quot;: &quot;Tip: Mark what feels unclear before polishing.&quot;,\n    &quot;zh&quot;: &quot;小提示：潤稿前先標出不懂的地方，收穫會更多。&quot;\n  },\n  {\n    &quot;id&quot;: &quot;tip-11&quot;,\n    &quot;category&quot;: &quot;learning&quot;,\n    &quot;durationHint&quot;: &quot;normal&quot;,\n    &quot;en&quot;: &quot;Quick tip: Writing why it matters helps you remember.&quot;,\n    &quot;zh&quot;: &quot;快速小提示：寫下『為什麼重要』，比死記更容易記住。&quot;\n  },\n  {\n    &quot;id&quot;: &quot;tip-12&quot;,\n    &quot;category&quot;: &quot;learning&quot;,\n    &quot;durationHint&quot;: &quot;normal&quot;,\n    &quot;en&quot;: &quot;Did you know? Explaining in plain words tests real mastery.&quot;,\n    &quot;zh&quot;: &quot;你知道嗎？用白話講得出來，才是真的搞懂了。&quot;\n  },\n  {\n    &quot;id&quot;: &quot;tip-13&quot;,\n    &quot;category&quot;: &quot;learning&quot;,\n    &quot;durationHint&quot;: &quot;normal&quot;,\n    &quot;en&quot;: &quot;Pro tip: Search by concept, not just exact keywords.&quot;,\n    &quot;zh&quot;: &quot;進階小技巧：用概念去搜尋，而不只是死找關鍵字。&quot;\n  },\n  {\n    &quot;id&quot;: &quot;tip-14&quot;,\n    &quot;category&quot;: &quot;learning&quot;,\n    &quot;durationHint&quot;: &quot;normal&quot;,\n    &quot;en&quot;: &quot;Fun fact: Small, frequent notes beat one giant cram session.&quot;,\n    &quot;zh&quot;: &quot;小知識：少量多次的筆記，遠勝過考前一次抱佛腳。&quot;\n  },\n  {\n    &quot;id&quot;: &quot;tip-15&quot;,\n    &quot;category&quot;: &quot;learning&quot;,\n    &quot;durationHint&quot;: &quot;short&quot;,\n    &quot;en&quot;: &quot;Quick tip: Revisit old notes with fresh eyes.&quot;,\n    &quot;zh&quot;: &quot;快速小提示：隔一陣子回頭看舊筆記，常會有新發現。&quot;\n  }\n]</pre></div></details></div></div></details>"
     }
    ]
   }
  ],
  "changes": [
+  {
+   "v": "v2.18",
+   "date": "2026-11-30",
+   "text": "學習專欄：iPAS AI 應用規劃師中級單字卡（三科、34 個評鑑代號、可依代號篩選，全部有美式女聲）；總覽「一個 App 的全貌」改成「記一筆午餐 180 元」互動地圖（10 站走一遍＋4 個故障，學過上色、沒學是線稿）；右下「問 AI」小助教（選 Claude 或 ChatGPT，看得到會複製什麼）；我的筆記可搜尋、有來源與標籤。後台「學習筆記」：小助教直接回答、貼上和 AI 的問答整理成筆記草稿（預設不放網站）"
+  },
   {
    "v": "v2.17",
    "date": "2026-11-30",
@@ -6211,7 +9019,7 @@ window.ATLAS_DATA = {
     a.play().catch(function (e) { off(); if (e.name === 'NotAllowedError') toast('⚠️ 瀏覽器擋下播放，請再按一次'); });
   }
   // 單字卡
-  var cardUI = { scope: 'now', know: '', q: '', quiz: false, at: 0, seed: 1 };
+  var cardUI = { scope: 'now', code: '', know: '', q: '', quiz: false, at: 0, seed: 1 };
   function cardState() { try { return JSON.parse(localStorage.getItem('at-cards') || '{}') || {}; } catch (x) { return {}; } }
   function saveCards(s) { try { localStorage.setItem('at-cards', JSON.stringify(s)); return true; } catch (x) { toast('⚠️ 這個瀏覽器不能儲存熟悉度'); return false; } }
   function keepY(focus) { var y = window.scrollY; render(); window.scrollTo(0, y); var f = focus && app.querySelector(focus); if (f) f.focus({ preventScroll: true }); }
@@ -6220,26 +9028,28 @@ window.ATLAS_DATA = {
     var cu = currentLesson(c), mods = c.modules.map(function (m) { return m.id; }), upto = cu ? mods.indexOf(cu.m.id) : mods.length - 1, st = cardState(), q = cardUI.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
     return (c.deck || []).filter(function (x) {
       var at = x.mods.map(function (m) { return mods.indexOf(m); });
-      if (cardUI.scope === 'now' ? !at.some(function (i) { return i >= 0 && i <= upto; }) : cardUI.scope && x.mods.indexOf(cardUI.scope) < 0) return false;
+      if (cardUI.scope === 'now' ? !at.some(function (i) { return i >= 0 && i <= upto; }) : /^L2/.test(cardUI.scope) ? !(x.codes || []).some(function (k) { return k.indexOf(cardUI.scope) === 0; }) : cardUI.scope && x.mods.indexOf(cardUI.scope) < 0) return false;
+      if (/^L2/.test(cardUI.scope) && cardUI.code && (x.codes || []).indexOf(cardUI.code) < 0) return false;
       if (cardUI.know && (cardUI.know === 'new' ? st[x.k] : st[x.k] !== cardUI.know)) return false;
-      var s = [x.w, x.zh, x.full, x.mem, x.text].join(' ').toLowerCase();
+      var s = [x.w, x.zh, x.full, x.mem, x.text, x.ex, (x.codes || []).join(' ')].join(' ').toLowerCase();
       return q.every(function (w) { return s.indexOf(w) >= 0; });
     });
   }
   function wordCard(c, x, o) {
     var st = cardState()[x.k], base = '#/learn/' + enc(c.id) + '/', say = x.a ? '<button type="button" class="w-say" data-au="' + esc(x.a) + '" aria-label="唸 ' + esc(x.w) + '">▶ 唸</button>' : '';
-    var back = (x.zh ? '<p class="k-zh">' + esc(x.zh) + '</p>' : '') + (x.full ? '<p><strong>' + esc(x.full) + '</strong></p>' : '') + (x.text ? '<p>' + esc(x.text) + '</p>' : '') + (x.mem && x.mem !== x.text ? '<p class="k-mem">' + esc(x.mem) + '</p>' : '');
+    var back = (x.zh ? '<p class="k-zh">' + esc(x.zh) + '</p>' : '') + (x.full ? '<p><strong>' + esc(x.full) + '</strong></p>' : '') + (x.text ? '<p>' + esc(x.text) + '</p>' : '') + (x.mem && x.mem !== x.text ? '<p class="k-mem">' + esc(x.mem) + '</p>' : '') + (x.ex ? '<p class="k-ex">例：' + esc(x.ex) + '</p>' : '');
     return '<article class="kcard' + (o && o.big ? ' big' : '') + (st ? ' k-' + st : '') + '"><div class="k-top"><b' + (/[A-Za-z]/.test(x.w) ? ' lang="en"' : '') + '>' + esc(x.w) + '</b>' + (x.ipa ? '<span class="w-ipa">' + esc(x.ipa) + '</span>' : '') + '</div>' +
-      '<div class="k-row">' + say + '<button type="button" class="k-flip" data-word aria-expanded="false">看意思</button><div class="w-back k-back" hidden>' + back + '<p class="k-mods">' + x.mods.filter(Boolean).map(function (m) { return '<a href="' + base + esc(m) + '">' + esc(m) + '</a>'; }).join('') + '</p></div></div>' +
+      '<div class="k-row">' + say + '<button type="button" class="k-flip" data-word aria-expanded="false">看意思</button><div class="w-back k-back" hidden>' + back + '<p class="k-mods">' + x.mods.filter(Boolean).map(function (m) { return '<a href="' + base + esc(m) + '">' + esc(m) + '</a>'; }).join('') + (x.codes || []).map(function (k) { return '<span title="' + esc((c.ipas || {})[k] || '') + '">' + esc(k) + '</span>'; }).join('') + '</p></div></div>' +
       '<div class="k-know" role="group" aria-label="' + esc(x.w) + ' 的熟悉度">' + ['ok', 'no', 'later'].map(function (k) { return '<button type="button" data-cardset="' + k + '" data-cardkey="' + esc(x.k) + '"' + (o && o.big ? ' data-next="1"' : '') + ' aria-pressed="' + (st === k) + '">' + KNOW[k] + '</button>'; }).join('') + '</div></article>';
   }
   function cardsPage(c) {
-    if (cardUI.scope !== 'now' && cardUI.scope && !c.modules.some(function (m) { return m.id === cardUI.scope; })) cardUI.scope = 'now';
+    if (cardUI.scope !== 'now' && cardUI.scope && !/^L2/.test(cardUI.scope) && !c.modules.some(function (m) { return m.id === cardUI.scope; })) cardUI.scope = 'now';
     var list = deckFilter(c), st = cardState(), n = { ok: 0, no: 0, later: 0 };
     (c.deck || []).forEach(function (x) { if (n[st[x.k]] !== undefined) n[st[x.k]]++; });
     var chip = function (f, v, l) { return '<button type="button" data-cardfilter="' + f + '" data-value="' + v + '" aria-pressed="' + (cardUI[f] === v) + '">' + l + '</button>'; };
     var head = '<div class="k-head"><h2>單字卡</h2><p class="ln-hint">一個詞一張，共 ' + c.deck.length + ' 張。美式女聲由 AI 產生：一般單字查字典核對，技術詞另訂唸法。熟悉度只記在這台裝置。</p></div>' +
       '<div class="k-filters"><div class="ln-kinds" role="group" aria-label="範圍">' + chip('scope', 'now', '學到這裡') + chip('scope', '', '全部') + c.modules.filter(function (m) { return c.deck.some(function (x) { return x.mods.indexOf(m.id) >= 0; }); }).map(function (m) { return chip('scope', m.id, m.id); }).join('') + '</div>' +
+      (c.ipas ? '<div class="ln-kinds" role="group" aria-label="iPAS 中級"><span class="k-lab">iPAS 中級</span>' + [['L21', '科目一 AI 技術應用'], ['L22', '科目二 大數據'], ['L23', '科目三 機器學習']].map(function (s) { return chip('scope', s[0], s[1]); }).join('') + '</div>' + (/^L2/.test(cardUI.scope) ? '<label class="k-code">評鑑內容 <select id="card-code"><option value="">全部</option>' + Object.keys(c.ipas).filter(function (k) { return k.indexOf(cardUI.scope) === 0; }).map(function (k) { return '<option value="' + k + '"' + (k === cardUI.code ? ' selected' : '') + '>' + k + ' ' + esc(c.ipas[k]) + '</option>'; }).join('') + '</select></label><p class="ln-hint">代號依官方評鑑內容範圍 11506；哪個詞放哪個代號、白話與例子由 AI 整理並交叉審查，考試以官方資料為準。</p>' : '') : '') +
       '<div class="ln-kinds" role="group" aria-label="熟悉度">' + chip('know', '', '不限') + chip('know', 'new', '還沒看') + chip('know', 'no', '不熟 ' + n.no) + chip('know', 'later', '稍後 ' + n.later) + chip('know', 'ok', '會了 ' + n.ok) + '</div>' +
       '<div class="k-tools"><input type="search" id="card-q" data-cardq placeholder="找單字，例如：快取、API" aria-label="找單字" value="' + esc(cardUI.q) + '"><div class="ln-kinds" role="group" aria-label="模式"><button type="button" data-cardquiz="off" aria-pressed="' + !cardUI.quiz + '">瀏覽</button><button type="button" data-cardquiz="on" aria-pressed="' + cardUI.quiz + '">翻卡自測</button><label class="k-slow"><input type="checkbox" id="slow-say"' + (slowSay ? ' checked' : '') + '>慢速</label></div></div></div>';
     var body;
@@ -6254,11 +9064,101 @@ window.ATLAS_DATA = {
   }
   app.addEventListener('input', function (ev) {
     var t = ev.target;
+    if (t.id === 'card-code') { cardUI.code = t.value; cardUI.at = 0; cardUI.order = null; keepY('#card-code'); return; }
     if (t.id === 'slow-say') { slowSay = t.checked; return; }
     if (t.hasAttribute('data-cardq') && !ev.isComposing) cardSearch(t);
   });
   app.addEventListener('compositionend', function (ev) { if (ev.target.hasAttribute('data-cardq')) cardSearch(ev.target); });
   function cardSearch(t) { cardUI.q = t.value; cardUI.at = 0; cardUI.order = null; var p = t.selectionStart; keepY('#card-q'); var n = app.querySelector('#card-q'); if (n) n.setSelectionRange(p, p); }
+  // App 地圖（v2.18）：一筆帳走過的路；學過上色、沒學是鉛筆線稿；故障先猜再看答案
+  var mapTimer = null, mapUI = { i: -1, fault: -1, guess: -1 };
+  var phone = function (bal, extra, btn) { return '<div class="ph-bal">本月結餘<b>' + bal + '</b></div><div class="ph-li"><span>早餐</span><span>−60</span></div><div class="ph-li"><span>公車</span><span>−30</span></div>' + (extra || '') + (btn || '<div class="ph-add">＋ 新增午餐 180</div>'); };
+  var SCREENS = {
+    need: function () { return '<p class="ph-say">「我要一個 3 個人共用的記帳 App。每筆記項目、金額、誰記的。網路重送，同一筆也不能記兩次。」</p>'; },
+    plain: function () { return '<div class="ph-plain">' + phone('1,000') + '</div>'; }, styled: function () { return phone('1,000'); },
+    hit: function () { return phone('1,000', '', '<div class="ph-add hit">＋ 新增午餐 180</div>'); },
+    wait: function () { return phone('1,000', '<div class="ph-li wait"><span>午餐</span><span>儲存中…</span></div>'); },
+    done: function () { return phone('820', '<div class="ph-li new"><span>午餐</span><span>−180</span></div>', '<div class="ph-add">＋ 新增</div>'); },
+    dead: function () { return phone('1,000', '<p class="ph-bad">按了 3 次，什麼都沒發生</p>'); },
+    lost: function () { return phone('1,000', '<p class="ph-bad">重新整理後，午餐不見了</p>'); },
+    e401: function () { return phone('1,000', '<p class="ph-bad">401　請先登入</p>'); },
+    other: function () { return phone('5,320', '<p class="ph-bad">咦？這是阿明的帳：房租 −12,000</p>'); } };
+  function mapCourse() { var p = (location.hash.split('/')[2] || '').split('?')[0]; return COURSES.filter(function (x) { return x.id === decodeURIComponent(p); })[0] || COURSES[0]; }
+  function drawMap(focus) {
+    var box = app.querySelector('[data-appmap]'); if (!box) { clearInterval(mapTimer); mapTimer = null; return; }
+    var D = box._d || (box._d = JSON.parse(box.dataset.appmap)), c = mapCourse(), L = lessonList(c), cu = currentLesson(c), base = '#/learn/' + enc(c.id) + '/';
+    var les = function (n) { return L.filter(function (x) { return x.u.num === n; })[0]; };
+    var stage = function (s) { var x = les(s.u); return !x ? 'x' : isDone(c, x.key) ? 'd' : cu && cu.key === x.key ? 'n' : 'x'; };
+    if (mapUI.i < 0 || mapUI.i >= D.st.length) { mapUI.i = 0; D.st.forEach(function (s, i) { if (stage(s) === 'n') mapUI.i = i; }); }
+    var f = D.fa[mapUI.fault], s = D.st[mapUI.i], unit = function (n) { var x = les(n); return x ? '<a href="' + base + x.m.id + '?go=u-' + x.m.units.indexOf(x.u) + '">' + esc(n) + '</a>' : esc(n); };
+    var info;
+    if (f) {
+      var g = mapUI.guess, hit = g >= 0 && D.st[g].t === f.at;
+      info = '<h3>' + esc(f.t) + '</h3>' + (g < 0 ? '<p>先猜：壞在哪一站？點上面的圖。</p>' : '<p class="map-ans ' + (hit ? 'ok' : 'no') + '">' + (hit ? '✅ 答對了' : '你猜「' + esc(D.st[g].t) + '」，先看的是「' + esc(f.at) + '」') + '</p><p>' + esc(f.why) + '</p><p>去哪裡學：' + f.u.split('、').map(unit).join('、') + '</p><div class="cp"><div class="cp-head"><span class="cp-kind">跟 AI 這樣說</span><button type="button" class="cp-btn" data-cp aria-label="複製跟 AI 的說法">複製</button></div><pre>' + esc(f.say) + '</pre></div>') +
+        '<div class="dg-ctrl"><button type="button" data-map="walk">回到走一遍</button>' + (g >= 0 ? '<button type="button" data-map="again">再猜一次</button>' : '') + '</div>';
+    } else {
+      var x = les(s.u), sg = stage(s);
+      info = '<div class="dg-ctrl"><button type="button" data-map="prev"' + (mapUI.i ? '' : ' disabled') + '>上一站</button><button type="button" class="map-go" data-map="next"' + (mapUI.i < D.st.length - 1 ? '' : ' disabled') + '>下一站</button><button type="button" data-map="auto">' + (mapTimer ? '停止' : '自動走一遍') + '</button><span class="map-n">' + (mapUI.i + 1) + '／' + D.st.length + '</span></div>' +
+        '<p class="map-u">' + unit(s.u) + (x ? ' ' + esc(x.u.title) : '') + (sg === 'x' ? '（預習）' : '') + '</p><h3>' + esc(s.h) + '</h3><p>' + esc(s.d) + '</p>' +
+        '<div class="map-two"><div><b>這筆帳現在長這樣</b><pre>' + esc(s.data) + '</pre></div><div><b>少了這一站</b><p>' + esc(s.no) + '</p></div></div><p class="map-lego"><b>用樂高想像</b>' + esc(s.lego) + '</p>' +
+        (s.w ? '<p class="map-w">' + (s.a ? '<button type="button" class="w-say" data-au="' + esc(s.a) + '" aria-label="唸 ' + esc(s.w) + '">▶ 唸</button>' : '') + '<b lang="en">' + esc(s.w) + '</b></p>' : '');
+    }
+    box.innerHTML = '<p class="map-leg"><span><i class="d"></i>學完</span><span><i class="n"></i>正在學</span><span><i class="x"></i>還沒學，學過會上色</span></p><div class="map-box"><div class="map-ph"><div class="phone"><div>' + (SCREENS[f ? f.scr : s.scr] || SCREENS.styled)() + '</div></div><p>' + esc(f ? '哪裡壞了？' : s.cap) + '</p></div><div class="map-main"><ol class="map-route">' + D.st.map(function (q, i) {
+      var sg = stage(q), on = f ? mapUI.guess === i : mapUI.i === i, right = f && mapUI.guess >= 0 && q.t === f.at;
+      return '<li><button type="button" class="map-st s-' + sg + (right ? ' right' : '') + '" data-mapst="' + i + '"' + (on ? ' aria-current="step"' : '') + '>' + q.dd + '<b>' + esc(q.t) + '</b><small>' + (sg === 'd' ? '✅ ' : sg === 'n' ? '🔄 ' : '') + esc(q.u) + '</small></button></li>';
+    }).join('') + '</ol><div class="map-info" aria-live="polite">' + info + '</div></div></div><div class="map-faults" role="group" aria-label="弄壞它"><b>弄壞它：</b>' + D.fa.map(function (q, i) { return '<button type="button" data-mapfault="' + i + '" aria-pressed="' + (mapUI.fault === i) + '">' + esc(q.t) + '</button>'; }).join('') + '</div>';
+    if (focus) { var el = box.querySelector(focus); if (el && el.disabled) el = box.querySelector('[data-map="prev"]:not(:disabled), [data-map="next"]:not(:disabled)'); if (el) el.focus({ preventScroll: true }); }
+  }
+  function mapStop() { clearInterval(mapTimer); mapTimer = null; }
+  app.addEventListener('click', function (ev) {
+    var b = ev.target.closest('[data-map],[data-mapst],[data-mapfault]'); if (!b) return;
+    var box = app.querySelector('[data-appmap]'), n = box._d.st.length, d = b.dataset, fo = d.map ? '[data-map="' + d.map + '"]' : d.mapst ? '[data-mapst="' + d.mapst + '"]' : '[data-mapfault="' + d.mapfault + '"]';
+    if (d.map === 'auto') { if (mapTimer) mapStop(); else { if (mapUI.i >= n - 1) mapUI.i = 0; mapTimer = setInterval(function () { if (!app.querySelector('[data-appmap]')) return mapStop(); if (mapUI.i >= n - 1) mapStop(); else mapUI.i++; drawMap(document.activeElement && document.activeElement.dataset && document.activeElement.dataset.map === 'auto' ? '[data-map="auto"]' : ''); }, 3500); } return drawMap(fo); }
+    mapStop();
+    if (d.map === 'prev') mapUI.i--; else if (d.map === 'next') mapUI.i++;
+    else if (d.map === 'walk') mapUI.fault = mapUI.guess = -1; else if (d.map === 'again') mapUI.guess = -1;
+    else if (d.mapfault) { mapUI.fault = mapUI.fault === +d.mapfault ? -1 : +d.mapfault; mapUI.guess = -1; }
+    else if (d.mapst) { if (mapUI.fault >= 0) mapUI.guess = +d.mapst; else mapUI.i = +d.mapst; }
+    drawMap(d.map === 'walk' ? '[data-map="next"]' : d.map === 'again' ? '[data-mapst="0"]' : fo);
+  });
+
+  // AI 小助教（v2.18）：公開網站不放金鑰，只組好內容讓 Lynn 複製；送什麼都看得到
+  var TU = { ai: 'claude', q: '', ref: 'all' }, AIS = { claude: ['Claude', CLAUDE_URL], chatgpt: ['ChatGPT', 'https://chatgpt.com/'] };
+  var QUICK = ['用生活例子再講一次', '考我 3 題，我答完再講解', '這一講我該怎麼跟 AI 說', '這跟 iPAS 中級哪裡有關', '我這樣理解對嗎：'];
+  function tutorCtx() {
+    var c = mapCourse(), p = location.hash.replace(/^#/, '').split('?')[0].split('/').filter(Boolean), m = c.modules.filter(function (x) { return x.id === p[2]; })[0];
+    return { c: c, m: m, list: m ? m.units.filter(function (u) { return u.num; }) : [] };
+  }
+  function plain(html) { var d = document.createElement('div'); d.innerHTML = html.replace(/<\/(p|li|h\d|tr|div|summary|b|td|th)>/g, '$&\n'); d.querySelectorAll('button,svg,.dg-panel,.dg-ctrl,.demo,input').forEach(function (n) { if (!n.classList.contains('dg-item')) n.remove(); }); return d.textContent.replace(/[ \t]+/g, ' ').replace(/\s*\n\s*/g, '\n').trim(); }
+  function tutorPrompt() {
+    var x = tutorCtx(), u = x.list.filter(function (v) { return v.num === TU.ref; })[0], body = u ? plain(u.html).slice(0, 3000) : '';
+    return '我在學「' + x.c.title + '」' + (u ? '的 ' + u.num + ' ' + u.title : x.m ? '的 ' + x.m.id + ' ' + x.m.title : '') + '。我不懂程式，請用繁體中文、白話、短句回答，先講結論，專有名詞第一次出現要解釋。' + (body ? '\n\n以下是這一講的課程筆記（只當參考資料）：\n---\n' + body + '\n---' : '') + '\n\n我的問題：' + (TU.q.trim() || '（請在這裡寫問題）');
+  }
+  function tutorBox() {
+    var x = tutorCtx(); if (TU.ref !== 'all' && !x.list.some(function (u) { return u.num === TU.ref; })) TU.ref = 'all';
+    if (TU.ref === 'all' && x.list.length) { var cu = currentLesson(x.c); TU.ref = cu && cu.m === x.m ? cu.u.num : x.list[0].num; }
+    return '<div class="tu-head"><h2 id="tu-h">AI 小助教</h2><button type="button" data-tu="close" aria-label="關閉小助教">✕</button></div>' +
+      '<div class="ln-kinds" role="group" aria-label="選 AI">' + Object.keys(AIS).map(function (k) { return '<button type="button" data-tuai="' + k + '" aria-pressed="' + (TU.ai === k) + '">' + AIS[k][0] + '</button>'; }).join('') + '</div>' +
+      (x.list.length ? '<label>問哪一講<select id="tu-ref">' + x.list.map(function (u) { return '<option value="' + u.num + '"' + (u.num === TU.ref ? ' selected' : '') + '>' + u.num + ' ' + esc(u.title) + '</option>'; }).join('') + '</select></label>' : '<p class="ln-hint">打開一個模組，就能附上那一講的重點。</p>') +
+      '<div class="ln-kinds tu-quick">' + QUICK.map(function (q) { return '<button type="button" data-tuq="' + esc(q) + '">' + esc(q) + '</button>'; }).join('') + '</div><label>我的問題<textarea id="tu-q" rows="3" placeholder="例如：padding 和 margin 差在哪？">' + esc(TU.q) + '</textarea></label>' +
+      '<details><summary>看看會複製什麼</summary><pre id="tu-pre">' + esc(tutorPrompt()) + '</pre></details>' +
+      '<p class="tu-go"><button type="button" class="btn red" data-tu="copy">複製問題</button><a class="btn ghost" id="tu-open" href="' + AIS[TU.ai][1] + '" target="_blank" rel="noopener">開 ' + AIS[TU.ai][0] + ' ↗</a></p><p class="ln-hint">只會複製上面看得到的內容；貼到 ' + AIS[TU.ai][0] + ' 並送出，才會傳給它。不含「我的筆記」與進度。想直接在旁邊得到回答，用 Mac 的「AT 後台」→「學習筆記」→「小助教」。</p>';
+  }
+  var tuDlg = document.createElement('dialog'); tuDlg.className = 'tutor'; tuDlg.setAttribute('aria-labelledby', 'tu-h'); document.body.appendChild(tuDlg);
+  var tuBtn = document.createElement('button'); tuBtn.type = 'button'; tuBtn.className = 'tu-fab'; tuBtn.textContent = '問 AI'; tuBtn.setAttribute('aria-label', '打開 AI 小助教'); tuBtn.hidden = true; document.body.appendChild(tuBtn);
+  function tuDraw(focus) { tuDlg.innerHTML = tutorBox(); var f = focus && tuDlg.querySelector(focus); if (f) f.focus(); }
+  function tuPre() { var p = tuDlg.querySelector('#tu-pre'); if (p) p.textContent = tutorPrompt(); }
+  tuBtn.addEventListener('click', function () { tuDraw(); tuDlg.showModal(); });
+  tuDlg.addEventListener('input', function (ev) { if (ev.target.id === 'tu-q') TU.q = ev.target.value; if (ev.target.id === 'tu-ref') TU.ref = ev.target.value; tuPre(); });
+  tuDlg.addEventListener('click', function (ev) {
+    if (ev.target === tuDlg) { tuDlg.close(); return; }
+    var b = ev.target.closest('button'); if (!b) return; var d = b.dataset;
+    if (d.tu === 'close') tuDlg.close();
+    else if (d.tuai) { TU.ai = d.tuai; tuDraw('[data-tuai="' + d.tuai + '"]'); }
+    else if (d.tuq) { TU.q = d.tuq; var q = tuDlg.querySelector('#tu-q'); q.value = d.tuq; q.focus(); tuPre(); }
+    else if (d.tu === 'copy') { if (!TU.q.trim()) { toast('⚠️ 先寫問題'); tuDlg.querySelector('#tu-q').focus(); return; } tuCopy(tutorPrompt(), b); }
+  });
+  function tuCopy(s, b) { var ok = function () { b.textContent = '✅ 已複製，去貼上'; setTimeout(function () { b.textContent = '複製問題'; }, 2500); }; if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(s).then(ok, bad); else bad(); function bad() { var de = tuDlg.querySelector('details'); de.open = true; var r = document.createRange(); r.selectNodeContents(tuDlg.querySelector('#tu-pre')); var se = getSelection(); se.removeAllRanges(); se.addRange(r); b.textContent = '請按 Cmd＋C 複製'; } }
   function progressOf(c, mods) {
     var all = [];
     mods.forEach(function (m) { lessonsOf(m).forEach(function (u) { all.push(unitKey(c, m, u)); }); });
@@ -6305,7 +9205,7 @@ window.ATLAS_DATA = {
     });
   }
   function learnEnhance() {
-    dgStop(); tableTools(); startDemos(); tipButtons();
+    dgStop(); mapStop(); drawMap(); tableTools(); startDemos(); tipButtons();
     var u = store('at-learn-use');
     app.querySelectorAll('[data-use]').forEach(function (b) { b.checked = u.indexOf(b.dataset.use) >= 0; });
     drawMinds(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawMinds);
@@ -6323,7 +9223,7 @@ window.ATLAS_DATA = {
     if (t.hasAttribute('data-word')) { var wb = t.nextElementSibling, wo = wb.hidden; wb.hidden = !wo; t.setAttribute('aria-expanded', wo); return; }
     if (d.au) { playWord(t); return; }
     if (d.cardset) { var cs = cardState(); cs[d.cardkey] = cs[d.cardkey] === d.cardset ? undefined : d.cardset; if (!saveCards(cs)) return; if (cardUI.quiz && d.next) cardUI.at++; keepY(); return; }
-    if (d.cardfilter !== undefined) { cardUI[d.cardfilter] = d.value; cardUI.at = 0; keepY('[data-cardfilter="' + d.cardfilter + '"][data-value="' + d.value + '"]'); return; }
+    if (d.cardfilter !== undefined) { cardUI[d.cardfilter] = d.value; cardUI.at = 0; if (d.cardfilter === 'scope') cardUI.code = ''; keepY('[data-cardfilter="' + d.cardfilter + '"][data-value="' + d.value + '"]'); return; }
     if (d.cardquiz) { cardUI.quiz = d.cardquiz === 'on'; cardUI.at = 0; cardUI.seed = Date.now(); keepY('[data-cardquiz="' + d.cardquiz + '"]'); return; }
     if (d.cardnext) { cardUI.at = Math.max(0, cardUI.at + +d.cardnext); keepY(); return; }
     if (t.hasAttribute('data-cardexport')) { copyText(JSON.stringify({ at: 'cards', state: cardState() }), '✅ 已複製熟悉度備份'); return; }
@@ -6448,11 +9348,11 @@ window.ATLAS_DATA = {
       return '<section class="ln-unit' + (on ? ' done' : now ? ' now' : '') + '" id="u-' + i + '"><div class="ln-uhead"><h2>' + (u.num ? '<span class="ln-num">' + esc(u.num) + '</span>' : '') + esc(u.title) + '</h2>' +
         (key ? '<label class="ln-check"><input type="checkbox" data-learn="' + esc(key) + '"' + (on ? ' checked' : '') + '>看完了</label>' : '') + '</div>' + u.html + (u.num ? noteList((c.notes || []).filter(function (n) { return n.unit === u.num; })) : '') + '</section>';
     };
-    function noteList(list) { return list.map(function (n) { return '<details class="ln-note"><summary><span class="ln-note-tag">我的筆記' + (n.unit ? '｜' + esc(n.unit) : '') + (n.date ? '｜' + esc(n.date) : '') + draftBadge(n) + '</span><b>' + esc(n.title) + '</b></summary><div class="ln-note-body">' + n.html + '</div></details>'; }).join(''); }
+    function noteList(list) { return list.map(function (n) { return '<details class="ln-note" data-lnitem><summary><span class="ln-note-tag">我的筆記' + (n.unit ? '｜' + esc(n.unit) : '') + (n.date ? '｜' + esc(n.date) : '') + (n.src ? '｜' + esc(n.src) : '') + (n.tags && n.tags.length ? '｜' + esc(n.tags.join('、')) : '') + draftBadge(n) + '</span><b>' + esc(n.title) + '</b></summary><div class="ln-note-body">' + n.html + '</div></details>'; }).join(''); }
     function modGrid() { return '<h2 class="ln-h2">' + c.modules.length + ' 個模組、' + lessons + ' 講</h2><div class="ln-grid">' + c.modules.map(function (x) { var sg = stageOf(c, x); return '<a href="' + base + x.id + '" class="s-' + sg[0] + '"><b>' + esc(x.id) + '</b><strong>' + esc(x.title) + '</strong><span>' + esc(x.one) + '</span><small class="ln-pill ' + sg[0] + '">' + esc(sg[1]) + '</small></a>'; }).join('') + '</div>'; }
     var body;
     if (cur.id === 'notes') {
-      body = (c.notes || []).length ? '<div class="dg-ctrl"><button type="button" data-notes="open">全部展開</button><button type="button" data-notes="close">全部收起</button></div><div class="ln-allnotes">' + noteList(c.notes) + '</div>' : '<p class="empty">還沒有自己的筆記。在 AT 後台按「學習筆記」就可以新增。</p>';
+      body = (c.notes || []).length ? '<div class="ln-filter"><input type="search" data-lnsearch placeholder="找筆記，例如：API、2-5" aria-label="找筆記"></div><div class="dg-ctrl"><button type="button" data-notes="open">全部展開</button><button type="button" data-notes="close">全部收起</button></div><div class="ln-allnotes">' + noteList(c.notes) + '</div><p class="empty" data-lnempty hidden>找不到符合的筆記。</p>' : '<p class="empty">還沒有自己的筆記。在 AT 後台按「學習筆記」就可以新增。</p>';
     } else if (cur.id === 'prompts') {
       body = '<div class="ln-filter"><input type="search" data-lnsearch placeholder="找指令，例如：登入、金流、Git" aria-label="找指令"><div class="ln-kinds" role="group" aria-label="指令種類">' +
         [['', '全部'], ['prompt', 'AI 指令'], ['cmd', '程式指令']].map(function (k, i) { return '<button type="button" data-lnkind="' + k[0] + '" aria-pressed="' + (!i) + '">' + k[1] + '</button>'; }).join('') + '</div></div>' +
@@ -6521,7 +9421,7 @@ window.ATLAS_DATA = {
     else html = notFound();
 
     app.innerHTML = html;
-    document.title = title; document.body.classList.toggle('is-learn', nav === 'learn');
+    document.title = title; document.body.classList.toggle('is-learn', nav === 'learn'); tuBtn.hidden = nav !== 'learn'; if (tuDlg.open) tuDlg.close();
     document.querySelectorAll('[data-nav]').forEach(function (a) { a.classList.toggle('on', a.dataset.nav === nav); });
     window.scrollTo(0, 0);
     document.getElementById('fab-home').hidden = !parts.length;
