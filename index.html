@@ -2,8 +2,8 @@
 <html lang="zh-Hant-TW">
 <head>
 <meta name="robots" content="noindex,nofollow">
-<meta name="at-version" content="v2.13">
-<meta name="at-build" content="f9f67e983a3989c6">
+<meta name="at-version" content="v2.14">
+<meta name="at-build" content="0a152adae23f1515">
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -715,6 +715,104 @@ body.zooming { overflow: hidden; }
 .cardblock { border-radius: 12px; overflow: hidden; box-shadow: 0 14px 28px -18px rgba(92,35,21,.5); }
 .badge { background: linear-gradient(150deg, var(--red-soft), #fbe6cf); }
 
+/* 學習專欄（v2.14） */
+.ln-projects { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 4px; }
+.ln-projects a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 16px; border: 1px solid var(--rule); border-radius: 10px; background: var(--card); color: var(--ink); text-decoration: none; font-weight: 500; }
+.ln-projects a span { font-family: var(--serif); font-size: 13px; color: var(--muted); }
+.ln-projects a.on { border-color: var(--red); box-shadow: inset 0 -3px 0 var(--red); font-weight: 700; }
+.ln-head h1 { font-size: clamp(28px, 4.5vw, 44px); font-weight: 900; margin: 16px 0 2px; }
+.ln-sub { font-family: var(--serif-tc); font-weight: 600; font-size: 18px; margin: 0 0 4px; }
+.ln-meta, .ln-count, .ln-hint { color: var(--muted); font-size: 14px; margin: 4px 0; }
+.ln-bar { height: 8px; border-radius: 99px; background: var(--rule); overflow: hidden; margin: 10px 0 2px; }
+.ln-bar i { display: block; height: 100%; background: var(--red); }
+.ln-tabs { position: sticky; top: 57px; z-index: 4; display: flex; gap: 6px; overflow-x: auto; background: var(--paper); border-bottom: 1px solid var(--ink); padding: 8px 0; margin: 12px 0 0; scrollbar-width: thin; }
+.ln-tabs a { flex: 1 0 auto; min-width: 62px; min-height: 48px; display: flex; flex-direction: column; justify-content: center; text-align: center; padding: 4px 10px; border-radius: 10px; color: var(--ink); text-decoration: none; border: 1px solid var(--rule); background: var(--card); line-height: 1.35; white-space: nowrap; }
+.ln-tabs small { font-size: 12px; color: var(--muted); max-width: 9em; overflow: hidden; text-overflow: ellipsis; align-self: center; }
+.ln-tabs a.on { background: var(--red); border-color: var(--red); color: #fff; }
+.ln-tabs a.on small { color: #fff; }
+.ln-projects a:focus-visible, .ln-tabs a:focus-visible, .ln-jump button:focus-visible, .cp-btn:focus-visible, .ln-kinds button:focus-visible, .ln-grid a:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+.ln-mod { margin: 24px 0 8px; }
+.ln-modno { color: var(--red); font-weight: 700; font-size: 14px; margin: 0; }
+.ln-modtitle { font-size: clamp(24px, 3.6vw, 34px); font-weight: 900; }
+.ln-one { font-family: var(--serif-tc); font-size: 19px; font-weight: 600; background: var(--red-soft); border-left: 4px solid var(--red); padding: 10px 16px; margin: 10px 0; }
+.ln-jump { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0; }
+.ln-jump button, .ln-kinds button { font: inherit; font-size: 14px; min-height: 36px; padding: 3px 12px; border: 1px solid var(--rule); border-radius: 99px; background: var(--card); color: var(--ink); cursor: pointer; }
+.ln-jump button:hover { border-color: var(--red); color: var(--red); }
+.ln-kinds { display: flex; gap: 6px; flex-wrap: wrap; }
+.ln-kinds button[aria-pressed="true"] { background: var(--red); border-color: var(--red); color: #fff; }
+.ln-unit { background: var(--card); border: 1px solid var(--rule); border-radius: 14px; padding: 18px 22px; margin: 16px 0; scroll-margin-top: 140px; }
+.ln-unit.done { border-left: 5px solid #3d7a4e; }
+.ln-uhead { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; border-bottom: 1px solid var(--rule); padding-bottom: 8px; margin-bottom: 10px; }
+.ln-uhead h2 { font-size: 22px; }
+.ln-num { font-family: var(--serif); color: var(--red); margin-right: 10px; }
+.ln-check { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: var(--muted); white-space: nowrap; min-height: 32px; cursor: pointer; }
+.ln-check input { width: 20px; height: 20px; accent-color: #3d7a4e; }
+.ln-unit ul, .ln-unit ol:not([class]) { padding-left: 1.3em; margin: 8px 0; }
+.ln-unit li { margin: 4px 0; }
+.ln-unit .tip { background: #fff4d6; color: #5a4100; border-radius: 10px; padding: 10px 14px; margin: 12px 0; }
+.ln-unit .tip strong { margin-right: 8px; }
+.tb { overflow-x: auto; margin: 12px 0; }
+.tb table { border-collapse: collapse; width: 100%; font-size: 15px; line-height: 1.55; }
+.tb th, .tb td { border: 1px solid var(--rule); padding: 7px 10px; text-align: left; vertical-align: top; min-width: 5em; }
+.tb th { background: var(--red-soft); font-weight: 700; }
+.tb td:first-child { font-weight: 600; }
+.dg { margin: 14px 0; padding: 14px 16px; background: #fbf7ee; border: 1px solid #eadfc8; border-radius: 12px; }
+.dg figcaption { font-weight: 700; color: #1f2f4d; margin-bottom: 10px; }
+.dg ol, .dg ul { list-style: none; padding: 0; margin: 0; }
+.dg li { margin: 0; }
+.dg-flow { padding-right: 14px !important; display: grid; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); gap: 10px 24px; counter-reset: f; }
+.dg-flow li { position: relative; counter-increment: f; background: #fff; border: 1.5px solid #1f2f4d; border-radius: 10px; padding: 8px 10px; display: flex; flex-direction: column; line-height: 1.45; }
+.dg-flow li b::before { content: counter(f) " "; color: var(--red); font-family: var(--serif); }
+.dg-flow li:not(:last-child)::after { content: "→"; position: absolute; right: -21px; top: 50%; transform: translateY(-50%); color: var(--red); font-weight: 700; }
+.dg-flow span, .dg-layers span { font-size: 14px; color: var(--muted); }
+.dg-layers { display: grid; gap: 4px; }
+.dg-layers li { background: #1f2f4d; color: #fff; border-radius: 8px; padding: 8px 14px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; }
+.dg-layers li:nth-child(even) { background: #34486d; }
+.dg-layers span { color: #e6e9f0; }
+.dg-tree li { margin-left: calc(var(--d) * 26px); border-left: 3px solid #1f2f4d; background: #fff; padding: 4px 12px; margin-top: 4px; border-radius: 0 8px 8px 0; width: fit-content; }
+.dg-seq { display: grid; gap: 6px; counter-reset: q; }
+.dg-seq li { counter-increment: q; display: grid; grid-template-columns: 24px minmax(84px, 120px) 22px minmax(84px, 120px) 1fr; gap: 8px; align-items: center; background: #fff; border-radius: 8px; padding: 6px 10px; }
+.dg-seq li::before { content: counter(q); color: var(--red); font-family: var(--serif); font-weight: 700; }
+.dg-seq .who { background: #1f2f4d; color: #fff; border-radius: 6px; text-align: center; font-size: 14px; padding: 2px 6px; }
+.dg-seq .to { text-align: center; color: var(--red); font-weight: 700; }
+.cp { border: 1px solid var(--rule); border-radius: 12px; margin: 12px 0; overflow: hidden; background: #fff; }
+.cp-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 6px 8px 6px 12px; background: var(--red-soft); }
+.cp-cmd .cp-head { background: #e9edf5; }
+.cp-kind { font-size: 12px; font-weight: 700; color: #fff; background: var(--red); border-radius: 99px; padding: 1px 10px; }
+.cp-cmd .cp-kind { background: #1f2f4d; }
+.cp-head b { flex: 1 1 auto; min-width: 0; }
+.cp-from { font-size: 13px; color: var(--muted); }
+.cp-btn { font: inherit; font-size: 14px; min-height: 36px; padding: 2px 14px; border: 1px solid var(--ink); border-radius: 8px; background: #fff; cursor: pointer; }
+.cp-btn:hover { background: var(--ink); color: #fff; }
+.cp pre { margin: 0; padding: 12px 14px; white-space: pre-wrap; font-family: var(--sans); font-size: 15px; line-height: 1.7; }
+.cp-cmd pre { font-family: ui-monospace, Menlo, monospace; font-size: 14px; }
+.cp[hidden], .ln-terms > div[hidden] { display: none; }
+.qa { border: 1px solid var(--rule); border-radius: 10px; padding: 8px 14px; margin: 8px 0; }
+.qa summary { cursor: pointer; font-weight: 600; min-height: 32px; }
+.qa p { margin: 4px 0; }
+.ln-filter { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 8px; }
+.ln-filter input { flex: 1 1 240px; font: inherit; padding: 9px 14px; border: 1px solid var(--ink); border-radius: 10px; background: #fff; }
+.ln-terms { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; margin: 12px 0; }
+.ln-terms > div { background: var(--card); border: 1px solid var(--rule); border-radius: 10px; padding: 10px 14px; position: relative; }
+.ln-terms dt { font-weight: 700; padding-right: 36px; }
+.ln-terms dd { margin: 0; color: var(--muted); font-size: 15px; }
+.ln-terms a { position: absolute; right: 12px; top: 10px; font-size: 13px; }
+.ln-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+.ln-grid a { display: flex; flex-direction: column; gap: 2px; border: 1px solid var(--rule); border-top: 4px solid var(--red); border-radius: 10px; padding: 12px 14px; color: var(--ink); text-decoration: none; }
+.ln-grid a:hover { background: var(--red-soft); }
+.ln-grid b { color: var(--red); font-family: var(--serif); }
+.ln-grid span, .ln-grid small { color: var(--muted); font-size: 14px; }
+@media (max-width: 820px) {
+  .ln-unit { padding: 14px 14px; }
+  .ln-uhead h2 { font-size: 19px; }
+  .dg-flow { grid-template-columns: 1fr; gap: 22px; }
+  .dg-flow li:not(:last-child)::after { content: "↓"; right: 50%; top: auto; bottom: -23px; transform: translateX(50%); }
+  .dg-seq li { grid-template-columns: 20px 1fr 18px 1fr; }
+  .dg-seq .msg { grid-column: 2 / -1; }
+  .ln-tabs { top: 0; z-index: 6; margin: 12px -16px 0; padding: 8px 16px; }
+  .dg-flow { padding-right: 0 !important; }
+}
+
 </style>
 </head>
 <body>
@@ -740,8 +838,1206 @@ body.zooming { overflow: hidden; }
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <script>
 window.ATLAS_DATA = {
- "version": "v2.13",
+ "version": "v2.14",
+ "courses": [
+  {
+   "id": "C-01",
+   "title": "AI 時代軟體必修課",
+   "sub": "掌握開發基本功，開啟你的 AI 槓桿",
+   "teacher": "哈利（科技浪）、Kai（Google 工程師）",
+   "platform": "PressPlay Academy＋氛圍學院",
+   "url": "https://www.pressplay.cc/project/33DD8AA3D4EEBD9D4E1F03ACFDA5112C/about",
+   "updated": "2026-11-29",
+   "draft": false,
+   "overview": [
+    {
+     "num": "",
+     "title": "這門課在學什麼",
+     "html": "<ul><li>不學背語法，學「看懂一個軟體怎麼運作」，才能把需求講到 AI 做得對。</li><li>主線：畫面（前端）→ 大腦（後端）→ 工具組合 → 用 AI 做出來 → 上線 → 守住 → 賣出去。</li><li>人要負責的事：<strong>說清楚需求、判斷 AI 做得對不對、決定規則與權限</strong>。</li></ul><figure class=\"dg\"><figcaption>一張圖看完整門課</figcaption><ol class=\"dg-flow\"><li><b>M1 概念</b><span>AI 時代該學什麼</span></li><li><b>M2 前端</b><span>看得到的畫面</span></li><li><b>M3 後端</b><span>看不到的大腦</span></li><li><b>M4 技術棧</b><span>選對工具</span></li><li><b>M5 實作</b><span>用 AI 做兩個專案</span></li><li><b>M6 產品化</b><span>玩具變上線</span></li><li><b>M7 資安</b><span>不失控</span></li><li><b>M8 商業</b><span>賣得出去</span></li></ol></figure>"
+    },
+    {
+     "num": "",
+     "title": "一個 App 的全貌",
+     "html": "<figure class=\"dg\"><figcaption>按下一次按鈕，背後發生的事</figcaption><ol class=\"dg-seq\"><li><span class=\"who\">使用者</span><span class=\"to\" aria-label=\"傳給\">→</span><span class=\"who\">前端</span><span class=\"msg\">點一下按鈕（事件）</span></li><li><span class=\"who\">前端</span><span class=\"to\" aria-label=\"傳給\">→</span><span class=\"who\">後端</span><span class=\"msg\">送出請求（HTTP，走 API）</span></li><li><span class=\"who\">後端</span><span class=\"to\" aria-label=\"傳給\">↻</span><span class=\"who\">後端</span><span class=\"msg\">驗證身分、檢查資料、跑規則</span></li><li><span class=\"who\">後端</span><span class=\"to\" aria-label=\"傳給\">→</span><span class=\"who\">資料庫</span><span class=\"msg\">讀或寫資料</span></li><li><span class=\"who\">資料庫</span><span class=\"to\" aria-label=\"傳給\">→</span><span class=\"who\">後端</span><span class=\"msg\">回傳結果</span></li><li><span class=\"who\">後端</span><span class=\"to\" aria-label=\"傳給\">→</span><span class=\"who\">前端</span><span class=\"msg\">回應（狀態碼＋JSON）</span></li><li><span class=\"who\">前端</span><span class=\"to\" aria-label=\"傳給\">→</span><span class=\"who\">使用者</span><span class=\"msg\">更新狀態，畫面重畫</span></li></ol></figure>"
+    },
+    {
+     "num": "",
+     "title": "出問題時，先判斷在哪一層",
+     "html": "<div class=\"tb\"><table><thead><tr><th scope=\"col\">看到的現象</th><th scope=\"col\">先看哪裡</th><th scope=\"col\">屬於</th></tr></thead><tbody><tr><td>東西不見、順序不對</td><td>HTML</td><td>前端</td></tr><tr><td>東西在，但顏色、大小、位置不對</td><td>CSS</td><td>前端</td></tr><tr><td>按了沒反應、數字不更新</td><td>JavaScript、Console 紅字</td><td>前端</td></tr><tr><td>一直轉圈、資料載不出來</td><td>Network 的狀態碼</td><td>前後端之間</td></tr><tr><td>前端正常，結果卻是錯的</td><td>後端日誌（log）</td><td>後端</td></tr><tr><td>重新整理資料就不見</td><td>有沒有存進資料庫</td><td>資料</td></tr><tr><td>自己電腦可以，線上不行</td><td>有沒有 push、環境變數有沒有填</td><td>部署</td></tr><tr><td>付了錢卻沒開通</td><td>Webhook、後端有沒有更新訂單</td><td>金流</td></tr><tr><td>別人看得到不該看的資料</td><td>授權規則、資料庫規則</td><td>資安</td></tr><tr><td>帳單暴增</td><td>限流、花費上限、金鑰</td><td>資安</td></tr></tbody></table></div>"
+    },
+    {
+     "num": "",
+     "title": "給自己的學習順序",
+     "html": "<ol><li>先讀這頁，再讀 M1，知道要學到哪裡為止。</li><li>M2、M3 只求「認得出來、說得清楚」，不背語法。</li><li>M4 看懂工具各管什麼，M5 跟著做一次。</li><li>真的要上線前，回來照 M6、M7 的清單逐項打勾。</li></ol><p class=\"tip\"><strong>提醒</strong>筆記用自己的話整理，圖是重畫的；完整互動與影片請回課程觀看。寫「補充」的是課程以外的提醒。</p>"
+    }
+   ],
+   "modules": [
+    {
+     "id": "M1",
+     "title": "AI 時代的軟體工程",
+     "one": "工具把細節往下收，人負責把意圖、規則、驗收說清楚。",
+     "time": "約 25 分鐘",
+     "status": "",
+     "units": [
+      {
+       "num": "1-1",
+       "title": "軟體抽象與 AI 開發整合",
+       "html": "<figure class=\"dg\"><figcaption>抽象層：越上面越接近人的想法</figcaption><ol class=\"dg-layers\"><li><b>AI 提示詞、自然語言</b><span>說清楚目標與驗收標準</span></li><li><b>框架、API、雲端服務</b><span>用現成的零件組裝</span></li><li><b>Python 等高階語言</b><span>專心寫邏輯</span></li><li><b>C 語言</b><span>自己管記憶體</span></li><li><b>組合語言</b><span>一行對應一個 CPU 動作</span></li><li><b>機器碼、CPU、電路</b><span>0 與 1</span></li></ol></figure><ul><li>每次工具進步，人就往上移一層；<strong>底層沒有消失，只是被收起來</strong>。</li><li>好的開發者知道自己站在哪一層，也知道什麼時候要往下看。</li><li>同一個記帳 App：1990 年代約 6 個月 → 2015 年約 3 週 → AI 時代約 3 小時（課程示意）。</li></ul><div class=\"tb\"><table><thead><tr><th scope=\"col\"></th><th scope=\"col\">舊時代</th><th scope=\"col\">AI 時代</th></tr></thead><tbody><tr><td>順序</td><td>先學完一堆技術，才做得出東西</td><td>先做出東西，缺什麼再補什麼</td></tr><tr><td>第一個成品</td><td>學完約 8 個主題之後</td><td>會用 AI 開發工具就能做</td></tr><tr><td>做到可上線</td><td>再補框架、API、資料庫、金流、部署</td><td>補前後端、部署、資安的觀念</td></tr><tr><td>做到複雜系統</td><td>深入底層</td><td><strong>一樣要深入底層</strong></td></tr></tbody></table></div><ul><li>懂概念的用處：知道<strong>哪些條件要先告訴 AI</strong>。例如做記帳，要先講：資料放哪、每筆記什麼、怎麼查、重送會不會記兩次。</li></ul><div class=\"cp cp-prompt\"><div class=\"cp-head\"><span class=\"cp-kind\">AI 指令</span><b>做多人記帳：把資料需求一次講清楚</b><button type=\"button\" class=\"cp-btn\" data-cp aria-label=\"複製：做多人記帳：把資料需求一次講清楚\">複製</button></div><pre>我要做一個多人使用的記帳功能。\n- 資料放哪裡：&lt;雲端資料庫，例如 Firestore&gt;\n- 每筆要記：金額、分類、時間、是哪位使用者的\n- 查看：每個人只能快速查到自己的紀錄\n- 例外：網路重送時，同一筆不能記兩次\n請先說明你打算怎麼存、怎麼查、怎麼避免重複，我確認後再寫程式。</pre></div><div class=\"cp cp-prompt\"><div class=\"cp-head\"><span class=\"cp-kind\">AI 指令</span><b>開工前，請 AI 幫我把需求問完整</b><button type=\"button\" class=\"cp-btn\" data-cp aria-label=\"複製：開工前，請 AI 幫我把需求問完整\">複製</button></div><pre>我想做：&lt;一句話描述產品&gt;。\n先不要寫程式。請先問我這六件事，並給建議選項：\n1. 誰會用　2. 資料屬於誰　3. 要不要跨裝置同步\n4. 誰能看、誰能改　5. 大概多少人用　6. 每月預算\n最後列出「怎樣算做完」的驗收標準。</pre></div>"
+      },
+      {
+       "num": "1-2",
+       "title": "用 AI 打造記帳 App",
+       "html": "<figure class=\"dg\"><figcaption>從一句話到可用的四步</figcaption><ol class=\"dg-flow\"><li><b>描述畫面</b><span>結餘卡、清單、新增按鈕</span></li><li><b>加規則</b><span>分類預算、超支警告</span></li><li><b>存進資料庫</b><span>重新整理還在</span></li><li><b>加 AI 輸入</b><span>一句話變成一筆帳</span></li></ol></figure><ul><li>第一個提示詞就能做出大部分外觀，剩下的要靠<strong>一次加一個需求</strong>。</li><li>沒接資料庫時，資料只在記憶體，重新整理就消失。</li><li>接資料庫之前，先把<strong>一筆資料長什麼樣</strong>定清楚（類型、分類、金額、日期）。</li><li>AI 輸入要留一道「使用者確認」，再存進資料庫。</li></ul><div class=\"cp cp-prompt\"><div class=\"cp-head\"><span class=\"cp-kind\">AI 指令</span><b>第一句：做出雛形</b><button type=\"button\" class=\"cp-btn\" data-cp aria-label=\"複製：第一句：做出雛形\">複製</button></div><pre>建立一個記帳網頁：上方是「本月結餘」卡片，下方是交易清單，右下角「新增」按鈕點開表單。收入綠色、支出紅色，先放 4 筆示範資料。</pre></div><div class=\"cp cp-prompt\"><div class=\"cp-head\"><span class=\"cp-kind\">AI 指令</span><b>第二句：加規則</b><button type=\"button\" class=\"cp-btn\" data-cp aria-label=\"複製：第二句：加規則\">複製</button></div><pre>幫每個支出分類設預算上限，超過就把那一條變紅並顯示警告；再加一條本月總預算進度條。</pre></div><div class=\"cp cp-prompt\"><div class=\"cp-head\"><span class=\"cp-kind\">AI 指令</span><b>第三句：存進資料庫</b><button type=\"button\" class=\"cp-btn\" data-cp aria-label=\"複製：第三句：存進資料庫\">複製</button></div><pre>把交易存進 Firestore，重新整理和換裝置都還在。先列出一筆交易要有哪些欄位、各是什麼型別，我確認後再接。</pre></div><div class=\"cp cp-prompt\"><div class=\"cp-head\"><span class=\"cp-kind\">AI 指令</span><b>第四句：用一句話記帳</b><button type=\"button\" class=\"cp-btn\" data-cp aria-label=\"複製：第四句：用一句話記帳\">複製</button></div><pre>加入快速記帳：使用者輸入「昨天午餐 180 元」，用 AI 擷取日期、分類、金額，先顯示給使用者確認，按確認才存進資料庫。</pre></div>"
+      },
+      {
+       "num": "1-3",
+       "title": "用 Google AI Studio 打造影片串流平台",
+       "html": "<ul><li>Google AI Studio（瀏覽器裡的 AI 開發平台）不用安裝，可以一路做到發布網址，適合新手。</li><li>同一句提示詞，每次做出來不一樣是正常的；<strong>重點是用後續指令修到想要的樣子</strong>。</li><li>做完要自己點每個按鈕：通知沒反應、搜尋要打完整字、暫停按了還在播，都是常見瑕疵。</li><li>留言重新整理就不見＝還是純前端 Demo，沒有後端資料庫。</li></ul><figure class=\"dg\"><figcaption>AI 開發的節奏</figcaption><ol class=\"dg-flow\"><li><b>一句話描述</b><span>不用一次講完</span></li><li><b>看成品</b><span>每個按鈕都點</span></li><li><b>寫出落差</b><span>看到什麼、希望什麼</span></li><li><b>再改一次</b><span>一次一件</span></li><li><b>發布</b><span>拿到網址</span></li></ol></figure><div class=\"tb\"><table><thead><tr><th scope=\"col\">只是 Demo</th><th scope=\"col\">可以上線的產品還要</th></tr></thead><tbody><tr><td>電腦上好看</td><td>手機也不跑版（RWD）</td></tr><tr><td>留言只在自己瀏覽器</td><td>資料庫</td></tr><tr><td>誰都能進</td><td>登入與權限</td></tr><tr><td>影片是範例網址</td><td>檔案儲存空間</td></tr><tr><td>網址公開就好</td><td>防止 AI 功能被濫用、費用暴增</td></tr></tbody></table></div><div class=\"cp cp-prompt\"><div class=\"cp-head\"><span class=\"cp-kind\">AI 指令</span><b>回報瑕疵給 AI 的寫法</b><button type=\"button\" class=\"cp-btn\" data-cp aria-label=\"複製：回報瑕疵給 AI 的寫法\">複製</button></div><pre>我測試後發現這些問題，請逐一修，修完告訴我怎麼驗收：\n1. 位置：&lt;播放列&gt; 操作：&lt;按暫停&gt; 現在：&lt;還在播&gt; 應該：&lt;停止&gt;\n2. 位置：&lt;搜尋框&gt; 操作：&lt;打前兩個字&gt; 現在：&lt;沒結果&gt; 應該：&lt;出現相關影片&gt;\n不要改其他功能。</pre></div><p class=\"tip\"><strong>限制</strong>App 裡有用到 AI 模型時，公開網址前先想好誰能用、用幾次，不然費用可能失控（見 M7）。</p>"
+      },
+      {
+       "num": "",
+       "title": "自我檢查",
+       "html": "<details class=\"qa\"><summary>AI 做好一個能動的多人記帳 App，畫面都正常，下一步是什麼？</summary><p>先定使用者、資料歸屬、同步、權限、規模、成本和驗收標準，再回頭看技術選得對不對。</p></details><details class=\"qa\"><summary>重新整理後資料不見，代表什麼？</summary><p>資料只在畫面的記憶體，沒有存進資料庫。</p></details>"
+      }
+     ]
+    },
+    {
+     "id": "M2",
+     "title": "前端：骨架、皮膚、肌肉",
+     "one": "前端跑在使用者的裝置上，負責畫面、接動作、記狀態、跟後端要資料。",
+     "time": "約 2 小時",
+     "status": "",
+     "units": [
+      {
+       "num": "2-1",
+       "title": "前端是什麼？",
+       "html": "<div class=\"tb\"><table><thead><tr><th scope=\"col\">前端的四個職責</th><th scope=\"col\">例子（收信）</th></tr></thead><tbody><tr><td>呈現介面</td><td>把信件列表畫出來</td></tr><tr><td>接收操作</td><td>點信、按星號</td></tr><tr><td>管理狀態</td><td>記住哪幾封未讀</td></tr><tr><td>用 API 換資料</td><td>要新信、寄出草稿</td></tr></tbody></table></div><figure class=\"dg\"><figcaption>瀏覽器把程式變畫面（渲染）</figcaption><ol class=\"dg-flow\"><li><b>讀懂內容</b><span>文字變成一棵樹 DOM</span></li><li><b>算好位置</b><span>誰多大、在哪</span></li><li><b>畫到螢幕</b><span>顏色、文字、圖片</span></li><li><b>接上互動</b><span>按鈕開始有反應</span></li></ol></figure><ul><li>前端分三塊：<strong>視覺</strong>（HTML＋CSS）、<strong>邏輯</strong>（JavaScript）、<strong>透視鏡</strong>（DevTools）。</li><li>跟 AI 溝通的三個詞：<strong>元件</strong>（哪一塊積木）、<strong>版面</strong>（積木怎麼排）、<strong>內容</strong>（裡面放什麼）。</li><li>後端資料是對的、畫面沒變 → 先查前端有沒有更新狀態並重畫。</li></ul>"
+      },
+      {
+       "num": "2-2",
+       "title": "瀏覽器眼中的網頁，是一棵樹",
+       "html": "<figure class=\"dg\"><figcaption>DOM 樹</figcaption><ul class=\"dg-tree\"><li style=\"--d:0\">頁面</li><li style=\"--d:1\">導覽列</li><li style=\"--d:2\">Logo</li><li style=\"--d:2\">搜尋</li><li style=\"--d:2\">購物車</li><li style=\"--d:1\">商品列表（容器：排 2 欄）</li><li style=\"--d:2\">商品卡</li><li style=\"--d:2\">商品卡</li><li style=\"--d:1\">頁尾</li></ul></figure><ul><li>網頁不是一張圖，是元素包元素的<strong>樹（DOM Tree）</strong>。</li><li>規則掛在哪一層，就影響<strong>那層以下全部</strong>。深色模式就是掛在最上面。</li><li>卡片要從 2 欄變 3 欄，改的是<strong>容器</strong>，不是每張卡片。</li><li>叫 AI 改導覽列，結果整頁都變 → 它改到更外層的元素。</li></ul><div class=\"cp cp-prompt\"><div class=\"cp-head\"><span class=\"cp-kind\">AI 指令</span><b>指定改哪一層</b><button type=\"button\" class=\"cp-btn\" data-cp aria-label=\"複製：指定改哪一層\">複製</button></div><pre>只改導覽列這個元素的背景為深灰，不要動到它外層的容器和頁面背景。改完列出你改了哪個選擇器。</pre></div>"
+      },
+      {
+       "num": "2-3",
+       "title": "三劍客：HTML、CSS、JavaScript",
+       "html": "<figure class=\"dg\"><figcaption>三種語言的分工</figcaption><ol class=\"dg-layers\"><li><b>JavaScript 肌肉</b><span>按了會發生什麼</span></li><li><b>CSS 皮膚</b><span>長什麼樣子</span></li><li><b>HTML 骨架</b><span>頁面上有什麼</span></li></ol></figure><div class=\"tb\"><table><thead><tr><th scope=\"col\">語言</th><th scope=\"col\">一眼認出來</th><th scope=\"col\">檔名</th><th scope=\"col\">這些問題找它</th></tr></thead><tbody><tr><td>HTML</td><td>滿滿的 <code>&lt;角括號&gt;</code></td><td>.html</td><td>缺內容、順序不對</td></tr><tr><td>CSS</td><td><code>選誰 { 改什麼 }</code></td><td>.css</td><td>顏色、大小、位置</td></tr><tr><td>JavaScript</td><td>function、變數、「發生什麼就做什麼」</td><td>.js</td><td>沒反應、不跳轉、不更新</td></tr></tbody></table></div><ul><li>例：優惠碼欄位 → HTML 放輸入框；CSS 定義綠框；JavaScript 判斷有效並重算金額。</li></ul>"
+      },
+      {
+       "num": "2-4",
+       "title": "HTML：從標籤到元件",
+       "html": "<ul><li>標籤多半成對：<code>&lt;p&gt;</code> 開始、<code>&lt;/p&gt;</code> 結束，中間是內容。</li><li><strong>屬性</strong>是開始標籤裡的設定：連結的 <code>href</code>、圖片的 <code>src</code>。</li><li><code>&lt;div&gt;</code> 本身沒有樣子，用來<strong>分組</strong>，讓 CSS 排版。</li><li>瀏覽器由上往下讀，順序就是畫面順序。</li></ul><div class=\"tb\"><table><thead><tr><th scope=\"col\">常見標籤</th><th scope=\"col\">用途</th></tr></thead><tbody><tr><td>h1、h2</td><td>主標題、次標題（一頁一個 h1）</td></tr><tr><td>p</td><td>段落</td></tr><tr><td>a</td><td>連結</td></tr><tr><td>img</td><td>圖片</td></tr><tr><td>input、form</td><td>輸入框、表單</td></tr><tr><td>button</td><td>按鈕</td></tr><tr><td>div</td><td>分組用的盒子</td></tr></tbody></table></div><div class=\"tb\"><table><thead><tr><th scope=\"col\">名牌</th><th scope=\"col\">像什麼</th><th scope=\"col\">寫法</th><th scope=\"col\">數量</th></tr></thead><tbody><tr><td>class</td><td>隊名</td><td><code>.menu-card</code></td><td>很多元素共用</td></tr><tr><td>id</td><td>門牌</td><td><code>#checkout-btn</code></td><td>整頁一個</td></tr></tbody></table></div><ul><li><strong>給 AI 報名牌最準</strong>：不要說「那顆按鈕」，說 <code>#checkout-btn</code>。</li><li>實務上用<strong>元件</strong>思考（導覽列、主視覺、輪播、頁尾），也能用現成元件庫。</li></ul><div class=\"cp cp-prompt\"><div class=\"cp-head\"><span class=\"cp-kind\">AI 指令</span><b>精準點名修改</b><button type=\"button\" class=\"cp-btn\" data-cp aria-label=\"複製：精準點名修改\">複製</button></div><pre>把 .menu-card 全部加上 12px 圓角；只把 #checkout-btn 改成綠色。其他按鈕不要動。</pre></div><div class=\"cp cp-prompt\"><div class=\"cp-head\"><span class=\"cp-kind\">AI 指令</span><b>用元件描述一個頁面</b><button type=\"button\" class=\"cp-btn\" data-cp aria-label=\"複製：用元件描述一個頁面\">複製</button></div><pre>做一個首頁，由上到下：導覽列（固定在最上方）、主視覺（標題＋一顆行動按鈕）、3 張特色卡片、頁尾。每一塊做成獨立元件，檔名跟元件同名。</pre></div>"
+      },
+      {
+       "num": "2-5",
+       "title": "CSS：盒子、顏色與排版",
+       "html": "<figure class=\"dg\"><figcaption>盒子模型（由外到內）</figcaption><ol class=\"dg-layers\"><li><b>margin 外距</b><span>跟別的盒子的距離</span></li><li><b>border 邊框</b><span>線條</span></li><li><b>padding 內距</b><span>邊框到內容的空白</span></li><li><b>content 內容</b><span>文字、圖片</span></li></ol></figure><div class=\"tb\"><table><thead><tr><th scope=\"col\">排版工具</th><th scope=\"col\">管什麼</th><th scope=\"col\">用在</th></tr></thead><tbody><tr><td>正常流</td><td>由上往下堆</td><td>文章</td></tr><tr><td>Flexbox</td><td>一行內的排列、對齊</td><td>導覽列、按鈕組</td></tr><tr><td>Grid</td><td>多行多欄</td><td>商品牆</td></tr></tbody></table></div><ul><li>同一個顏色有四種寫法：色名、HEX、RGB、HSL；實務最常用 HEX。</li><li>間距怪怪的，先問是 margin 還是 padding。</li><li>三張卡等距排一列＝父容器用 Flexbox＋gap；字不貼邊＝卡片加 padding。</li></ul><div class=\"cp cp-prompt\"><div class=\"cp-head\"><span class=\"cp-kind\">AI 指令</span><b>描述版面：排列＋外觀＋情境</b><button type=\"button\" class=\"cp-btn\" data-cp aria-label=\"複製：描述版面：排列＋外觀＋情境\">複製</button></div><pre>請調整這個區塊：\n- 排列：三張卡片橫排等距，放不下就換行\n- 外觀：卡片內距 16px、圓角 12px、淡灰邊框\n- 情境：滑鼠移上去微微上浮；手機變成一欄\n- 層級：彈出視窗要蓋在導覽列上面</pre></div>"
+      },
+      {
+       "num": "2-6",
+       "title": "人人都用得了的介面",
+       "html": "<ul><li><strong>RWD 三招</strong>：改欄數、收起次要元素、調字級與點擊區。</li><li><code>px</code> 固定不動，<code>%</code> 跟著螢幕縮。寬度寫死 px，窄螢幕會左右捲。</li><li>桌機 4 欄，到窄螢幕要<strong>改欄數</strong>，不是只縮小卡片。</li><li>男性約 8% 有紅綠色覺差異：<strong>狀態不要只靠顏色</strong>，加文字或符號。</li><li>只有圖示的按鈕要有文字標籤 <code>aria-label</code>，螢幕報讀器才唸得出來。</li></ul><div class=\"cp cp-prompt\"><div class=\"cp-head\"><span class=\"cp-kind\">AI 指令</span><b>介面驗收：手機＋無障礙</b><button type=\"button\" class=\"cp-btn\" data-cp aria-label=\"複製：介面驗收：手機＋無障礙\">複製</button></div><pre>檢查這個頁面並修正：\n1. 寬度 375、768、1280 都不能左右捲動，欄數分別為 1、2、4\n2. 所有狀態除了顏色，要再有文字或符號\n3. 只有圖示的按鈕都加 aria-label\n4. 文字與背景對比足夠，點擊區至少 44px\n列出每一項改了哪裡。</pre></div>"
+      },
+      {
+       "num": "2-7",
+       "title": "JavaScript：讓網頁動起來",
+       "html": "<figure class=\"dg\"><figcaption>JavaScript 的三件大事</figcaption><ol class=\"dg-flow\"><li><b>改畫面</b><span>即時報價跳動</span></li><li><b>接動作</b><span>邊打字邊給建議</span></li><li><b>要資料</b><span>快滑完自動補下一批</span></li></ol></figure><ul><li>三件事都<strong>不用重新整理整頁</strong>。</li><li>「按讚」做法：先更新畫面，背景送後端；<strong>失敗再把畫面改回來</strong>（樂觀更新）。</li></ul>"
+      },
+      {
+       "num": "2-8",
+       "title": "事件：你的每個動作，網頁都在聽",
+       "html": "<figure class=\"dg\"><figcaption>一次互動的迴路</figcaption><ol class=\"dg-flow\"><li><b>事件發生</b><span>點、打字、捲動</span></li><li><b>監聽器接住</b><span>先掛好耳朵才聽得到</span></li><li><b>執行動作</b><span>改值、送請求</span></li><li><b>畫面更新</b><span>你看到結果</span></li></ol></figure><ul><li>監聽器一句話三個零件：<strong>對誰、聽什麼、做什麼</strong>。沒掛，按了就沒反應。</li><li>事件附帶資料：click 有座標、keydown 有按鍵。</li></ul><div class=\"tb\"><table><thead><tr><th scope=\"col\">事件</th><th scope=\"col\">什麼時候</th><th scope=\"col\">跟 AI 可以這樣說</th></tr></thead><tbody><tr><td>click</td><td>點一下</td><td>點「加入購物車」數字加 1</td></tr><tr><td>input</td><td>每打一個字</td><td>邊打邊篩選</td></tr><tr><td>blur</td><td>離開欄位</td><td>填完 Email 才檢查格式</td></tr><tr><td>keydown</td><td>按鍵</td><td>按 Enter 送出</td></tr><tr><td>scroll</td><td>捲動</td><td>捲到底載入更多</td></tr><tr><td>mouseenter</td><td>滑鼠移入</td><td>移到商品上顯示預覽</td></tr></tbody></table></div><ul><li>Email 格式用 <strong>blur</strong> 檢查：還沒打完就跳錯誤很煩。</li></ul><div class=\"cp cp-cmd\"><div class=\"cp-head\"><span class=\"cp-kind\">程式指令</span><b>監聽器長這樣（認得就好）</b><button type=\"button\" class=\"cp-btn\" data-cp aria-label=\"複製：監聽器長這樣（認得就好）\">複製</button></div><pre>playButton.addEventListener(&quot;click&quot;, () =&gt; {\n  play();\n});</pre></div>"
+      },
+      {
+       "num": "2-9",
+       "title": "狀態：畫面的短期記憶",
+       "html": "<figure class=\"dg\"><figcaption>改值 → 重畫</figcaption><ol class=\"dg-flow\"><li><b>你按按鈕</b><span>觸發動作</span></li><li><b>改 state</b><span>被記住的值變了</span></li><li><b>畫面重畫</b><span>照新值長出來</span></li></ol></figure><ul><li><strong>State＝被記住的值</strong>。你按的是按鈕，真正變的是值，畫面只是照值畫。</li><li>像超市的購物籃：重新整理就歸零；要留住得存進資料庫。</li><li>算得出來的不用另外存（小計＝單價 × 數量）。</li><li>值一多、互相牽動，才需要狀態管理工具。</li></ul><div class=\"cp cp-prompt\"><div class=\"cp-head\"><span class=\"cp-kind\">AI 指令</span><b>描述狀態需求</b><button type=\"button\" class=\"cp-btn\" data-cp aria-label=\"複製：描述狀態需求\">複製</button></div><pre>這個播放器要記住：播放中或暫停、第幾首、進度、音量。任何一個值改變，所有相關畫面要一起更新。請列出有哪些 state，以及哪些是用算的、不用存。</pre></div>"
+      },
+      {
+       "num": "2-10",
+       "title": "取資料：畫面上的內容從哪裡來",
+       "html": "<figure class=\"dg\"><figcaption>fetch 一趟</figcaption><ol class=\"dg-flow\"><li><b>送出請求</b><span>給網址</span></li><li><b>等待</b><span>畫面要說話</span></li><li><b>拿到資料</b><span>放進 state</span></li><li><b>畫面重畫</b><span>看到新內容</span></li></ol></figure><ul><li><strong>非同步</strong>：等資料時畫面照樣能動，也能同時要好幾份。</li><li>有先後依賴的才排隊：先拿會員編號，才能拿他的購物車；不相關的同時拿。</li></ul><div class=\"tb\"><table><thead><tr><th scope=\"col\">等待的樣子</th><th scope=\"col\">適合</th></tr></thead><tbody><tr><td>轉圈</td><td>短、範圍小</td></tr><tr><td>骨架屏</td><td>清單、卡片牆（版型固定）</td></tr><tr><td>進度條</td><td>上傳、匯出（算得出進度）</td></tr><tr><td>頂端細條</td><td>換頁</td></tr><tr><td>按鈕內轉圈</td><td>送出、結帳（順便防連點）</td></tr><tr><td>打字點點</td><td>AI 或對方正在回</td></tr></tbody></table></div><ul><li><strong>四種畫面都要做</strong>：載入中、成功、空的、出錯。只做成功的，上線就露餡。</li><li>長清單用<strong>分頁載入</strong>，快滑到底才拿下一批。</li></ul><div class=\"cp cp-prompt\"><div class=\"cp-head\"><span class=\"cp-kind\">AI 指令</span><b>一次要齊四種狀態</b><button type=\"button\" class=\"cp-btn\" data-cp aria-label=\"複製：一次要齊四種狀態\">複製</button></div><pre>這個列表會向後端要資料，請做齊四種畫面：\n載入中（骨架屏）、有資料、沒有資料（說明＋下一步按鈕）、出錯（訊息＋重試按鈕）。\n給我能切換這四種狀態的方式，讓我逐一驗收。</pre></div>"
+      },
+      {
+       "num": "2-11",
+       "title": "存資料：網頁的長期記憶",
+       "html": "<div class=\"tb\"><table><thead><tr><th scope=\"col\">放哪裡</th><th scope=\"col\">重新整理</th><th scope=\"col\">關掉再開</th><th scope=\"col\">換裝置</th><th scope=\"col\">伺服器看得到</th><th scope=\"col\">適合</th></tr></thead><tbody><tr><td>State</td><td>消失</td><td>消失</td><td>沒有</td><td>不會</td><td>視窗開關、計時</td></tr><tr><td>localStorage</td><td>還在</td><td>還在</td><td>沒有</td><td>不會自動</td><td>深色模式、草稿</td></tr><tr><td>Cookie／Session</td><td>還在</td><td>還在</td><td>沒有</td><td>每次自動帶</td><td>保持登入</td></tr><tr><td>後端資料庫</td><td>還在</td><td>還在</td><td><strong>還在</strong></td><td>會</td><td>訂單、進度、帳號</td></tr></tbody></table></div><ul><li>密碼、卡號這類秘密，<strong>不要留在瀏覽器</strong>。</li><li>登出＝伺服器把那張通行證作廢。</li></ul>"
+      },
+      {
+       "num": "2-12",
+       "title": "DevTools：瀏覽器的透視鏡",
+       "html": "<ul><li>打開：F12（Mac：⌘⌥I），或按右鍵 → 檢查。怎麼改都只動到自己眼前這份。</li></ul><div class=\"tb\"><table><thead><tr><th scope=\"col\">分頁</th><th scope=\"col\">用來</th></tr></thead><tbody><tr><td>Elements</td><td>看結構、當場改 CSS，試好再把數值給 AI</td></tr><tr><td>Console</td><td>看錯誤、問網頁一句話</td></tr><tr><td>Network</td><td>看資料有沒有要到、狀態碼</td></tr></tbody></table></div><div class=\"tb\"><table><thead><tr><th scope=\"col\">Console 顏色</th><th scope=\"col\">意思</th><th scope=\"col\">怎麼做</th></tr></thead><tbody><tr><td>一般</td><td>主動報告</td><td>追流程用</td></tr><tr><td>黃</td><td>提醒</td><td>有空看</td></tr><tr><td>紅</td><td>壞掉</td><td>整段複製給 AI</td></tr></tbody></table></div><div class=\"cp cp-cmd\"><div class=\"cp-head\"><span class=\"cp-kind\">程式指令</span><b>Console 三句練習</b><button type=\"button\" class=\"cp-btn\" data-cp aria-label=\"複製：Console 三句練習\">複製</button></div><pre>document.title\ndocument.querySelectorAll('.recipe-card')\n$0.textContent = '新的文字'</pre></div><div class=\"cp cp-prompt\"><div class=\"cp-head\"><span class=\"cp-kind\">AI 指令</span><b>把紅字交給 AI</b><button type=\"button\" class=\"cp-btn\" data-cp aria-label=\"複製：把紅字交給 AI\">複製</button></div><pre>我按「&lt;按鈕&gt;」後沒反應。以下是 Console 紅字與 Network 狀態：\n&lt;整段貼上&gt;\n請先說明最可能的原因，再提出最小的修改；不要改不相關的檔案。</pre></div><div class=\"cp cp-prompt\"><div class=\"cp-head\"><span class=\"cp-kind\">AI 指令</span><b>沒有紅字時，請 AI 加足跡</b><button type=\"button\" class=\"cp-btn\" data-cp aria-label=\"複製：沒有紅字時，請 AI 加足跡\">複製</button></div><pre>請在「收到點擊、準備送出、收到回應、更新畫面」四個位置各加一行 log。我操作一次後，把最後出現的那行貼給你。</pre></div><p class=\"tip\"><strong>限制</strong><strong>別在 Console 貼來路不明的程式碼</strong>。它會用你的登入身分做事，可能偷走帳號。</p>"
+      },
+      {
+       "num": "",
+       "title": "自我檢查",
+       "html": "<details class=\"qa\"><summary>圖片變破圖，Console 出現 404，代表什麼？</summary><p>伺服器找不到那個檔案，先核對檔名和路徑。</p></details><details class=\"qa\"><summary>要三張卡片同時加圓角，用 class 還是 id？</summary><p>用 class，可以很多元素共用。</p></details><details class=\"qa\"><summary>手機左右捲動，最好的修法？</summary><p>寬度改成可伸縮，窄螢幕再改成兩欄或一欄。</p></details>"
+      }
+     ]
+    },
+    {
+     "id": "M3",
+     "title": "後端：網頁的大腦",
+     "one": "後端收請求、把關、跑規則、存資料、回結果；前端送來的都先不要相信。",
+     "time": "約 2.5 小時",
+     "status": "",
+     "units": [
+      {
+       "num": "3-1",
+       "title": "後端是什麼？",
+       "html": "<figure class=\"dg\"><figcaption>後端的四件事</figcaption><ol class=\"dg-flow\"><li><b>接收請求</b><span>前端打包送來</span></li><li><b>規則與邏輯</b><span>是誰、能不能</span></li><li><b>存取資料</b><span>讀寫資料庫</span></li><li><b>回傳結果</b><span>交給前端更新畫面</span></li></ol></figure><figure class=\"dg\"><figcaption>後端地圖：三個主題、九個概念</figcaption><ol class=\"dg-layers\"><li><b>怎麼溝通</b><span>前後端分工、HTTP、API</span></li><li><b>怎麼存</b><span>資料庫、檔案儲存、快取</span></li><li><b>怎麼穩</b><span>檢查與商業邏輯、錯誤與日誌、擴展性</span></li></ol></figure><ul><li>關掉伺服器還能看的，通常是手機裡存好的舊資料；要傳給別人、要最新的，就得靠後端。</li></ul>"
+      },
+      {
+       "num": "3-2",
+       "title": "前後端分工",
+       "html": "<div class=\"tb\"><table><thead><tr><th scope=\"col\"></th><th scope=\"col\">用戶端（前端）</th><th scope=\"col\">伺服器（後端）</th></tr></thead><tbody><tr><td>在哪</td><td>使用者的裝置</td><td>機房</td></tr><tr><td>看得到、改得到嗎</td><td><strong>可以</strong></td><td>不行</td></tr><tr><td>適合</td><td>畫面、即時提示</td><td>算錢、權限、存正本、大量運算</td></tr></tbody></table></div><div class=\"tb\"><table><thead><tr><th scope=\"col\">這件事歸誰</th><th scope=\"col\">答案</th></tr></thead><tbody><tr><td>展開常見問題</td><td>前端</td></tr><tr><td>打字時提示 Email 格式</td><td>前端（後端要再驗）</td></tr><tr><td>核對密碼</td><td>後端</td></tr><tr><td>決定推薦內容</td><td>後端</td></tr><tr><td>算折扣、最後金額</td><td>後端</td></tr></tbody></table></div><ul><li>金額、折扣、權限的<strong>最後決定一定在後端</strong>，前端送來的價格可能被改過。</li></ul><div class=\"cp cp-prompt\"><div class=\"cp-head\"><span class=\"cp-kind\">AI 指令</span><b>請 AI 檢查規則放對位置</b><button type=\"button\" class=\"cp-btn\" data-cp aria-label=\"複製：請 AI 檢查規則放對位置\">複製</button></div><pre>檢查這個專案：價格、折扣、庫存、權限的最後判斷是不是都在後端重算？列出目前只在前端檢查的地方，並提出修正。</pre></div>"
+      },
+      {
+       "num": "3-3",
+       "title": "HTTP：一問一答的共同語言",
+       "html": "<div class=\"tb\"><table><thead><tr><th scope=\"col\">請求的零件</th><th scope=\"col\">意思</th><th scope=\"col\">回應的零件</th><th scope=\"col\">意思</th></tr></thead><tbody><tr><td>方法</td><td>GET 要資料、POST 送資料</td><td>狀態碼</td><td>成不成功</td></tr><tr><td>路徑</td><td>找哪一個</td><td>標頭</td><td>箱子外的說明單</td></tr><tr><td>標頭</td><td>附帶說明、通行證</td><td>內文</td><td>箱子裡的貨</td></tr><tr><td>內文</td><td>要送的資料</td><td></td><td></td></tr></tbody></table></div><div class=\"tb\"><table><thead><tr><th scope=\"col\">狀態碼</th><th scope=\"col\">意思</th><th scope=\"col\">找誰</th></tr></thead><tbody><tr><td>2 開頭</td><td>成功</td><td>—</td></tr><tr><td>3 開頭</td><td>改去別的地方</td><td>看轉去哪</td></tr><tr><td>400</td><td>送的內容不對</td><td>前端</td></tr><tr><td>401</td><td>認不出你是誰</td><td>登入</td></tr><tr><td>403</td><td>認得，但沒權限</td><td>權限</td></tr><tr><td>404</td><td>找不到</td><td>路徑或資料</td></tr><tr><td>429</td><td>太頻繁</td><td>限流、放慢</td></tr><tr><td>5 開頭</td><td>伺服器壞了</td><td>看後端日誌</td></tr></tbody></table></div><ul><li>收到 404 代表<strong>網路是通的</strong>，不要顯示「網路中斷」，要顯示「找不到訂單」。</li></ul>"
+      },
+      {
+       "num": "3-4",
+       "title": "API：系統對外的介面",
+       "html": "<ul><li>API 像櫃檯店員：照菜單點單，不用懂後場。<strong>菜單＝API 文件</strong>。</li><li><strong>端點＝方法＋路徑</strong>，例如 <code>GET /menu</code>、<code>POST /orders</code>。</li><li>回應多半是 <strong>JSON</strong>：一行一個「鍵: 值」，值可以是文字、數字、是非、清單、再包一層。</li><li>後端整個重寫，只要端點和欄位沒變，前端通常不用改。</li></ul><figure class=\"dg\"><figcaption>串接別人的 API</figcaption><ol class=\"dg-flow\"><li><b>啟用</b><span>在後台打開服務</span></li><li><b>拿金鑰</b><span>API Key</span></li><li><b>看文件</b><span>端點、參數</span></li><li><b>送請求</b><span>帶金鑰</span></li><li><b>拆回應</b><span>取出要的欄位</span></li></ol></figure><div class=\"cp cp-cmd\"><div class=\"cp-head\"><span class=\"cp-kind\">程式指令</span><b>JSON 長這樣</b><button type=\"button\" class=\"cp-btn\" data-cp aria-label=\"複製：JSON 長這樣\">複製</button></div><pre>{\n  &quot;orderId&quot;: 42,\n  &quot;status&quot;: &quot;可取餐&quot;,\n  &quot;toppings&quot;: [&quot;珍珠&quot;, &quot;椰果&quot;],\n  &quot;drink&quot;: { &quot;name&quot;: &quot;奶茶&quot;, &quot;size&quot;: &quot;大&quot; }\n}</pre></div><div class=\"cp cp-prompt\"><div class=\"cp-head\"><span class=\"cp-kind\">AI 指令</span><b>請 AI 串接第三方 API</b><button type=\"button\" class=\"cp-btn\" data-cp aria-label=\"複製：請 AI 串接第三方 API\">複製</button></div><pre>我要串 &lt;服務名稱&gt; 來做 &lt;用途&gt;。請先查官方文件，告訴我：\n1. 要用哪個端點、送什麼、回什麼\n2. 怎麼申請金鑰、要開哪些最小權限\n3. 費用與次數上限\n4. 失敗（401、429、5xx）時怎麼處理\n金鑰只放後端環境變數。我確認後再寫程式。</pre></div>"
+      },
+      {
+       "num": "3-5",
+       "title": "資料庫是什麼",
+       "html": "<ul><li>資料庫＝大家共用的<strong>唯一正本</strong>，換裝置、換人都看到同一份。</li></ul><div class=\"tb\"><table><thead><tr><th scope=\"col\">它顧的四件事</th><th scope=\"col\">白話</th></tr></thead><tbody><tr><td>結構化</td><td>不合規矩的資料擋在門口</td></tr><tr><td>高效查詢</td><td>百萬筆裡很快找到一筆</td></tr><tr><td>並發控制</td><td>同時搶票也不會亂</td></tr><tr><td>持久化</td><td>斷電重開還在</td></tr></tbody></table></div><ul><li>判斷心法：<strong>會因人、因時而變的才存資料庫</strong>。版面跟程式走、合計用算的、圖檔放檔案儲存（資料庫只存網址）。</li></ul>"
+      },
+      {
+       "num": "3-6",
+       "title": "SQL：整齊的表格",
+       "html": "<figure class=\"dg\"><figcaption>SQL 的五個觀念</figcaption><ol class=\"dg-flow\"><li><b>Schema</b><span>先定欄位和型別</span></li><li><b>主鍵</b><span>每列的身分證</span></li><li><b>外鍵</b><span>指到別張表</span></li><li><b>交易</b><span>全部成功或全部不算</span></li><li><b>索引</b><span>常查欄位的目錄</span></li></ol></figure><ul><li>不重複抄名字，只存 ID；改名時改一格就好。</li><li>轉帳是兩筆（一減一加），要包成<strong>交易</strong>，中途當機就整包退回。</li><li>索引讓查詢變快，但每次寫入要多維護，只建常查的欄位。</li></ul><div class=\"tb\"><table><thead><tr><th scope=\"col\">SQL 關鍵字</th><th scope=\"col\">意思</th></tr></thead><tbody><tr><td>SELECT</td><td>要哪些欄位</td></tr><tr><td>FROM</td><td>哪張表</td></tr><tr><td>WHERE</td><td>條件</td></tr><tr><td>JOIN</td><td>把兩張表接起來</td></tr></tbody></table></div><div class=\"cp cp-cmd\"><div class=\"cp-head\"><span class=\"cp-kind\">程式指令</span><b>查超過 300 元的交易與店名</b><button type=\"button\" class=\"cp-btn\" data-cp aria-label=\"複製：查超過 300 元的交易與店名\">複製</button></div><pre>SELECT t.amount, m.name\nFROM transactions t\nJOIN merchants m ON t.merchant_id = m.id\nWHERE t.amount &gt; 300;</pre></div><div class=\"cp cp-prompt\"><div class=\"cp-head\"><span class=\"cp-kind\">AI 指令</span><b>請 AI 設計資料表</b><button type=\"button\" class=\"cp-btn\" data-cp aria-label=\"複製：請 AI 設計資料表\">複製</button></div><pre>我要存 &lt;會員、課程、報名&gt;。請用 SQL 設計：每張表的欄位、型別、必填、主鍵、外鍵，並說明哪些欄位要建索引、哪些動作要包成交易。先用表格給我看，不要直接建。</pre></div>"
+      },
+      {
+       "num": "3-7",
+       "title": "NoSQL：一筆一個樣子",
+       "html": "<div class=\"tb\"><table><thead><tr><th scope=\"col\"></th><th scope=\"col\">SQL</th><th scope=\"col\">NoSQL</th></tr></thead><tbody><tr><td>形狀</td><td>固定欄位</td><td>每筆自己決定</td></tr><tr><td>一筆完整資料</td><td>拆到幾張表</td><td>收在同一筆</td></tr><tr><td>加新欄位</td><td>改整張表</td><td>直接加</td></tr><tr><td>弱點</td><td>改結構麻煩</td><td>重複資料要自己維護</td></tr><tr><td>適合</td><td>帳務、訂單、會員</td><td>聊天訊息、紀錄、形狀多變</td></tr></tbody></table></div><ul><li><strong>不確定就先選 SQL</strong>；關聯多、要一致選 SQL，各自獨立、形狀多變選 NoSQL。</li><li>例：付款與發票 → SQL；聊天訊息、單次運動紀錄 → NoSQL。</li></ul>"
+      },
+      {
+       "num": "3-8",
+       "title": "向量資料庫：找意思相近的",
+       "html": "<ul><li>把文字或圖片的「意思」變成一串數字（向量）；<strong>距離越近，意思越像</strong>。</li><li>一般資料庫找「一模一樣」，向量資料庫找「最相似」。</li></ul><figure class=\"dg\"><figcaption>RAG：讓 AI 看得懂自家文件</figcaption><ol class=\"dg-flow\"><li><b>文件切段</b><span>變成向量存好</span></li><li><b>提出問題</b><span>也變成向量</span></li><li><b>找最近的段落</b><span>挑幾段</span></li><li><b>連同問題給 AI</b><span>只根據這些回答</span></li><li><b>回答＋出處</b><span>可以核對</span></li></ol></figure><div class=\"cp cp-prompt\"><div class=\"cp-head\"><span class=\"cp-kind\">AI 指令</span><b>做一個會看文件的問答</b><button type=\"button\" class=\"cp-btn\" data-cp aria-label=\"複製：做一個會看文件的問答\">複製</button></div><pre>用 RAG 做公司文件問答：文件切段存進向量資料庫；提問時找最相關的 5 段給 AI。規則：只根據找到的段落回答、附出處、找不到就說不知道。請說明怎麼測試答案對不對。</pre></div>"
+      },
+      {
+       "num": "3-9",
+       "title": "檔案儲存",
+       "html": "<figure class=\"dg\"><figcaption>一張照片的路</figcaption><ol class=\"dg-flow\"><li><b>使用者上傳</b><span>先檢查大小、類型</span></li><li><b>物件儲存</b><span>存本體</span></li><li><b>資料庫</b><span>只存網址</span></li><li><b>CDN</b><span>就近送給看的人</span></li></ol></figure><ul><li>影片用<strong>串流</strong>：切小段，邊抓邊播。</li><li>刪貼文不等於刪照片：<strong>資料庫和檔案要分別刪</strong>。</li></ul>"
+      },
+      {
+       "num": "3-10",
+       "title": "快取",
+       "html": "<ul><li><strong>Hit</strong>＝有抄本，直接給；<strong>Miss</strong>＝沒有，去查再抄一份。住在記憶體，重開就沒了。</li><li>代價：有保鮮期，可能短暫看到舊的。</li></ul><div class=\"tb\"><table><thead><tr><th scope=\"col\">加快取前問三題</th><th scope=\"col\">都「是」才適合</th></tr></thead><tbody><tr><td>很多人讀同一份？</td><td>今日場次 ✓　我的訂單 ✗</td></tr><tr><td>能忍受稍舊？</td><td>熱門排行 ✓　剩餘座位 ✗</td></tr><tr><td>丟了能重建？</td><td>查得回來 ✓</td></tr></tbody></table></div>"
+      },
+      {
+       "num": "3-11",
+       "title": "檢查與商業邏輯",
+       "html": "<figure class=\"dg\"><figcaption>請求進到後端的順序</figcaption><ol class=\"dg-flow\"><li><b>驗證</b><span>格式、大小、登入、存在、合理</span></li><li><b>商業邏輯</b><span>能不能用折扣、庫存夠不夠</span></li><li><b>寫資料庫</b><span>確認條件現在仍成立</span></li><li><b>回應</b><span>清楚的結果</span></li></ol></figure><div class=\"tb\"><table><thead><tr><th scope=\"col\">常見驗證</th><th scope=\"col\">例子</th></tr></thead><tbody><tr><td>格式</td><td>Email 少了 @</td></tr><tr><td>大小</td><td>上限 5 MB 卻傳 2 GB</td></tr><tr><td>登入</td><td>沒帶憑證就想改密碼</td></tr><tr><td>存在</td><td>沒有這個折扣碼</td></tr><tr><td>合理</td><td>買 3 件只剩 1 件</td></tr></tbody></table></div><ul><li>前端驗是為了<strong>快</strong>，後端驗才是<strong>防線</strong>，兩邊都要。</li><li>值錢的演算法只放後端，放前端等於公開。</li></ul><div class=\"cp cp-prompt\"><div class=\"cp-head\"><span class=\"cp-kind\">AI 指令</span><b>幫這支 API 補上驗證</b><button type=\"button\" class=\"cp-btn\" data-cp aria-label=\"複製：幫這支 API 補上驗證\">複製</button></div><pre>這支 API 請補上：格式、大小、登入、資料是否存在、數值是否合理五種檢查；不合格回清楚的 4xx 訊息。寫入前再確認一次庫存與折扣仍有效。附上每種錯誤的測試。</pre></div>"
+      },
+      {
+       "num": "3-12",
+       "title": "錯誤處理與日誌",
+       "html": "<ul><li>用 try／catch 接住錯誤：一個請求失敗，不拖垮全部；也可以改用備援。</li><li>日誌每筆要有：時間、誰、做什麼、結果。<strong>不要記密碼、金鑰</strong>。</li><li>最危險的寫法：接住錯誤卻什麼都不記，還回「成功」。</li><li>前端看起來正常、結果卻錯 → 去看後端日誌。</li></ul><div class=\"cp cp-prompt\"><div class=\"cp-head\"><span class=\"cp-kind\">AI 指令</span><b>請 AI 查後端日誌</b><button type=\"button\" class=\"cp-btn\" data-cp aria-label=\"複製：請 AI 查後端日誌\">複製</button></div><pre>&lt;功能&gt; 的結果不對，但瀏覽器 Console 沒有錯誤。請先讀後端日誌、自己重現一次，說明根因和證據，再提修正方案。先不要改程式。</pre></div>"
+      },
+      {
+       "num": "3-13",
+       "title": "擴展性：人變多怎麼辦",
+       "html": "<div class=\"tb\"><table><thead><tr><th scope=\"col\">撐不住的原因</th><th scope=\"col\">解法</th></tr></thead><tbody><tr><td>打第三方 API 太快被退回</td><td><strong>佇列</strong>：排隊，照對方速度送</td></tr><tr><td>一件工作太久，逾時</td><td><strong>非同步＋Webhook</strong>：先收下，做完再通知</td></tr><tr><td>單台機器不夠力</td><td><strong>垂直擴展</strong>：換更強</td></tr><tr><td>還是不夠</td><td><strong>水平擴展</strong>：多開幾台＋負載平衡</td></tr></tbody></table></div><figure class=\"dg\"><figcaption>長工作用 Webhook</figcaption><ol class=\"dg-seq\"><li><span class=\"who\">前端</span><span class=\"to\" aria-label=\"傳給\">→</span><span class=\"who\">後端</span><span class=\"msg\">請幫我生圖</span></li><li><span class=\"who\">後端</span><span class=\"to\" aria-label=\"傳給\">→</span><span class=\"who\">AI 服務</span><span class=\"msg\">任務＋回呼網址</span></li><li><span class=\"who\">AI 服務</span><span class=\"to\" aria-label=\"傳給\">→</span><span class=\"who\">後端</span><span class=\"msg\">已接受，編號 123</span></li><li><span class=\"who\">後端</span><span class=\"to\" aria-label=\"傳給\">→</span><span class=\"who\">前端</span><span class=\"msg\">處理中</span></li><li><span class=\"who\">AI 服務</span><span class=\"to\" aria-label=\"傳給\">→</span><span class=\"who\">後端</span><span class=\"msg\">做完了（Webhook）</span></li><li><span class=\"who\">後端</span><span class=\"to\" aria-label=\"傳給\">→</span><span class=\"who\">前端</span><span class=\"msg\">圖片好了</span></li></ol></figure><ul><li>每秒 400 個請求、對方只收 20 個：全收進佇列，每秒送 20 個。多開機器沒用，上限算的是總數。</li></ul><div class=\"cp cp-prompt\"><div class=\"cp-head\"><span class=\"cp-kind\">AI 指令</span><b>處理會很久的工作</b><button type=\"button\" class=\"cp-btn\" data-cp aria-label=\"複製：處理會很久的工作\">複製</button></div><pre>這個功能會超過 30 秒。請改成：按下後立刻回「處理中」與任務編號；背景用佇列照 API 上限送出；完成用 Webhook 更新狀態；失敗最多重試 2 次並記日誌。畫面要能看進度。</pre></div>"
+      },
+      {
+       "num": "",
+       "title": "自我檢查",
+       "html": "<details class=\"qa\"><summary>「本月總支出」要不要存進資料庫？</summary><p>不用，交易明細就是正本，用查詢當場加總。</p></details><details class=\"qa\"><summary>刪了貼文，照片網址還打得開，為什麼？</summary><p>只刪了資料庫的紀錄，物件儲存裡的檔案還在。</p></details><details class=\"qa\"><summary>為什麼真人驗證不能只在手機上做？</summary><p>跑在使用者裝置上的結果可以被改成「通過」。</p></details>"
+      }
+     ]
+    },
+    {
+     "id": "M4",
+     "title": "現代技術棧：核心工具組合",
+     "one": "每個工具都在收一種麻煩；先說需求，再選工具，用不到的拿掉。",
+     "time": "約 1 小時",
+     "status": "",
+     "units": [
+      {
+       "num": "4-1",
+       "title": "現代框架與工具",
+       "html": "<figure class=\"dg\"><figcaption>工具一層層疊上去，最底下始終是三劍客</figcaption><ol class=\"dg-layers\"><li><b>全端框架 Next.js</b><span>前後端同一個專案</span></li><li><b>元件 React、shadcn/ui</b><span>畫面做成可重用的積木</span></li><li><b>樣式 Tailwind CSS</b><span>統一的小樣式規則</span></li><li><b>型別 TypeScript</b><span>寫的時候就抓到欄位錯誤</span></li><li><b>HTML、CSS、JavaScript</b><span>瀏覽器真正收到的</span></li></ol></figure><div class=\"tb\"><table><thead><tr><th scope=\"col\">麻煩</th><th scope=\"col\">工具</th><th scope=\"col\">白話</th></tr></thead><tbody><tr><td>同一段畫面貼很多次</td><td>元件（React）</td><td>改一個，到處一起變</td></tr><tr><td>彈窗的鍵盤、焦點很難做</td><td>元件庫（shadcn/ui）</td><td>用做好的</td></tr><tr><td>每處顏色不一樣</td><td>Tailwind CSS</td><td>共用一組設定</td></tr><tr><td>欄位名各叫各的</td><td>TypeScript</td><td>先約定好資料長相</td></tr><tr><td>後端重複工作</td><td>後端框架（Django、Spring Boot、Laravel 等）</td><td>只寫自己的規則</td></tr><tr><td>前後端分兩邊維護</td><td>全端框架（Next.js）</td><td>一個專案搞定</td></tr></tbody></table></div><ul><li><strong>封裝</strong>：程式碼 → 函式 → 元件 → 套件 → 框架，把重複的收起來。</li><li><strong>技術棧</strong>＝各層選用的工具組合。這門課用 React、Next.js、TypeScript、Tailwind、shadcn/ui。</li></ul><div class=\"cp cp-prompt\"><div class=\"cp-head\"><span class=\"cp-kind\">AI 指令</span><b>請 AI 用白話解釋技術棧</b><button type=\"button\" class=\"cp-btn\" data-cp aria-label=\"複製：請 AI 用白話解釋技術棧\">複製</button></div><pre>看這個專案，用表格列出：用了哪些工具、各屬於前端／後端／資料庫／部署、解決什麼麻煩、拿掉會怎樣。不要用術語解釋術語。</pre></div>"
+      },
+      {
+       "num": "4-2",
+       "title": "基礎設施與服務",
+       "html": "<figure class=\"dg\"><figcaption>讓別人用得到</figcaption><ol class=\"dg-flow\"><li><b>代管與部署</b><span>程式一直開著</span></li><li><b>網域</b><span>有網址找得到</span></li><li><b>資料庫</b><span>紀錄留得住</span></li><li><b>檔案儲存</b><span>照片影片</span></li></ol></figure><div class=\"tb\"><table><thead><tr><th scope=\"col\">廠商幫多少</th><th scope=\"col\">白話</th><th scope=\"col\">你還要管</th></tr></thead><tbody><tr><td>自己架</td><td>全部自己來</td><td>全部</td></tr><tr><td>IaaS</td><td>租主機</td><td>系統、程式、資料</td></tr><tr><td>PaaS（Vercel）</td><td>代管程式</td><td>程式、資料</td></tr><tr><td>BaaS（Firebase）</td><td>資料庫、登入都有</td><td>畫面、業務規則</td></tr></tbody></table></div><div class=\"tb\"><table><thead><tr><th scope=\"col\">功能服務</th><th scope=\"col\">例子</th><th scope=\"col\">少了它</th></tr></thead><tbody><tr><td>登入</td><td>Firebase Auth</td><td>不知道是誰</td></tr><tr><td>金流</td><td>Stripe、Recur、綠界</td><td>收不到錢</td></tr><tr><td>寄信</td><td>Resend</td><td>聯絡不到人</td></tr><tr><td>分析</td><td>Google Analytics、PostHog</td><td>不知道怎麼被用</td></tr></tbody></table></div><ul><li><strong>API</strong>＝服務的介面；<strong>金鑰</strong>＝證明你可以用；<strong>SDK</strong>＝廠商給的工具包。</li><li>同一平台的服務串起來通常比較省事（例如 Firebase 一個專案）。</li><li>付款成功但沒開通 → 通常是自己的後端沒處理付款通知，不是金流壞掉。</li></ul>"
+      },
+      {
+       "num": "4-3",
+       "title": "程式與服務怎麼串起來",
+       "html": "<figure class=\"dg\"><figcaption>從零到上線五步</figcaption><ol class=\"dg-flow\"><li><b>寫程式</b><span>AI 產生專案</span></li><li><b>部署</b><span>GitHub 接 Vercel</span></li><li><b>開服務</b><span>Firebase、Stripe、Resend</span></li><li><b>填金鑰</b><span>本機與雲端各填一次</span></li><li><b>驗收</b><span>走一次完整流程</span></li></ol></figure><div class=\"tb\"><table><thead><tr><th scope=\"col\">專案裡的位置</th><th scope=\"col\">放什麼</th></tr></thead><tbody><tr><td>app/…/page.tsx</td><td>畫面</td></tr><tr><td>app/api/…/route.ts</td><td>後端 API</td></tr><tr><td>tailwind.config</td><td>樣式設定</td></tr><tr><td>.env.local</td><td>本機金鑰（<strong>不進 Git</strong>）</td></tr><tr><td>Vercel 環境變數</td><td>線上金鑰</td></tr><tr><td>Firebase 後台</td><td>資料、登入方式、檔案</td></tr></tbody></table></div><div class=\"tb\"><table><thead><tr><th scope=\"col\">想改的事</th><th scope=\"col\">動哪裡</th></tr></thead><tbody><tr><td>按鈕顏色</td><td>程式（畫面、樣式）</td></tr><tr><td>名額 5000 → 8000</td><td>顯示文字<strong>和</strong>真正擋人的規則／資料庫</td></tr><tr><td>加一種登入方式</td><td>程式＋Firebase 後台</td></tr><tr><td>換一張賽事照片</td><td>檔案儲存＋資料庫網址</td></tr></tbody></table></div><div class=\"cp cp-cmd\"><div class=\"cp-head\"><span class=\"cp-kind\">程式指令</span><b>.env.local 範例（值都是假的）</b><button type=\"button\" class=\"cp-btn\" data-cp aria-label=\"複製：.env.local 範例（值都是假的）\">複製</button></div><pre>NEXT_PUBLIC_FIREBASE_PROJECT_ID=my-project\nSTRIPE_SECRET_KEY=（貼測試金鑰）\nRESEND_API_KEY=（貼金鑰）</pre></div><div class=\"cp cp-prompt\"><div class=\"cp-head\"><span class=\"cp-kind\">AI 指令</span><b>改東西前，先問會動到哪裡</b><button type=\"button\" class=\"cp-btn\" data-cp aria-label=\"複製：改東西前，先問會動到哪裡\">複製</button></div><pre>我想改：&lt;需求&gt;。先不要改。請列出會動到的：前端檔案、後端檔案、資料庫、雲端後台設定、環境變數，以及改完怎麼驗收。</pre></div>"
+      },
+      {
+       "num": "4-4",
+       "title": "技術選型",
+       "html": "<figure class=\"dg\"><figcaption>新的開發流程</figcaption><ol class=\"dg-flow\"><li><b>說清楚需求</b><span>拆成四層</span></li><li><b>選型</b><span>前端、後端、資料庫、部署</span></li><li><b>AI 生成</b><span>照規格寫</span></li><li><b>部署上線</b><span>驗收</span></li></ol></figure><div class=\"tb\"><table><thead><tr><th scope=\"col\">評估四問</th><th scope=\"col\">看什麼</th></tr></thead><tbody><tr><td>規模與複雜度</td><td>一個專案裝得下嗎</td></tr><tr><td>生態系與社群</td><td>找得到人、找得到解答嗎</td></tr><tr><td>效能與擴展</td><td>尖峰撐得住嗎</td></tr><tr><td>長期成本</td><td>一年後要付多少</td></tr></tbody></table></div><ul><li>影城訂票 → 前端手機操作；後端擋重複賣座；資料庫大家看到同一張座位圖；部署撐得住週五搶票。</li><li>作品集只有自己更新 → 靜態網頁就好，<strong>後端和資料庫可以不要</strong>。</li><li><strong>部署好換，資料庫難換</strong>：資料怎麼放要先想清楚。</li><li>AI 建議的每一項，都問「<strong>對應我哪個需求？</strong>」用不到就拿掉。</li></ul><div class=\"cp cp-prompt\"><div class=\"cp-head\"><span class=\"cp-kind\">AI 指令</span><b>檢查 AI 推薦的技術棧</b><button type=\"button\" class=\"cp-btn\" data-cp aria-label=\"複製：檢查 AI 推薦的技術棧\">複製</button></div><pre>我的需求：&lt;用途、幾個人用、要不要登入、資料多久要留、每月預算&gt;。\n你建議的每一個工具，請逐項回答：對應哪個需求、沒有它會怎樣、每月大概多少、以後換掉難不難。用不到的請直接刪掉。</pre></div>"
+      },
+      {
+       "num": "",
+       "title": "自我檢查",
+       "html": "<details class=\"qa\"><summary>改一個檔案，三頁的卡片都變了，為什麼？</summary><p>三頁用的是同一個元件。</p></details><details class=\"qa\"><summary>只有自己用的跑步紀錄，AI 建議加登入和自動擴充，怎麼回？</summary><p>請它逐項對應需求，用不到的拿掉。</p></details>"
+      }
+     ]
+    },
+    {
+     "id": "M5",
+     "title": "Vibe Coding：AI 協作開發",
+     "one": "先做最小可用版，再一個功能一個功能加；每一步都測、都存版本。",
+     "time": "約 45 分鐘",
+     "status": "",
+     "units": [
+      {
+       "num": "5-1",
+       "title": "旅遊行程專案：多人共編＋AI 規劃",
+       "html": "<figure class=\"dg\"><figcaption>用 Google AI Studio 做的六步</figcaption><ol class=\"dg-flow\"><li><b>做雛形</b><span>天數、行程、拖拉排序</span></li><li><b>發布</b><span>拿到網址</span></li><li><b>接 Firestore</b><span>大家看到同一份</span></li><li><b>加登入</b><span>知道是誰</span></li><li><b>收緊權限</b><span>只有成員能看能改</span></li><li><b>加 AI 建議</b><span>補空檔、避重複</span></li></ol></figure><ul><li>分享給朋友卻看不到我加的景點 → 資料只在自己的瀏覽器。</li><li>改完要按<strong>重新發布</strong>，線上才會是新版。</li><li>選 Firestore 的原因：支援即時同步，一人改、大家馬上看到。</li><li>權限規則（Security Rules）看不懂，可以整段貼給 AI 解釋；<strong>誰能看、誰能改由你決定</strong>。</li><li>一定要用<strong>沒被邀請的帳號</strong>實測進不進得去。</li><li>改壞了用 Checkpoint 還原，像遊戲存檔。</li></ul><div class=\"cp cp-prompt\"><div class=\"cp-head\"><span class=\"cp-kind\">AI 指令</span><b>雛形</b><button type=\"button\" class=\"cp-btn\" data-cp aria-label=\"複製：雛形\">複製</button></div><pre>做一個旅遊行程規劃網站：一趟旅行有很多天，每天有很多項目；每個項目有時間、地點、備註。可以新增、編輯、拖拉排序。左邊是天數，右邊是當天行程。</pre></div><div class=\"cp cp-prompt\"><div class=\"cp-head\"><span class=\"cp-kind\">AI 指令</span><b>多人共編</b><button type=\"button\" class=\"cp-btn\" data-cp aria-label=\"複製：多人共編\">複製</button></div><pre>接上 Firestore 儲存行程，讓受邀的人可以同時編輯、即時看到變更；使用者要先用 Google 登入。</pre></div><div class=\"cp cp-prompt\"><div class=\"cp-head\"><span class=\"cp-kind\">AI 指令</span><b>收緊權限並說明</b><button type=\"button\" class=\"cp-btn\" data-cp aria-label=\"複製：收緊權限並說明\">複製</button></div><pre>請先用白話解釋目前的 Firestore 安全規則：誰能讀、誰能寫。再改成：只有登入、而且是這趟旅行成員的人才能讀寫。最後給我 3 個測試步驟，包含用沒被邀請的帳號測。</pre></div><div class=\"cp cp-prompt\"><div class=\"cp-head\"><span class=\"cp-kind\">AI 指令</span><b>AI 行程建議</b><button type=\"button\" class=\"cp-btn\" data-cp aria-label=\"複製：AI 行程建議\">複製</button></div><pre>加入 AI 行程建議：讀取全部天數與已排行程，針對空檔推薦景點，讓我點選加入。推薦前先排除其他天已經排過的景點。</pre></div>"
+      },
+      {
+       "num": "5-2",
+       "title": "會議紀錄專案：用 Claude Code 做轉錄",
+       "html": "<figure class=\"dg\"><figcaption>VibeMeet 的資料流</figcaption><ol class=\"dg-flow\"><li><b>上傳錄音</b><span>音檔</span></li><li><b>轉逐字稿</b><span>語音轉文字 API</span></li><li><b>整理重點</b><span>Claude 產生摘要與待辦</span></li><li><b>顯示結果</b><span>逐講者逐字稿</span></li></ol></figure><div class=\"tb\"><table><thead><tr><th scope=\"col\">用到的工具</th><th scope=\"col\">做什麼</th></tr></thead><tbody><tr><td>Claude Code（AI 開發工具）</td><td>在資料夾裡讀寫檔案、跑指令</td></tr><tr><td>Next.js</td><td>前後端</td></tr><tr><td>ElevenLabs</td><td>語音轉文字、分辨講者</td></tr><tr><td>VS Code（程式編輯器）</td><td>看專案、填金鑰</td></tr></tbody></table></div><ul><li>先請 AI <strong>研究比較</strong>，再決定用哪個服務；不要記死一套組合。</li><li>先做 <strong>MVP</strong>（最小可用版）：上傳 → 轉錄 → 摘要。</li><li>金鑰設<strong>最小權限</strong>與到期日，放 <code>.env.local</code>，不放前端。</li><li><code>npm run dev</code> 在自己電腦跑，開 <code>localhost:3000</code> 測。</li><li>模型選擇：日常用一般型號，難的架構再換強的；也可以問 AI 該用哪個。</li></ul><p class=\"tip\"><strong>限制</strong>「略過權限確認」模式會跳過大部分安全提醒，只在沒有重要資料的獨立環境用。補充：平常用一般模式或自動模式就好。</p><div class=\"cp cp-prompt\"><div class=\"cp-head\"><span class=\"cp-kind\">AI 指令</span><b>先研究再做</b><button type=\"button\" class=\"cp-btn\" data-cp aria-label=\"複製：先研究再做\">複製</button></div><pre>我想做會議逐字稿工具：上傳錄音，轉成文字，整理摘要和待辦。請先研究適合的第三方 API，比較中文準確度、講者分辨、檔案大小上限、價格，給我推薦和理由。先不要寫程式。</pre></div><div class=\"cp cp-prompt\"><div class=\"cp-head\"><span class=\"cp-kind\">AI 指令</span><b>做最小可用版</b><button type=\"button\" class=\"cp-btn\" data-cp aria-label=\"複製：做最小可用版\">複製</button></div><pre>用 Next.js 做最小可用版：上傳音檔 → &lt;服務&gt; 轉逐字稿（含講者）→ Claude 輸出摘要、決議、待辦（負責人、期限）。金鑰用 .env.local，只在後端讀取，並附 .env.example。</pre></div><div class=\"cp cp-cmd\"><div class=\"cp-head\"><span class=\"cp-kind\">程式指令</span><b>在自己電腦啟動網站</b><button type=\"button\" class=\"cp-btn\" data-cp aria-label=\"複製：在自己電腦啟動網站\">複製</button></div><pre>npm run dev</pre></div>"
+      },
+      {
+       "num": "5-3",
+       "title": "會議紀錄專案：版本管理與部署",
+       "html": "<figure class=\"dg\"><figcaption>一條龍</figcaption><ol class=\"dg-flow\"><li><b>本機改</b><span>Claude Code</span></li><li><b>commit</b><span>存一版</span></li><li><b>push</b><span>送上 GitHub</span></li><li><b>自動部署</b><span>Vercel 更新網址</span></li><li><b>看日誌</b><span>壞了查原因</span></li></ol></figure><div class=\"tb\"><table><thead><tr><th scope=\"col\">工具</th><th scope=\"col\">白話</th></tr></thead><tbody><tr><td>Git</td><td>電腦裡的版本紀錄</td></tr><tr><td>GitHub</td><td>雲端的程式倉庫</td></tr><tr><td>GitHub CLI（gh）</td><td>讓 AI 直接操作 GitHub</td></tr><tr><td>GitHub Desktop</td><td>用畫面看改了什麼</td></tr><tr><td>Vercel</td><td>部署，給網址</td></tr></tbody></table></div><ul><li>給 AI 一張設計截圖，請它照風格改，比用文字描述快。</li><li>本機可以、線上失敗 → 看 Vercel 日誌；常見原因是<strong>環境變數沒填到線上</strong>，補完要重新部署。</li></ul><div class=\"cp cp-prompt\"><div class=\"cp-head\"><span class=\"cp-kind\">AI 指令</span><b>建立版本</b><button type=\"button\" class=\"cp-btn\" data-cp aria-label=\"複製：建立版本\">複製</button></div><pre>在這個專案建立 Git 儲存庫，確認 .env.local 已被排除，然後建立第一個 commit。完成後告訴我存了哪些檔案。</pre></div><div class=\"cp cp-prompt\"><div class=\"cp-head\"><span class=\"cp-kind\">AI 指令</span><b>照截圖改首頁</b><button type=\"button\" class=\"cp-btn\" data-cp aria-label=\"複製：照截圖改首頁\">複製</button></div><pre>照這張截圖的風格重新設計首頁：會議總數、最近紀錄、上傳入口。只改首頁，功能不要動。改完讓我看過再 commit。</pre></div><div class=\"cp cp-prompt\"><div class=\"cp-head\"><span class=\"cp-kind\">AI 指令</span><b>部署失敗時</b><button type=\"button\" class=\"cp-btn\" data-cp aria-label=\"複製：部署失敗時\">複製</button></div><pre>線上版失敗，這是部署平台的日誌：&lt;貼上&gt;。請說明原因、要補什麼設定、補在哪裡，不要把金鑰值印出來。</pre></div>"
+      },
+      {
+       "num": "5-4",
+       "title": "會議紀錄專案：資料庫與付費訂閱",
+       "html": "<figure class=\"dg\"><figcaption>從玩具到產品</figcaption><ol class=\"dg-flow\"><li><b>Google 登入</b><span>Firebase Auth</span></li><li><b>存會議資料</b><span>Firestore</span></li><li><b>資料隔離</b><span>只看得到自己的</span></li><li><b>訂閱收款</b><span>Recur</span></li><li><b>自助管理</b><span>換卡、取消</span></li><li><b>Webhook</b><span>即時更新權限</span></li></ol></figure><ul><li>後端用管理員權限（Admin SDK）時會<strong>繞過資料庫規則</strong>，所以後端要自己驗證「你是誰、是不是你的」。</li><li>最穩的做法：規則拒絕前端直接存取，全部走後端。</li><li>付款頁用金流提供的，不自己做信用卡表單。</li><li>先用測試環境（Sandbox）跑完，再換正式。</li><li>課後題：5 小時的錄音會卡在哪？（檔案大小上限、處理逾時、費用 → 非同步＋Webhook，見 M3）</li></ul><div class=\"cp cp-prompt\"><div class=\"cp-head\"><span class=\"cp-kind\">AI 指令</span><b>加登入</b><button type=\"button\" class=\"cp-btn\" data-cp aria-label=\"複製：加登入\">複製</button></div><pre>在目前的 Firebase 專案啟用登入，實作 Google 登入、登出、登入狀態。需要我到後台操作的步驟請逐條列出。</pre></div><div class=\"cp cp-prompt\"><div class=\"cp-head\"><span class=\"cp-kind\">AI 指令</span><b>加資料庫並隔離資料</b><button type=\"button\" class=\"cp-btn\" data-cp aria-label=\"複製：加資料庫並隔離資料\">複製</button></div><pre>建立 Firestore，設計會議紀錄、逐字稿、摘要、待辦的資料結構；每位使用者只能存取自己的資料。所有存取都走後端：驗證使用者憑證、確認資料擁有者；安全規則拒絕前端直接存取。最後用兩個帳號測試。</pre></div><div class=\"cp cp-prompt\"><div class=\"cp-head\"><span class=\"cp-kind\">AI 指令</span><b>加訂閱</b><button type=\"button\" class=\"cp-btn\" data-cp aria-label=\"複製：加訂閱\">複製</button></div><pre>用 &lt;金流服務&gt; 建立 Pro 方案（月繳、年繳），付款頁用對方提供的頁面。付款成功、續約、失敗、取消都用 Webhook 更新會員權限，並加上自助管理入口。先用測試環境。</pre></div>"
+      },
+      {
+       "num": "",
+       "title": "自我檢查",
+       "html": "<details class=\"qa\"><summary>朋友打開網址看不到我加的行程，缺什麼？</summary><p>缺雲端資料庫，資料還在我的瀏覽器裡。</p></details><details class=\"qa\"><summary>資料庫規則已經設嚴，後端還要檢查嗎？</summary><p>要。後端用管理員權限時，規則不會檢查。</p></details>"
+      }
+     ]
+    },
+    {
+     "id": "M6",
+     "title": "產品化：從玩具到上線",
+     "one": "存得回去、分得開、登得進、收得到錢、測得過、看得到問題。",
+     "time": "約 2.5 小時",
+     "status": "",
+     "units": [
+      {
+       "num": "6-1",
+       "title": "版本控制與 Git／GitHub",
+       "html": "<figure class=\"dg\"><figcaption>一個改動的四步</figcaption><ol class=\"dg-flow\"><li><b>改檔案</b><span>工作資料夾</span></li><li><b>git add</b><span>挑要存的</span></li><li><b>git commit</b><span>本機存一版</span></li><li><b>git push</b><span>送上 GitHub</span></li></ol></figure><div class=\"tb\"><table><thead><tr><th scope=\"col\">名詞</th><th scope=\"col\">白話</th></tr></thead><tbody><tr><td>repo 倉庫</td><td>專案檔案＋全部歷史</td></tr><tr><td>commit</td><td>一張快照＋一句說明</td></tr><tr><td>diff</td><td>改了哪幾行</td></tr><tr><td>branch 分支</td><td>岔出去的線，不影響主線</td></tr><tr><td>main 主線</td><td>線上網站用的</td></tr><tr><td>merge 合併</td><td>把分支併回主線</td></tr><tr><td>conflict 衝突</td><td>兩邊改到同一行，要人決定</td></tr><tr><td>PR</td><td>合併前的審查單</td></tr><tr><td>worktree</td><td>另一個資料夾，做另一條分支</td></tr><tr><td>clone／pull／push</td><td>第一次下載／拿新的／送上去</td></tr></tbody></table></div><ul><li><strong>AI 動手前先 commit</strong>，改壞才回得去。</li><li>commit 後沒 push，別人看不到、線上也不會更新。</li><li>兩個 AI 同時做，要<strong>各自一個 worktree</strong>，只開分支會互相蓋掉。</li><li>PR 審兩件事：<strong>改動有沒有超出範圍</strong>、<strong>實際操作能不能用</strong>。測試全綠只代表現有測試通過。</li><li>衝突留哪一段，看產品需求，不是看誰寫得長。</li></ul><div class=\"cp cp-cmd\"><div class=\"cp-head\"><span class=\"cp-kind\">程式指令</span><b>每天最常用的 Git 指令</b><button type=\"button\" class=\"cp-btn\" data-cp aria-label=\"複製：每天最常用的 Git 指令\">複製</button></div><pre>git status\ngit diff\ngit add .\ngit commit -m &quot;加上忘記密碼連結&quot;\ngit push</pre></div><div class=\"cp cp-cmd\"><div class=\"cp-head\"><span class=\"cp-kind\">程式指令</span><b>開分支、切換、合併</b><button type=\"button\" class=\"cp-btn\" data-cp aria-label=\"複製：開分支、切換、合併\">複製</button></div><pre>git switch -c feat/early-bird\ngit switch main\ngit merge feat/early-bird\ngit log --oneline</pre></div><div class=\"cp cp-cmd\"><div class=\"cp-head\"><span class=\"cp-kind\">程式指令</span><b>兩個 AI 同時工作：各開一個資料夾</b><button type=\"button\" class=\"cp-btn\" data-cp aria-label=\"複製：兩個 AI 同時工作：各開一個資料夾\">複製</button></div><pre>git worktree add ../my-app-checkout -b feat/checkout\ngit worktree list\ngit branch</pre></div><div class=\"cp cp-prompt\"><div class=\"cp-head\"><span class=\"cp-kind\">AI 指令</span><b>動手前先存、做完給我看</b><button type=\"button\" class=\"cp-btn\" data-cp aria-label=\"複製：動手前先存、做完給我看\">複製</button></div><pre>開始前先確認目前版本可以跑並 commit。只做：&lt;需求&gt;。完成後用清單告訴我改了哪些檔案、每個檔案為什麼改；有超出需求的改動請先還原。等我說好再 commit。</pre></div><div class=\"cp cp-prompt\"><div class=\"cp-head\"><span class=\"cp-kind\">AI 指令</span><b>開分支並開 PR</b><button type=\"button\" class=\"cp-btn\" data-cp aria-label=\"複製：開分支並開 PR\">複製</button></div><pre>在新分支 &lt;feat/名稱&gt; 完成 &lt;需求&gt;，推上 GitHub 並開 PR。PR 說明要寫：做了什麼、怎麼測、可能影響哪裡。不要合併，等我看過預覽網址。</pre></div><div class=\"cp cp-prompt\"><div class=\"cp-head\"><span class=\"cp-kind\">AI 指令</span><b>衝突請 AI 解釋</b><button type=\"button\" class=\"cp-btn\" data-cp aria-label=\"複製：衝突請 AI 解釋\">複製</button></div><pre>合併出現衝突。請用白話說明兩邊各想改什麼、留哪一邊會有什麼結果，列選項給我選，不要自己決定。</pre></div>"
+      },
+      {
+       "num": "6-2",
+       "title": "雲端部署與環境隔離",
+       "html": "<figure class=\"dg\"><figcaption>部署三件事</figcaption><ol class=\"dg-flow\"><li><b>打包</b><span>程式＋套件</span></li><li><b>設定環境</b><span>版本、地區、環境變數</span></li><li><b>上線運作</b><span>啟動、綁網址</span></li></ol></figure><div class=\"tb\"><table><thead><tr><th scope=\"col\">環境</th><th scope=\"col\">誰看</th><th scope=\"col\">在哪</th><th scope=\"col\">資料庫</th></tr></thead><tbody><tr><td>開發</td><td>自己</td><td>localhost</td><td>測試用</td></tr><tr><td>預覽</td><td>測試的人</td><td>每條分支一個網址</td><td>測試用</td></tr><tr><td>正式</td><td>所有人</td><td>main</td><td><strong>正式</strong></td></tr></tbody></table></div><ul><li>三個環境的資料庫要<strong>自己分開設</strong>，不然測試訂單會混進真的。</li><li>打包失敗 → 線上仍是舊版；環境變數漏填 → 照樣上線，用到才出錯。</li><li><strong>CI</strong>：每次 push 自動建置、跑測試。<strong>CD</strong>：通過就自動上線。</li></ul><div class=\"cp cp-prompt\"><div class=\"cp-head\"><span class=\"cp-kind\">AI 指令</span><b>檢查環境有沒有分開</b><button type=\"button\" class=\"cp-btn\" data-cp aria-label=\"複製：檢查環境有沒有分開\">複製</button></div><pre>列出開發、預覽、正式三個環境各自的：資料庫、金流金鑰、登入設定、網址。標出共用或漏填的項目。不要顯示金鑰內容。</pre></div>"
+      },
+      {
+       "num": "6-3",
+       "title": "登入與第三方登入",
+       "html": "<div class=\"tb\"><table><thead><tr><th scope=\"col\"></th><th scope=\"col\">問題</th><th scope=\"col\">例子</th></tr></thead><tbody><tr><td>身分驗證</td><td>你是誰</td><td>Google 登入</td></tr><tr><td>授權</td><td>能做什麼</td><td>能不能刪這篇</td></tr></tbody></table></div><ul><li>自己管密碼要負責：不存原文、驗證信、重設信、外洩責任。能外包就用第三方登入。</li></ul><figure class=\"dg\"><figcaption>第三方登入（OAuth）</figcaption><ol class=\"dg-seq\"><li><span class=\"who\">使用者</span><span class=\"to\" aria-label=\"傳給\">→</span><span class=\"who\">我們的 App</span><span class=\"msg\">按 Google 登入</span></li><li><span class=\"who\">我們的 App</span><span class=\"to\" aria-label=\"傳給\">→</span><span class=\"who\">Google</span><span class=\"msg\">帶 Client ID 轉過去</span></li><li><span class=\"who\">使用者</span><span class=\"to\" aria-label=\"傳給\">→</span><span class=\"who\">Google</span><span class=\"msg\">輸入密碼、同意</span></li><li><span class=\"who\">Google</span><span class=\"to\" aria-label=\"傳給\">→</span><span class=\"who\">我們的後端</span><span class=\"msg\">授權碼（回到登記的網址）</span></li><li><span class=\"who\">我們的後端</span><span class=\"to\" aria-label=\"傳給\">→</span><span class=\"who\">Google</span><span class=\"msg\">授權碼＋Client Secret</span></li><li><span class=\"who\">Google</span><span class=\"to\" aria-label=\"傳給\">→</span><span class=\"who\">我們的後端</span><span class=\"msg\">ID Token（簽名證明）</span></li><li><span class=\"who\">我們的後端</span><span class=\"to\" aria-label=\"傳給\">→</span><span class=\"who\">使用者</span><span class=\"msg\">登入完成</span></li></ol></figure><div class=\"tb\"><table><thead><tr><th scope=\"col\">值</th><th scope=\"col\">能公開嗎</th></tr></thead><tbody><tr><td>Client ID</td><td>可以</td></tr><tr><td>Client Secret</td><td><strong>不行，只放後端</strong></td></tr><tr><td>Redirect URI</td><td>要先登記</td></tr></tbody></table></div><ul><li>Client Secret 跑到前端 → 移回後端，<strong>並重新產生一組</strong>。</li><li>驗幾道看風險：越怕被冒用，越要雙重驗證（2FA、Passkey）。</li></ul><div class=\"cp cp-prompt\"><div class=\"cp-head\"><span class=\"cp-kind\">AI 指令</span><b>先定權限，再加登入</b><button type=\"button\" class=\"cp-btn\" data-cp aria-label=\"複製：先定權限，再加登入\">複製</button></div><pre>先不要寫程式。請依「這個人跟這筆資料的關係」（擁有者、受邀編輯、只有連結、陌生人）× （看、改、刪、分享）列出權限表，寫進 permissions.md，空格問我。我確認後再加 Google 登入，並照這份檢查每次讀寫。</pre></div>"
+      },
+      {
+       "num": "6-4",
+       "title": "金流串接與客戶自主管理",
+       "html": "<figure class=\"dg\"><figcaption>一筆付款</figcaption><ol class=\"dg-seq\"><li><span class=\"who\">客人</span><span class=\"to\" aria-label=\"傳給\">→</span><span class=\"who\">後端</span><span class=\"msg\">我要買</span></li><li><span class=\"who\">後端</span><span class=\"to\" aria-label=\"傳給\">→</span><span class=\"who\">資料庫</span><span class=\"msg\">建立訂單（未付款）</span></li><li><span class=\"who\">後端</span><span class=\"to\" aria-label=\"傳給\">→</span><span class=\"who\">金流</span><span class=\"msg\">開單＋訂單編號</span></li><li><span class=\"who\">客人</span><span class=\"to\" aria-label=\"傳給\">→</span><span class=\"who\">金流</span><span class=\"msg\">在金流頁面刷卡</span></li><li><span class=\"who\">金流</span><span class=\"to\" aria-label=\"傳給\">→</span><span class=\"who\">後端</span><span class=\"msg\">Webhook 付款成功</span></li><li><span class=\"who\">後端</span><span class=\"to\" aria-label=\"傳給\">→</span><span class=\"who\">資料庫</span><span class=\"msg\">驗簽章、訂單、金額 → 已付款、開通</span></li><li><span class=\"who\">後端</span><span class=\"to\" aria-label=\"傳給\">→</span><span class=\"who\">客人</span><span class=\"msg\">顯示結果</span></li></ol></figure><ul><li><strong>成功頁誰都打得開，不能當付款證明</strong>；只能信驗過的 Webhook 或主動補查。</li><li>開通前核對三件事：簽章、訂單、金額。</li><li>每期扣款都靠通知更新；不要「每月固定自動延長」，扣款失敗的人也會被延長。</li></ul><div class=\"tb\"><table><thead><tr><th scope=\"col\">三件不同的事</th><th scope=\"col\">意思</th><th scope=\"col\">權益</th></tr></thead><tbody><tr><td>取消續訂</td><td>之後不扣款</td><td>用到這期結束</td></tr><tr><td>到期</td><td>現在不能用</td><td>收回</td></tr><tr><td>退款</td><td>把某一筆還給客人</td><td>自己要收回</td></tr></tbody></table></div><div class=\"tb\"><table><thead><tr><th scope=\"col\">三把金鑰</th><th scope=\"col\">放哪</th><th scope=\"col\">用途</th></tr></thead><tbody><tr><td>公開金鑰</td><td>前端</td><td>開付款頁</td></tr><tr><td>私密金鑰</td><td>後端</td><td>開單</td></tr><tr><td>通知金鑰</td><td>後端</td><td>驗 Webhook 簽章</td></tr></tbody></table></div><ul><li>信用卡多半能線上退刷；超商代碼、ATM 可能要自己轉帳（依金流商規定）。</li><li>測試與正式是兩套：金鑰、商品、通知網址都要各換一次；上線後<strong>每天對帳</strong>。</li></ul><div class=\"cp cp-prompt\"><div class=\"cp-head\"><span class=\"cp-kind\">AI 指令</span><b>金流驗收清單</b><button type=\"button\" class=\"cp-btn\" data-cp aria-label=\"複製：金流驗收清單\">複製</button></div><pre>請列出金流的測試情境並逐一測：付款成功、付款失敗、通知沒來（補查）、同一通知來兩次、金額被改、取消續訂、退款。每項寫預期結果與實際結果。全部在測試環境做。</pre></div>"
+      },
+      {
+       "num": "6-5",
+       "title": "測試與上線前檢查",
+       "html": "<figure class=\"dg\"><figcaption>品質保證三步</figcaption><ol class=\"dg-flow\"><li><b>需求確認</b><span>寫下可核對的預期</span></li><li><b>測試</b><span>實際對照預期</span></li><li><b>上線檢查</b><span>正式環境設定</span></li></ol></figure><figure class=\"dg\"><figcaption>測試金字塔：越上面越少、越慢</figcaption><ol class=\"dg-layers\"><li><b>端對端</b><span>像人一樣從頭點到尾</span></li><li><b>整合</b><span>幾個部分接起來</span></li><li><b>單元</b><span>一小段邏輯</span></li></ol></figure><ul><li><strong>回歸</strong>：改 A 弄壞 B，所以每次都要重跑舊測試。</li><li>預期結果要<strong>你對照需求確認</strong>，不是 AI 自己寫自己過。</li><li><strong>冒煙測試</strong>：上線後幾分鐘，只測最重要的路（打得開、登得入、買得到）。</li><li>壞了<strong>先回滾再修</strong>。回滾只退程式，<strong>資料庫不會跟著退</strong>。</li></ul><div class=\"tb\"><table><thead><tr><th scope=\"col\">上線前核對</th><th scope=\"col\">✓</th></tr></thead><tbody><tr><td>正式環境變數、網址</td><td>不是 localhost</td></tr><tr><td>第三方服務</td><td>換成正式金鑰</td></tr><tr><td>機密</td><td>沒有進 Git、沒有在前端</td></tr><tr><td>備份</td><td>有，而且試過還原</td></tr><tr><td>退路</td><td>知道怎麼回滾</td></tr></tbody></table></div><div class=\"cp cp-prompt\"><div class=\"cp-head\"><span class=\"cp-kind\">AI 指令</span><b>把需求變成測試案例</b><button type=\"button\" class=\"cp-btn\" data-cp aria-label=\"複製：把需求變成測試案例\">複製</button></div><pre>把這段需求拆成可核對的預期行為，列成測試案例表：情況、操作、預期結果。包含邊界（0、上限、過期、大小寫、重複送出）。先給我確認預期，再寫自動化測試。</pre></div>"
+      },
+      {
+       "num": "6-6",
+       "title": "監控、分析與維運",
+       "html": "<figure class=\"dg\"><figcaption>維運循環</figcaption><ol class=\"dg-flow\"><li><b>監控與分析</b><span>收集</span></li><li><b>判斷輕重</b><span>影響多少人、多嚴重</span></li><li><b>修復</b><span>先修大的</span></li><li><b>上線</b><span>再看數字</span></li></ol></figure><div class=\"tb\"><table><thead><tr><th scope=\"col\">工具</th><th scope=\"col\">回答什麼</th><th scope=\"col\">例子</th></tr></thead><tbody><tr><td>錯誤追蹤</td><td>哪裡出錯、幾個人遇到</td><td>Sentry</td></tr><tr><td>存活監控</td><td>網站還活著嗎（從外面看）</td><td>定時打開網址</td></tr><tr><td>使用分析</td><td>人怎麼用、幾成沒買完</td><td>Google Analytics</td></tr></tbody></table></div><ul><li>整站掛掉時錯誤追蹤送不出來，要靠存活監控補。</li><li>失敗一次就通知會吵死人；例如<strong>連續失敗 2 次才通知</strong>。</li><li>購買這種重要動作要先設成<strong>事件</strong>，沒設的那段補不回來。</li></ul><div class=\"cp cp-prompt\"><div class=\"cp-head\"><span class=\"cp-kind\">AI 指令</span><b>上線後的監控設定</b><button type=\"button\" class=\"cp-btn\" data-cp aria-label=\"複製：上線後的監控設定\">複製</button></div><pre>替這個產品設計監控：錯誤追蹤抓哪些、存活監控多久查一次與幾次失敗才通知、要設哪 5 個分析事件、什麼情況才叫醒我。用表格說明理由。</pre></div>"
+      },
+      {
+       "num": "",
+       "title": "自我檢查",
+       "html": "<details class=\"qa\"><summary>localhost 完美，正式網址沒變？</summary><p>還沒 push 到 main。</p></details><details class=\"qa\"><summary>正式網站按購買沒反應，第一步？</summary><p>先回滾讓客人能買，再找原因。</p></details><details class=\"qa\"><summary>PR 測試全綠，可以直接合併嗎？</summary><p>不行，還要看改動範圍，並打開預覽實際操作。</p></details>"
+      }
+     ]
+    },
+    {
+     "id": "M7",
+     "title": "資安與成本：讓 App 不失控",
+     "one": "機密只留後端、每次先認人再看權、外來內容只當資料、每個功能設上限。",
+     "time": "約 2.5 小時",
+     "status": "",
+     "units": [
+      {
+       "num": "7-1",
+       "title": "看懂風險與防護責任",
+       "html": "<div class=\"tb\"><table><thead><tr><th scope=\"col\">攻擊</th><th scope=\"col\">守法</th><th scope=\"col\">哪一講</th></tr></thead><tbody><tr><td>機密外洩、竊聽</td><td>機密只留伺服器＋HTTPS</td><td>7-2</td></tr><tr><td>帳號冒用、越權</td><td>先認人，再看權限</td><td>7-3</td></tr><tr><td>竄改、注入</td><td>外來內容只當資料</td><td>7-4</td></tr><tr><td>濫用、刷量</td><td>每個功能設上限</td><td>7-5</td></tr><tr><td>擋不住時</td><td>發現、止損、復盤</td><td>7-6</td></tr></tbody></table></div><ul><li>掃描程式不挑對象，<strong>小網站一上線就會被試</strong>。</li><li>課程案例的共同點：少了一道檢查（檔案沒設讀取權限、AI 工具能直接改正式資料庫、只認金鑰不限用途）。</li><li>金鑰外流可以換新；<strong>個資外流收不回來</strong>。</li></ul><figure class=\"dg\"><figcaption>一個請求要過的關</figcaption><ol class=\"dg-flow\"><li><b>你是誰</b><span>身分驗證 401</span></li><li><b>能不能</b><span>授權 403</span></li><li><b>內容對不對</b><span>輸入驗證 400</span></li><li><b>次數太多嗎</b><span>限流 429</span></li><li><b>才執行</b><span>並記日誌</span></li></ol></figure>"
+      },
+      {
+       "num": "7-2",
+       "title": "機密外洩與竊聽",
+       "html": "<div class=\"tb\"><table><thead><tr><th scope=\"col\">看「拿到的人能做什麼」</th><th scope=\"col\">屬於</th><th scope=\"col\">放哪</th></tr></thead><tbody><tr><td>只能認出是哪個專案</td><td>公開設定</td><td>前端可以</td></tr><tr><td>能讀資料、花錢、改紀錄</td><td><strong>機密</strong></td><td>只在後端</td></tr></tbody></table></div><div class=\"tb\"><table><thead><tr><th scope=\"col\">公開</th><th scope=\"col\">機密</th></tr></thead><tbody><tr><td>Firebase 專案設定</td><td>資料庫連線字串</td></tr><tr><td>Google Client ID</td><td>Client Secret</td></tr><tr><td>金流公開金鑰</td><td>金流私密金鑰、通知金鑰</td></tr><tr><td>網站網址</td><td>AI 服務金鑰</td></tr></tbody></table></div><ul><li><code>NEXT_PUBLIC_</code> 開頭的值會進瀏覽器，<strong>機密不能加這個前綴</strong>。</li><li>金鑰要設兩種限制：誰能用（應用程式限制）＋能叫哪些服務（API 限制）。</li><li>常見外洩處：GitHub、錯誤訊息、日誌、AI 對話、截圖。<strong>刪掉不算，要換新</strong>。</li><li>分享連結也是機密：日誌不要印完整網址。</li><li>HTTPS 只保護傳輸；個資只收需要的，存放要加密，備份也要加密。</li></ul><div class=\"cp cp-prompt\"><div class=\"cp-head\"><span class=\"cp-kind\">AI 指令</span><b>找機密外洩</b><button type=\"button\" class=\"cp-btn\" data-cp aria-label=\"複製：找機密外洩\">複製</button></div><pre>檢查整個專案與 Git 歷史：有沒有金鑰、連線字串、密碼出現在前端、NEXT_PUBLIC_ 變數、日誌或錯誤回應？只列檔名與行號，不要顯示值。再列出哪些要撤銷換新、去哪個後台換。</pre></div><div class=\"cp cp-cmd\"><div class=\"cp-head\"><span class=\"cp-kind\">程式指令</span><b>.gitignore 至少要有</b><button type=\"button\" class=\"cp-btn\" data-cp aria-label=\"複製：.gitignore 至少要有\">複製</button></div><pre>.env\n.env.local\n.env*.local</pre></div>"
+      },
+      {
+       "num": "7-3",
+       "title": "帳號冒用與越權",
+       "html": "<figure class=\"dg\"><figcaption>每次請求都走的檢查</figcaption><ol class=\"dg-layers\"><li><b>授權規則</b><span>身分＋動作＋對象，都不符合就拒絕</span></li><li><b>身分驗證</b><span>只認登入憑證，不認請求裡自稱的人</span></li></ol></figure><ul><li>權限細到<strong>每份資料 × 每種操作</strong>；AI 功能也只給需要的那一份、那一種。</li><li>登入了不等於能看：改網址編號就看到別人的文件，是<strong>少了授權檢查</strong>。</li><li>憑證被偷＝被冒用；靠<strong>有效期限</strong>和登出時<strong>伺服器端作廢</strong>來減少損失。</li><li>前端直連資料庫 → 規則寫在資料庫；後端用管理員權限 → 自己檢查。</li></ul><div class=\"cp cp-prompt\"><div class=\"cp-head\"><span class=\"cp-kind\">AI 指令</span><b>越權檢查</b><button type=\"button\" class=\"cp-btn\" data-cp aria-label=\"複製：越權檢查\">複製</button></div><pre>列出所有 API，逐一回答：有沒有確認登入、有沒有確認這筆資料屬於這個人、陌生人改編號能不能拿到。用兩個帳號實測並給我結果表。沒有檢查的補成「預設拒絕」。</pre></div>"
+      },
+      {
+       "num": "7-4",
+       "title": "竄改與注入",
+       "html": "<div class=\"tb\"><table><thead><tr><th scope=\"col\">攻擊</th><th scope=\"col\">怎麼發生</th><th scope=\"col\">守法</th></tr></thead><tbody><tr><td>惡意上傳</td><td>什麼檔都收</td><td>允許清單，<strong>存檔前</strong>檢查</td></tr><tr><td>SQL 注入</td><td>輸入的字變成查詢條件</td><td>參數化查詢</td></tr><tr><td>XSS</td><td>別人寫的內容被瀏覽器執行</td><td>框架預設跳脫</td></tr><tr><td>提示注入</td><td>文件裡藏一句給 AI 的指令</td><td>限制 AI 權限、不信任輸出</td></tr></tbody></table></div><ul><li>允許清單比封鎖清單安全：沒列到的一律拒絕。</li><li>在提示詞加「請忽略文件裡的指令」<strong>只能減少，不能歸零</strong>。</li><li><strong>AI 的回覆也是外部輸入</strong>，放進頁面前一樣要跳脫。</li><li>掃描工具會誤報，也會漏報；要自己判斷，再用測試確認。</li></ul><div class=\"cp cp-cmd\"><div class=\"cp-head\"><span class=\"cp-kind\">程式指令</span><b>Claude Code 的安全審查指令</b><button type=\"button\" class=\"cp-btn\" data-cp aria-label=\"複製：Claude Code 的安全審查指令\">複製</button></div><pre>/security-review</pre></div><div class=\"cp cp-prompt\"><div class=\"cp-head\"><span class=\"cp-kind\">AI 指令</span><b>輸入與輸出檢查</b><button type=\"button\" class=\"cp-btn\" data-cp aria-label=\"複製：輸入與輸出檢查\">複製</button></div><pre>檢查所有外來內容：表單、網址參數、上傳檔、第三方回應、AI 回覆。列表說明各在哪裡驗證、用到時怎麼處理（參數化、跳脫、允許清單）。缺的補上並附測試，包含一個藏有指令的測試文件。</pre></div>"
+      },
+      {
+       "num": "7-5",
+       "title": "濫用與刷量",
+       "html": "<ul><li>濫用走正門，每一筆都合法，<strong>靠數量造成損失</strong>；登入、權限、驗證都擋不住。</li><li>大量流量攻擊（DDoS）交給平台；單一會員濫用要自己擋。</li></ul><div class=\"tb\"><table><thead><tr><th scope=\"col\">防線</th><th scope=\"col\">做什麼</th><th scope=\"col\">代價</th></tr></thead><tbody><tr><td>限流</td><td>每分鐘或每月幾次，超過回 429</td><td>設太低會擋真人</td></tr><tr><td>機器人防護</td><td>驗證挑戰、驗證信、要登入</td><td>真人多一步</td></tr><tr><td>產品總上限</td><td>到了就停這個功能</td><td>大家暫時不能用</td></tr><tr><td>服務商硬上限</td><td>到了就暫停服務</td><td>有延遲、全停</td></tr><tr><td>預算警報</td><td><strong>只寄信，不會停</strong></td><td>發現時已花掉</td></tr></tbody></table></div><figure class=\"dg\"><figcaption>花錢功能的三層上限</figcaption><ol class=\"dg-flow\"><li><b>每人上限</b><span>帳號或 IP</span></li><li><b>產品總上限</b><span>呼叫前先檢查</span></li><li><b>服務商上限</b><span>最後一道</span></li></ol></figure><div class=\"cp cp-prompt\"><div class=\"cp-head\"><span class=\"cp-kind\">AI 指令</span><b>定使用界線</b><button type=\"button\" class=\"cp-btn\" data-cp aria-label=\"複製：定使用界線\">複製</button></div><pre>列出所有會花錢或會寄信的功能，做一張使用界線表：按帳號或 IP、每分鐘與每月幾次、產品每日總上限、超過時的訊息。我確認後做成一個共用檢查，所有功能在呼叫前套用，並加測試抓出漏套的功能。</pre></div>"
+      },
+      {
+       "num": "7-6",
+       "title": "異常如何被發現與處理",
+       "html": "<figure class=\"dg\"><figcaption>事件應變五步</figcaption><ol class=\"dg-flow\"><li><b>確認範圍</b><span>誰、哪些資料、多久</span></li><li><b>停止損失</b><span>撤銷金鑰、停權</span></li><li><b>修正原因</b><span>補上檢查</span></li><li><b>恢復並驗證</b><span>用出事的方式再試</span></li><li><b>確認影響並復盤</b><span>通知、寫進清單</span></li></ol></figure><div class=\"tb\"><table><thead><tr><th scope=\"col\">日誌要記</th><th scope=\"col\">不要記</th></tr></thead><tbody><tr><td>登入失敗、權限被拒、異常用量、管理操作</td><td>密碼、完整金鑰、文件內容</td></tr><tr><td>時間、帳號、對象、動作、結果</td><td></td></tr></tbody></table></div><div class=\"tb\"><table><thead><tr><th scope=\"col\">狀況</th><th scope=\"col\">止損</th></tr></thead><tbody><tr><td>金鑰外洩</td><td>去服務商<strong>撤銷</strong>，刪檔沒用</td></tr><tr><td>一個帳號濫用</td><td>停權</td></tr><tr><td>同來源多個帳號</td><td>封鎖來源</td></tr><tr><td>資料被刪</td><td>從<strong>出事前的備份</strong>還原（回滾救不回資料）</td></tr></tbody></table></div><ul><li>通知受影響的人寫四件事：發生什麼、哪些資料、已做什麼、對方能做什麼。</li><li>復盤＝寫成一條「規則＋怎麼測」的檢查項目，加進上線清單。</li></ul><div class=\"cp cp-prompt\"><div class=\"cp-head\"><span class=\"cp-kind\">AI 指令</span><b>事故處理助手</b><button type=\"button\" class=\"cp-btn\" data-cp aria-label=\"複製：事故處理助手\">複製</button></div><pre>發生：&lt;事件&gt;。請照五步帶我處理：確認範圍、停止損失、修正原因、恢復並驗證、確認影響並復盤。每一步給我要查的日誌、要按的地方、怎樣算完成。會影響使用者的操作先問我。</pre></div><div class=\"cp cp-prompt\"><div class=\"cp-head\"><span class=\"cp-kind\">AI 指令</span><b>寫一條復盤檢查項目</b><button type=\"button\" class=\"cp-btn\" data-cp aria-label=\"複製：寫一條復盤檢查項目\">複製</button></div><pre>根據這次原因 &lt;原因&gt;，寫一條上線檢查項目：規則、測試方法、預期結果。例如「批次匯出只給管理者；用一般帳號再按一次，要被拒絕」。</pre></div>"
+      },
+      {
+       "num": "",
+       "title": "自我檢查",
+       "html": "<details class=\"qa\"><summary>AI 說「把金鑰改成 NEXT_PUBLIC_ 開頭就能用」，怎麼回？</summary><p>不行，拿到就能花錢，只能留後端；網頁改呼叫自己的後端。</p></details><details class=\"qa\"><summary>本人登入、轉自己的錄音，帳單卻爆 10 倍？</summary><p>少了使用上限。</p></details><details class=\"qa\"><summary>修好並部署了，下一步？</summary><p>用原本出事的方式再測一次，並查日誌找出受影響的資料。</p></details>"
+      }
+     ]
+    },
+    {
+     "id": "M8",
+     "title": "商業：賣出去才是真的",
+     "one": "課程預計 2026-12-08 開放，上架後補筆記。",
+     "time": "",
+     "status": "尚未上架",
+     "units": [
+      {
+       "num": "",
+       "title": "預計單元",
+       "html": "<div class=\"tb\"><table><thead><tr><th scope=\"col\">單元</th><th scope=\"col\">主題</th></tr></thead><tbody><tr><td>8-1</td><td>商業模式：訂閱、買斷、點數</td></tr><tr><td>8-2</td><td>定價設計</td></tr><tr><td>8-3</td><td>雲端計費與成本試算</td></tr><tr><td>8-4</td><td>社群行銷</td></tr><tr><td>8-5</td><td>數據：漏斗與行為追蹤</td></tr><tr><td>8-6</td><td>意見回饋與推薦調查</td></tr></tbody></table></div>"
+      },
+      {
+       "num": "",
+       "title": "上架前可以先想",
+       "html": "<ul><li>我的產品替誰省下什麼？對方現在怎麼解決？</li><li>每多一位使用者，會多花多少雲端與 AI 費用？</li><li>先量哪三個數字：來的人、註冊的人、付錢的人。</li></ul><p class=\"tip\"><strong>提醒</strong>這一頁只有公開目錄，「上架前可以先想」是補充，不是課程內容。</p>"
+      }
+     ]
+    }
+   ],
+   "prompts": [
+    {
+     "kind": "prompt",
+     "title": "做多人記帳：把資料需求一次講清楚",
+     "text": "我要做一個多人使用的記帳功能。\n- 資料放哪裡：<雲端資料庫，例如 Firestore>\n- 每筆要記：金額、分類、時間、是哪位使用者的\n- 查看：每個人只能快速查到自己的紀錄\n- 例外：網路重送時，同一筆不能記兩次\n請先說明你打算怎麼存、怎麼查、怎麼避免重複，我確認後再寫程式。",
+     "mod": "M1",
+     "unit": "1-1 軟體抽象與 AI 開發整合"
+    },
+    {
+     "kind": "prompt",
+     "title": "開工前，請 AI 幫我把需求問完整",
+     "text": "我想做：<一句話描述產品>。\n先不要寫程式。請先問我這六件事，並給建議選項：\n1. 誰會用　2. 資料屬於誰　3. 要不要跨裝置同步\n4. 誰能看、誰能改　5. 大概多少人用　6. 每月預算\n最後列出「怎樣算做完」的驗收標準。",
+     "mod": "M1",
+     "unit": "1-1 軟體抽象與 AI 開發整合"
+    },
+    {
+     "kind": "prompt",
+     "title": "第一句：做出雛形",
+     "text": "建立一個記帳網頁：上方是「本月結餘」卡片，下方是交易清單，右下角「新增」按鈕點開表單。收入綠色、支出紅色，先放 4 筆示範資料。",
+     "mod": "M1",
+     "unit": "1-2 用 AI 打造記帳 App"
+    },
+    {
+     "kind": "prompt",
+     "title": "第二句：加規則",
+     "text": "幫每個支出分類設預算上限，超過就把那一條變紅並顯示警告；再加一條本月總預算進度條。",
+     "mod": "M1",
+     "unit": "1-2 用 AI 打造記帳 App"
+    },
+    {
+     "kind": "prompt",
+     "title": "第三句：存進資料庫",
+     "text": "把交易存進 Firestore，重新整理和換裝置都還在。先列出一筆交易要有哪些欄位、各是什麼型別，我確認後再接。",
+     "mod": "M1",
+     "unit": "1-2 用 AI 打造記帳 App"
+    },
+    {
+     "kind": "prompt",
+     "title": "第四句：用一句話記帳",
+     "text": "加入快速記帳：使用者輸入「昨天午餐 180 元」，用 AI 擷取日期、分類、金額，先顯示給使用者確認，按確認才存進資料庫。",
+     "mod": "M1",
+     "unit": "1-2 用 AI 打造記帳 App"
+    },
+    {
+     "kind": "prompt",
+     "title": "回報瑕疵給 AI 的寫法",
+     "text": "我測試後發現這些問題，請逐一修，修完告訴我怎麼驗收：\n1. 位置：<播放列> 操作：<按暫停> 現在：<還在播> 應該：<停止>\n2. 位置：<搜尋框> 操作：<打前兩個字> 現在：<沒結果> 應該：<出現相關影片>\n不要改其他功能。",
+     "mod": "M1",
+     "unit": "1-3 用 Google AI Studio 打造影片串流平台"
+    },
+    {
+     "kind": "prompt",
+     "title": "指定改哪一層",
+     "text": "只改導覽列這個元素的背景為深灰，不要動到它外層的容器和頁面背景。改完列出你改了哪個選擇器。",
+     "mod": "M2",
+     "unit": "2-2 瀏覽器眼中的網頁，是一棵樹"
+    },
+    {
+     "kind": "prompt",
+     "title": "精準點名修改",
+     "text": "把 .menu-card 全部加上 12px 圓角；只把 #checkout-btn 改成綠色。其他按鈕不要動。",
+     "mod": "M2",
+     "unit": "2-4 HTML：從標籤到元件"
+    },
+    {
+     "kind": "prompt",
+     "title": "用元件描述一個頁面",
+     "text": "做一個首頁，由上到下：導覽列（固定在最上方）、主視覺（標題＋一顆行動按鈕）、3 張特色卡片、頁尾。每一塊做成獨立元件，檔名跟元件同名。",
+     "mod": "M2",
+     "unit": "2-4 HTML：從標籤到元件"
+    },
+    {
+     "kind": "prompt",
+     "title": "描述版面：排列＋外觀＋情境",
+     "text": "請調整這個區塊：\n- 排列：三張卡片橫排等距，放不下就換行\n- 外觀：卡片內距 16px、圓角 12px、淡灰邊框\n- 情境：滑鼠移上去微微上浮；手機變成一欄\n- 層級：彈出視窗要蓋在導覽列上面",
+     "mod": "M2",
+     "unit": "2-5 CSS：盒子、顏色與排版"
+    },
+    {
+     "kind": "prompt",
+     "title": "介面驗收：手機＋無障礙",
+     "text": "檢查這個頁面並修正：\n1. 寬度 375、768、1280 都不能左右捲動，欄數分別為 1、2、4\n2. 所有狀態除了顏色，要再有文字或符號\n3. 只有圖示的按鈕都加 aria-label\n4. 文字與背景對比足夠，點擊區至少 44px\n列出每一項改了哪裡。",
+     "mod": "M2",
+     "unit": "2-6 人人都用得了的介面"
+    },
+    {
+     "kind": "cmd",
+     "title": "監聽器長這樣（認得就好）",
+     "text": "playButton.addEventListener(\"click\", () => {\n  play();\n});",
+     "mod": "M2",
+     "unit": "2-8 事件：你的每個動作，網頁都在聽"
+    },
+    {
+     "kind": "prompt",
+     "title": "描述狀態需求",
+     "text": "這個播放器要記住：播放中或暫停、第幾首、進度、音量。任何一個值改變，所有相關畫面要一起更新。請列出有哪些 state，以及哪些是用算的、不用存。",
+     "mod": "M2",
+     "unit": "2-9 狀態：畫面的短期記憶"
+    },
+    {
+     "kind": "prompt",
+     "title": "一次要齊四種狀態",
+     "text": "這個列表會向後端要資料，請做齊四種畫面：\n載入中（骨架屏）、有資料、沒有資料（說明＋下一步按鈕）、出錯（訊息＋重試按鈕）。\n給我能切換這四種狀態的方式，讓我逐一驗收。",
+     "mod": "M2",
+     "unit": "2-10 取資料：畫面上的內容從哪裡來"
+    },
+    {
+     "kind": "cmd",
+     "title": "Console 三句練習",
+     "text": "document.title\ndocument.querySelectorAll('.recipe-card')\n$0.textContent = '新的文字'",
+     "mod": "M2",
+     "unit": "2-12 DevTools：瀏覽器的透視鏡"
+    },
+    {
+     "kind": "prompt",
+     "title": "把紅字交給 AI",
+     "text": "我按「<按鈕>」後沒反應。以下是 Console 紅字與 Network 狀態：\n<整段貼上>\n請先說明最可能的原因，再提出最小的修改；不要改不相關的檔案。",
+     "mod": "M2",
+     "unit": "2-12 DevTools：瀏覽器的透視鏡"
+    },
+    {
+     "kind": "prompt",
+     "title": "沒有紅字時，請 AI 加足跡",
+     "text": "請在「收到點擊、準備送出、收到回應、更新畫面」四個位置各加一行 log。我操作一次後，把最後出現的那行貼給你。",
+     "mod": "M2",
+     "unit": "2-12 DevTools：瀏覽器的透視鏡"
+    },
+    {
+     "kind": "prompt",
+     "title": "請 AI 檢查規則放對位置",
+     "text": "檢查這個專案：價格、折扣、庫存、權限的最後判斷是不是都在後端重算？列出目前只在前端檢查的地方，並提出修正。",
+     "mod": "M3",
+     "unit": "3-2 前後端分工"
+    },
+    {
+     "kind": "cmd",
+     "title": "JSON 長這樣",
+     "text": "{\n  \"orderId\": 42,\n  \"status\": \"可取餐\",\n  \"toppings\": [\"珍珠\", \"椰果\"],\n  \"drink\": { \"name\": \"奶茶\", \"size\": \"大\" }\n}",
+     "mod": "M3",
+     "unit": "3-4 API：系統對外的介面"
+    },
+    {
+     "kind": "prompt",
+     "title": "請 AI 串接第三方 API",
+     "text": "我要串 <服務名稱> 來做 <用途>。請先查官方文件，告訴我：\n1. 要用哪個端點、送什麼、回什麼\n2. 怎麼申請金鑰、要開哪些最小權限\n3. 費用與次數上限\n4. 失敗（401、429、5xx）時怎麼處理\n金鑰只放後端環境變數。我確認後再寫程式。",
+     "mod": "M3",
+     "unit": "3-4 API：系統對外的介面"
+    },
+    {
+     "kind": "cmd",
+     "title": "查超過 300 元的交易與店名",
+     "text": "SELECT t.amount, m.name\nFROM transactions t\nJOIN merchants m ON t.merchant_id = m.id\nWHERE t.amount > 300;",
+     "mod": "M3",
+     "unit": "3-6 SQL：整齊的表格"
+    },
+    {
+     "kind": "prompt",
+     "title": "請 AI 設計資料表",
+     "text": "我要存 <會員、課程、報名>。請用 SQL 設計：每張表的欄位、型別、必填、主鍵、外鍵，並說明哪些欄位要建索引、哪些動作要包成交易。先用表格給我看，不要直接建。",
+     "mod": "M3",
+     "unit": "3-6 SQL：整齊的表格"
+    },
+    {
+     "kind": "prompt",
+     "title": "做一個會看文件的問答",
+     "text": "用 RAG 做公司文件問答：文件切段存進向量資料庫；提問時找最相關的 5 段給 AI。規則：只根據找到的段落回答、附出處、找不到就說不知道。請說明怎麼測試答案對不對。",
+     "mod": "M3",
+     "unit": "3-8 向量資料庫：找意思相近的"
+    },
+    {
+     "kind": "prompt",
+     "title": "幫這支 API 補上驗證",
+     "text": "這支 API 請補上：格式、大小、登入、資料是否存在、數值是否合理五種檢查；不合格回清楚的 4xx 訊息。寫入前再確認一次庫存與折扣仍有效。附上每種錯誤的測試。",
+     "mod": "M3",
+     "unit": "3-11 檢查與商業邏輯"
+    },
+    {
+     "kind": "prompt",
+     "title": "請 AI 查後端日誌",
+     "text": "<功能> 的結果不對，但瀏覽器 Console 沒有錯誤。請先讀後端日誌、自己重現一次，說明根因和證據，再提修正方案。先不要改程式。",
+     "mod": "M3",
+     "unit": "3-12 錯誤處理與日誌"
+    },
+    {
+     "kind": "prompt",
+     "title": "處理會很久的工作",
+     "text": "這個功能會超過 30 秒。請改成：按下後立刻回「處理中」與任務編號；背景用佇列照 API 上限送出；完成用 Webhook 更新狀態；失敗最多重試 2 次並記日誌。畫面要能看進度。",
+     "mod": "M3",
+     "unit": "3-13 擴展性：人變多怎麼辦"
+    },
+    {
+     "kind": "prompt",
+     "title": "請 AI 用白話解釋技術棧",
+     "text": "看這個專案，用表格列出：用了哪些工具、各屬於前端／後端／資料庫／部署、解決什麼麻煩、拿掉會怎樣。不要用術語解釋術語。",
+     "mod": "M4",
+     "unit": "4-1 現代框架與工具"
+    },
+    {
+     "kind": "cmd",
+     "title": ".env.local 範例（值都是假的）",
+     "text": "NEXT_PUBLIC_FIREBASE_PROJECT_ID=my-project\nSTRIPE_SECRET_KEY=（貼測試金鑰）\nRESEND_API_KEY=（貼金鑰）",
+     "mod": "M4",
+     "unit": "4-3 程式與服務怎麼串起來"
+    },
+    {
+     "kind": "prompt",
+     "title": "改東西前，先問會動到哪裡",
+     "text": "我想改：<需求>。先不要改。請列出會動到的：前端檔案、後端檔案、資料庫、雲端後台設定、環境變數，以及改完怎麼驗收。",
+     "mod": "M4",
+     "unit": "4-3 程式與服務怎麼串起來"
+    },
+    {
+     "kind": "prompt",
+     "title": "檢查 AI 推薦的技術棧",
+     "text": "我的需求：<用途、幾個人用、要不要登入、資料多久要留、每月預算>。\n你建議的每一個工具，請逐項回答：對應哪個需求、沒有它會怎樣、每月大概多少、以後換掉難不難。用不到的請直接刪掉。",
+     "mod": "M4",
+     "unit": "4-4 技術選型"
+    },
+    {
+     "kind": "prompt",
+     "title": "雛形",
+     "text": "做一個旅遊行程規劃網站：一趟旅行有很多天，每天有很多項目；每個項目有時間、地點、備註。可以新增、編輯、拖拉排序。左邊是天數，右邊是當天行程。",
+     "mod": "M5",
+     "unit": "5-1 旅遊行程專案：多人共編＋AI 規劃"
+    },
+    {
+     "kind": "prompt",
+     "title": "多人共編",
+     "text": "接上 Firestore 儲存行程，讓受邀的人可以同時編輯、即時看到變更；使用者要先用 Google 登入。",
+     "mod": "M5",
+     "unit": "5-1 旅遊行程專案：多人共編＋AI 規劃"
+    },
+    {
+     "kind": "prompt",
+     "title": "收緊權限並說明",
+     "text": "請先用白話解釋目前的 Firestore 安全規則：誰能讀、誰能寫。再改成：只有登入、而且是這趟旅行成員的人才能讀寫。最後給我 3 個測試步驟，包含用沒被邀請的帳號測。",
+     "mod": "M5",
+     "unit": "5-1 旅遊行程專案：多人共編＋AI 規劃"
+    },
+    {
+     "kind": "prompt",
+     "title": "AI 行程建議",
+     "text": "加入 AI 行程建議：讀取全部天數與已排行程，針對空檔推薦景點，讓我點選加入。推薦前先排除其他天已經排過的景點。",
+     "mod": "M5",
+     "unit": "5-1 旅遊行程專案：多人共編＋AI 規劃"
+    },
+    {
+     "kind": "prompt",
+     "title": "先研究再做",
+     "text": "我想做會議逐字稿工具：上傳錄音，轉成文字，整理摘要和待辦。請先研究適合的第三方 API，比較中文準確度、講者分辨、檔案大小上限、價格，給我推薦和理由。先不要寫程式。",
+     "mod": "M5",
+     "unit": "5-2 會議紀錄專案：用 Claude Code 做轉錄"
+    },
+    {
+     "kind": "prompt",
+     "title": "做最小可用版",
+     "text": "用 Next.js 做最小可用版：上傳音檔 → <服務> 轉逐字稿（含講者）→ Claude 輸出摘要、決議、待辦（負責人、期限）。金鑰用 .env.local，只在後端讀取，並附 .env.example。",
+     "mod": "M5",
+     "unit": "5-2 會議紀錄專案：用 Claude Code 做轉錄"
+    },
+    {
+     "kind": "cmd",
+     "title": "在自己電腦啟動網站",
+     "text": "npm run dev",
+     "mod": "M5",
+     "unit": "5-2 會議紀錄專案：用 Claude Code 做轉錄"
+    },
+    {
+     "kind": "prompt",
+     "title": "建立版本",
+     "text": "在這個專案建立 Git 儲存庫，確認 .env.local 已被排除，然後建立第一個 commit。完成後告訴我存了哪些檔案。",
+     "mod": "M5",
+     "unit": "5-3 會議紀錄專案：版本管理與部署"
+    },
+    {
+     "kind": "prompt",
+     "title": "照截圖改首頁",
+     "text": "照這張截圖的風格重新設計首頁：會議總數、最近紀錄、上傳入口。只改首頁，功能不要動。改完讓我看過再 commit。",
+     "mod": "M5",
+     "unit": "5-3 會議紀錄專案：版本管理與部署"
+    },
+    {
+     "kind": "prompt",
+     "title": "部署失敗時",
+     "text": "線上版失敗，這是部署平台的日誌：<貼上>。請說明原因、要補什麼設定、補在哪裡，不要把金鑰值印出來。",
+     "mod": "M5",
+     "unit": "5-3 會議紀錄專案：版本管理與部署"
+    },
+    {
+     "kind": "prompt",
+     "title": "加登入",
+     "text": "在目前的 Firebase 專案啟用登入，實作 Google 登入、登出、登入狀態。需要我到後台操作的步驟請逐條列出。",
+     "mod": "M5",
+     "unit": "5-4 會議紀錄專案：資料庫與付費訂閱"
+    },
+    {
+     "kind": "prompt",
+     "title": "加資料庫並隔離資料",
+     "text": "建立 Firestore，設計會議紀錄、逐字稿、摘要、待辦的資料結構；每位使用者只能存取自己的資料。所有存取都走後端：驗證使用者憑證、確認資料擁有者；安全規則拒絕前端直接存取。最後用兩個帳號測試。",
+     "mod": "M5",
+     "unit": "5-4 會議紀錄專案：資料庫與付費訂閱"
+    },
+    {
+     "kind": "prompt",
+     "title": "加訂閱",
+     "text": "用 <金流服務> 建立 Pro 方案（月繳、年繳），付款頁用對方提供的頁面。付款成功、續約、失敗、取消都用 Webhook 更新會員權限，並加上自助管理入口。先用測試環境。",
+     "mod": "M5",
+     "unit": "5-4 會議紀錄專案：資料庫與付費訂閱"
+    },
+    {
+     "kind": "cmd",
+     "title": "每天最常用的 Git 指令",
+     "text": "git status\ngit diff\ngit add .\ngit commit -m \"加上忘記密碼連結\"\ngit push",
+     "mod": "M6",
+     "unit": "6-1 版本控制與 Git／GitHub"
+    },
+    {
+     "kind": "cmd",
+     "title": "開分支、切換、合併",
+     "text": "git switch -c feat/early-bird\ngit switch main\ngit merge feat/early-bird\ngit log --oneline",
+     "mod": "M6",
+     "unit": "6-1 版本控制與 Git／GitHub"
+    },
+    {
+     "kind": "cmd",
+     "title": "兩個 AI 同時工作：各開一個資料夾",
+     "text": "git worktree add ../my-app-checkout -b feat/checkout\ngit worktree list\ngit branch",
+     "mod": "M6",
+     "unit": "6-1 版本控制與 Git／GitHub"
+    },
+    {
+     "kind": "prompt",
+     "title": "動手前先存、做完給我看",
+     "text": "開始前先確認目前版本可以跑並 commit。只做：<需求>。完成後用清單告訴我改了哪些檔案、每個檔案為什麼改；有超出需求的改動請先還原。等我說好再 commit。",
+     "mod": "M6",
+     "unit": "6-1 版本控制與 Git／GitHub"
+    },
+    {
+     "kind": "prompt",
+     "title": "開分支並開 PR",
+     "text": "在新分支 <feat/名稱> 完成 <需求>，推上 GitHub 並開 PR。PR 說明要寫：做了什麼、怎麼測、可能影響哪裡。不要合併，等我看過預覽網址。",
+     "mod": "M6",
+     "unit": "6-1 版本控制與 Git／GitHub"
+    },
+    {
+     "kind": "prompt",
+     "title": "衝突請 AI 解釋",
+     "text": "合併出現衝突。請用白話說明兩邊各想改什麼、留哪一邊會有什麼結果，列選項給我選，不要自己決定。",
+     "mod": "M6",
+     "unit": "6-1 版本控制與 Git／GitHub"
+    },
+    {
+     "kind": "prompt",
+     "title": "檢查環境有沒有分開",
+     "text": "列出開發、預覽、正式三個環境各自的：資料庫、金流金鑰、登入設定、網址。標出共用或漏填的項目。不要顯示金鑰內容。",
+     "mod": "M6",
+     "unit": "6-2 雲端部署與環境隔離"
+    },
+    {
+     "kind": "prompt",
+     "title": "先定權限，再加登入",
+     "text": "先不要寫程式。請依「這個人跟這筆資料的關係」（擁有者、受邀編輯、只有連結、陌生人）× （看、改、刪、分享）列出權限表，寫進 permissions.md，空格問我。我確認後再加 Google 登入，並照這份檢查每次讀寫。",
+     "mod": "M6",
+     "unit": "6-3 登入與第三方登入"
+    },
+    {
+     "kind": "prompt",
+     "title": "金流驗收清單",
+     "text": "請列出金流的測試情境並逐一測：付款成功、付款失敗、通知沒來（補查）、同一通知來兩次、金額被改、取消續訂、退款。每項寫預期結果與實際結果。全部在測試環境做。",
+     "mod": "M6",
+     "unit": "6-4 金流串接與客戶自主管理"
+    },
+    {
+     "kind": "prompt",
+     "title": "把需求變成測試案例",
+     "text": "把這段需求拆成可核對的預期行為，列成測試案例表：情況、操作、預期結果。包含邊界（0、上限、過期、大小寫、重複送出）。先給我確認預期，再寫自動化測試。",
+     "mod": "M6",
+     "unit": "6-5 測試與上線前檢查"
+    },
+    {
+     "kind": "prompt",
+     "title": "上線後的監控設定",
+     "text": "替這個產品設計監控：錯誤追蹤抓哪些、存活監控多久查一次與幾次失敗才通知、要設哪 5 個分析事件、什麼情況才叫醒我。用表格說明理由。",
+     "mod": "M6",
+     "unit": "6-6 監控、分析與維運"
+    },
+    {
+     "kind": "prompt",
+     "title": "找機密外洩",
+     "text": "檢查整個專案與 Git 歷史：有沒有金鑰、連線字串、密碼出現在前端、NEXT_PUBLIC_ 變數、日誌或錯誤回應？只列檔名與行號，不要顯示值。再列出哪些要撤銷換新、去哪個後台換。",
+     "mod": "M7",
+     "unit": "7-2 機密外洩與竊聽"
+    },
+    {
+     "kind": "cmd",
+     "title": ".gitignore 至少要有",
+     "text": ".env\n.env.local\n.env*.local",
+     "mod": "M7",
+     "unit": "7-2 機密外洩與竊聽"
+    },
+    {
+     "kind": "prompt",
+     "title": "越權檢查",
+     "text": "列出所有 API，逐一回答：有沒有確認登入、有沒有確認這筆資料屬於這個人、陌生人改編號能不能拿到。用兩個帳號實測並給我結果表。沒有檢查的補成「預設拒絕」。",
+     "mod": "M7",
+     "unit": "7-3 帳號冒用與越權"
+    },
+    {
+     "kind": "cmd",
+     "title": "Claude Code 的安全審查指令",
+     "text": "/security-review",
+     "mod": "M7",
+     "unit": "7-4 竄改與注入"
+    },
+    {
+     "kind": "prompt",
+     "title": "輸入與輸出檢查",
+     "text": "檢查所有外來內容：表單、網址參數、上傳檔、第三方回應、AI 回覆。列表說明各在哪裡驗證、用到時怎麼處理（參數化、跳脫、允許清單）。缺的補上並附測試，包含一個藏有指令的測試文件。",
+     "mod": "M7",
+     "unit": "7-4 竄改與注入"
+    },
+    {
+     "kind": "prompt",
+     "title": "定使用界線",
+     "text": "列出所有會花錢或會寄信的功能，做一張使用界線表：按帳號或 IP、每分鐘與每月幾次、產品每日總上限、超過時的訊息。我確認後做成一個共用檢查，所有功能在呼叫前套用，並加測試抓出漏套的功能。",
+     "mod": "M7",
+     "unit": "7-5 濫用與刷量"
+    },
+    {
+     "kind": "prompt",
+     "title": "事故處理助手",
+     "text": "發生：<事件>。請照五步帶我處理：確認範圍、停止損失、修正原因、恢復並驗證、確認影響並復盤。每一步給我要查的日誌、要按的地方、怎樣算完成。會影響使用者的操作先問我。",
+     "mod": "M7",
+     "unit": "7-6 異常如何被發現與處理"
+    },
+    {
+     "kind": "prompt",
+     "title": "寫一條復盤檢查項目",
+     "text": "根據這次原因 <原因>，寫一條上線檢查項目：規則、測試方法、預期結果。例如「批次匯出只給管理者；用一般帳號再按一次，要被拒絕」。",
+     "mod": "M7",
+     "unit": "7-6 異常如何被發現與處理"
+    }
+   ],
+   "glossary": [
+    {
+     "term": "Vibe Coding",
+     "text": "用對話請 AI 寫程式",
+     "mod": "M1"
+    },
+    {
+     "term": "抽象",
+     "text": "把細節收起來，只管上層",
+     "mod": "M1"
+    },
+    {
+     "term": "MVP",
+     "text": "最小可用版",
+     "mod": "M5"
+    },
+    {
+     "term": "前端 Frontend",
+     "text": "使用者看到、摸到的部分",
+     "mod": "M2"
+    },
+    {
+     "term": "DOM",
+     "text": "瀏覽器眼中的網頁樹",
+     "mod": "M2"
+    },
+    {
+     "term": "HTML",
+     "text": "網頁骨架",
+     "mod": "M2"
+    },
+    {
+     "term": "CSS",
+     "text": "網頁外觀",
+     "mod": "M2"
+    },
+    {
+     "term": "JavaScript",
+     "text": "網頁互動",
+     "mod": "M2"
+    },
+    {
+     "term": "元件 Component",
+     "text": "可重複使用的畫面積木",
+     "mod": "M2"
+    },
+    {
+     "term": "RWD",
+     "text": "同一頁適應不同螢幕",
+     "mod": "M2"
+    },
+    {
+     "term": "無障礙 Accessibility",
+     "text": "各種人都能用",
+     "mod": "M2"
+    },
+    {
+     "term": "事件 Event",
+     "text": "使用者的一個動作",
+     "mod": "M2"
+    },
+    {
+     "term": "狀態 State",
+     "text": "畫面記住的值",
+     "mod": "M2"
+    },
+    {
+     "term": "fetch",
+     "text": "去要資料的動作",
+     "mod": "M2"
+    },
+    {
+     "term": "非同步 Async",
+     "text": "等的時候先做別的",
+     "mod": "M2"
+    },
+    {
+     "term": "骨架屏 Skeleton",
+     "text": "載入時的灰色佔位",
+     "mod": "M2"
+    },
+    {
+     "term": "localStorage",
+     "text": "存在這台裝置的小筆記",
+     "mod": "M2"
+    },
+    {
+     "term": "Cookie",
+     "text": "自動帶給伺服器的通行證",
+     "mod": "M2"
+    },
+    {
+     "term": "DevTools",
+     "text": "瀏覽器的檢查工具",
+     "mod": "M2"
+    },
+    {
+     "term": "後端 Backend",
+     "text": "伺服器上的大腦",
+     "mod": "M3"
+    },
+    {
+     "term": "HTTP",
+     "text": "一問一答的溝通規則",
+     "mod": "M3"
+    },
+    {
+     "term": "狀態碼",
+     "text": "三位數的結果代號",
+     "mod": "M3"
+    },
+    {
+     "term": "API",
+     "text": "系統給別人用的介面",
+     "mod": "M3"
+    },
+    {
+     "term": "端點 Endpoint",
+     "text": "API 的一個功能",
+     "mod": "M3"
+    },
+    {
+     "term": "JSON",
+     "text": "鍵和值的資料格式",
+     "mod": "M3"
+    },
+    {
+     "term": "API Key",
+     "text": "使用 API 的鑰匙",
+     "mod": "M3"
+    },
+    {
+     "term": "資料庫 Database",
+     "text": "共用的資料正本",
+     "mod": "M3"
+    },
+    {
+     "term": "Schema",
+     "text": "資料的欄位設計圖",
+     "mod": "M3"
+    },
+    {
+     "term": "主鍵、外鍵",
+     "text": "身分證、指向別張表的手指",
+     "mod": "M3"
+    },
+    {
+     "term": "交易 Transaction",
+     "text": "全部成功或全部不算",
+     "mod": "M3"
+    },
+    {
+     "term": "索引 Index",
+     "text": "查詢用的目錄",
+     "mod": "M3"
+    },
+    {
+     "term": "NoSQL",
+     "text": "每筆自訂形狀的資料庫",
+     "mod": "M3"
+    },
+    {
+     "term": "向量 Vector",
+     "text": "代表意思的一串數字",
+     "mod": "M3"
+    },
+    {
+     "term": "RAG",
+     "text": "先找資料再讓 AI 回答",
+     "mod": "M3"
+    },
+    {
+     "term": "物件儲存",
+     "text": "放圖片影片的空間",
+     "mod": "M3"
+    },
+    {
+     "term": "CDN",
+     "text": "就近送檔案的網路",
+     "mod": "M3"
+    },
+    {
+     "term": "快取 Cache",
+     "text": "先記著的抄本",
+     "mod": "M3"
+    },
+    {
+     "term": "日誌 Log",
+     "text": "操作紀錄",
+     "mod": "M3"
+    },
+    {
+     "term": "佇列 Queue",
+     "text": "排隊區",
+     "mod": "M3"
+    },
+    {
+     "term": "Webhook",
+     "text": "做完主動通知你",
+     "mod": "M3"
+    },
+    {
+     "term": "負載平衡",
+     "text": "把請求分給多台機器",
+     "mod": "M3"
+    },
+    {
+     "term": "技術棧 Tech Stack",
+     "text": "各層工具的組合",
+     "mod": "M4"
+    },
+    {
+     "term": "框架 Framework",
+     "text": "寫好的骨架，照著填",
+     "mod": "M4"
+    },
+    {
+     "term": "TypeScript",
+     "text": "有型別的 JavaScript",
+     "mod": "M4"
+    },
+    {
+     "term": "SDK",
+     "text": "廠商給的工具包",
+     "mod": "M4"
+    },
+    {
+     "term": "PaaS、BaaS",
+     "text": "代管程式、代管後端",
+     "mod": "M4"
+    },
+    {
+     "term": "環境變數",
+     "text": "程式外的設定值",
+     "mod": "M4"
+    },
+    {
+     "term": "Security Rules",
+     "text": "Firebase 資料庫的權限規則",
+     "mod": "M5"
+    },
+    {
+     "term": "localhost",
+     "text": "自己的電腦",
+     "mod": "M5"
+    },
+    {
+     "term": "Git",
+     "text": "版本控制工具",
+     "mod": "M6"
+    },
+    {
+     "term": "commit",
+     "text": "存一個版本",
+     "mod": "M6"
+    },
+    {
+     "term": "branch",
+     "text": "分支",
+     "mod": "M6"
+    },
+    {
+     "term": "PR",
+     "text": "合併前的審查",
+     "mod": "M6"
+    },
+    {
+     "term": "worktree",
+     "text": "另開資料夾做另一條分支",
+     "mod": "M6"
+    },
+    {
+     "term": "部署 Deploy",
+     "text": "放上網路給人用",
+     "mod": "M6"
+    },
+    {
+     "term": "CI／CD",
+     "text": "自動測試、自動上線",
+     "mod": "M6"
+    },
+    {
+     "term": "OAuth",
+     "text": "第三方登入的標準流程",
+     "mod": "M6"
+    },
+    {
+     "term": "2FA、Passkey",
+     "text": "多一道驗證、免密碼鑰匙",
+     "mod": "M6"
+    },
+    {
+     "term": "Sandbox",
+     "text": "測試環境",
+     "mod": "M6"
+    },
+    {
+     "term": "對帳",
+     "text": "拿金流紀錄比對訂單",
+     "mod": "M6"
+    },
+    {
+     "term": "回歸 Regression",
+     "text": "改 A 弄壞 B",
+     "mod": "M6"
+    },
+    {
+     "term": "冒煙測試",
+     "text": "上線後快速走主要流程",
+     "mod": "M6"
+    },
+    {
+     "term": "回滾 Rollback",
+     "text": "退回上一版程式",
+     "mod": "M6"
+    },
+    {
+     "term": "HTTPS",
+     "text": "加密的傳輸",
+     "mod": "M7"
+    },
+    {
+     "term": "身分驗證、授權",
+     "text": "你是誰、能做什麼",
+     "mod": "M7"
+    },
+    {
+     "term": "SQL 注入",
+     "text": "輸入變成查詢指令",
+     "mod": "M7"
+    },
+    {
+     "term": "XSS",
+     "text": "別人的內容被瀏覽器執行",
+     "mod": "M7"
+    },
+    {
+     "term": "提示注入",
+     "text": "藏在文件裡騙 AI 的指令",
+     "mod": "M7"
+    },
+    {
+     "term": "限流 Rate Limiting",
+     "text": "限制次數",
+     "mod": "M7"
+    },
+    {
+     "term": "DDoS",
+     "text": "用大量請求癱瘓網站",
+     "mod": "M7"
+    },
+    {
+     "term": "撤銷 Revoke",
+     "text": "讓金鑰作廢",
+     "mod": "M7"
+    }
+   ]
+  }
+ ],
  "changes": [
+  {
+   "v": "v2.14",
+   "date": "2026-11-29",
+   "text": "新增「學習」專欄：上排切換學習專案，下排切換模組分頁；一個模組一頁重點，含圖解、AI 指令、程式指令、自我檢查；另有指令庫、名詞查詢、看完勾選（原稿在 04_課程筆記）。後台上方加「開啟前台」按鈕"
+  },
   {
    "v": "v2.13",
    "date": "2026-11-26",
@@ -2588,7 +3884,8 @@ window.ATLAS_DATA = {
       '<div class="doors">' +
         '<a class="door door-card" href="#/cards"><span class="num">01</span><h3>小卡</h3><p>可重複使用的方法：一句話用途＋可複製提示詞。</p></a>' +
         '<a class="door" href="#/logs"><span class="num">02</span><h3>筆記</h3><p>真實做過的 AI 工作：做什麼、怎麼做、學到什麼。</p></a>' +
-        '<a class="door" href="' + CLAUDE_URL + '" target="_blank" rel="noopener"><span class="num">03</span><h3>開啟 Claude ↗</h3><p>複製小卡上的提示詞，再開啟 Claude 貼上使用。</p></a>' +
+        (COURSES.length ? '<a class="door" href="#/learn"><span class="num">03</span><h3>學習</h3><p>課程學習筆記：一個模組一頁，重點、圖解、指令。</p></a>' : '') +
+        '<a class="door" href="' + CLAUDE_URL + '" target="_blank" rel="noopener"><span class="num">' + (COURSES.length ? '04' : '03') + '</span><h3>開啟 Claude ↗</h3><p>複製小卡上的提示詞，再開啟 Claude 貼上使用。</p></a>' +
       '</div>' +
       '<div class="hero hero-end"><div>' +
         '<span class="kicker">Lynn 的 AI 學習紀錄</span>' +
@@ -3047,6 +4344,83 @@ window.ATLAS_DATA = {
       '<p class="lede">先看筆記與小卡的差別，再看怎麼搜尋、複製和收藏。</p>' + withChapters(chapters, body, 'CONTENTS｜說明');
   }
 
+  // ---------- 學習專欄（v2.14）：上排切換學習專案，下排切換模組分頁；每個模組一頁重點 ----------
+  var COURSES = DATA.courses || [];
+  function learnDone() { try { return JSON.parse(localStorage.getItem('at-learn-done') || '[]'); } catch (x) { return []; } }
+  function unitKey(c, m, u) { return c.id + '/' + m.id + '/' + (u.num || u.title); }
+  function lessonsOf(m) { return m.units.filter(function (u) { return u.num; }); }
+  function progressOf(c, mods) {
+    var done = learnDone(), all = [];
+    mods.forEach(function (m) { lessonsOf(m).forEach(function (u) { all.push(unitKey(c, m, u)); }); });
+    return { n: all.filter(function (k) { return done.indexOf(k) >= 0; }).length, total: all.length };
+  }
+  function learnPage(c, tab) {
+    var base = '#/learn/' + enc(c.id) + '/', lessons = c.modules.reduce(function (n, m) { return n + lessonsOf(m).length; }, 0);
+    var tabs = [{ id: 'all', label: '總覽' }].concat(c.modules.map(function (m) { return { id: m.id, label: m.id, sub: m.title.split('：')[0], mod: m }; }),
+      [{ id: 'prompts', label: '指令庫', sub: c.prompts.length + ' 則' }, { id: 'terms', label: '名詞', sub: c.glossary.length + ' 個' }]);
+    var cur = tabs.filter(function (t) { return t.id === tab; })[0] || tabs[0];
+    var at = tabs.indexOf(cur), pr = progressOf(c, c.modules);
+    var projects = '<nav class="ln-projects" aria-label="學習專案">' + COURSES.map(function (x) {
+      return '<a href="#/learn/' + enc(x.id) + '"' + (x === c ? ' class="on" aria-current="true"' : '') + '><span>' + esc(x.id) + '</span>' + esc(x.title) + (x.draft ? '<em class="badge draft">未公開</em>' : '') + '</a>';
+    }).join('') + '</nav>';
+    var head = '<header class="ln-head"><h1>' + esc(c.title) + '</h1><p class="ln-sub">' + esc(c.sub) + '</p>' +
+      '<p class="ln-meta">' + esc(c.teacher) + '｜' + esc(c.platform) + '｜筆記更新 ' + esc(c.updated) + (c.url ? '｜<a href="' + esc(c.url) + '" target="_blank" rel="noopener">到課程頁 ↗</a>' : '') + '</p>' +
+      '<div class="ln-bar" role="img" aria-label="已看 ' + pr.n + ' 講，共 ' + pr.total + ' 講"><i style="width:' + (pr.total ? Math.round(pr.n / pr.total * 100) : 0) + '%"></i></div>' +
+      '<p class="ln-count">我看完 <b>' + pr.n + '</b>／' + pr.total + ' 講（自己勾選，只記在這台裝置）</p></header>';
+    var nav = '<nav class="ln-tabs" aria-label="模組分頁">' + tabs.map(function (t) {
+      var p = t.mod && progressOf(c, [t.mod]), ok = p && p.total && p.n === p.total;
+      return '<a href="' + base + t.id + '"' + (t === cur ? ' class="on" aria-current="page"' : '') + '><b>' + (ok ? '✅ ' : t.mod && t.mod.status ? '⏳ ' : '') + esc(t.label) + '</b>' + (t.sub ? '<small>' + esc(t.sub) + '</small>' : '') + '</a>';
+    }).join('') + '</nav>';
+    var unitHtml = function (m, u, i) {
+      var key = m && u.num ? unitKey(c, m, u) : '', on = key && learnDone().indexOf(key) >= 0;
+      return '<section class="ln-unit' + (on ? ' done' : '') + '" id="u-' + i + '"><div class="ln-uhead"><h2>' + (u.num ? '<span class="ln-num">' + esc(u.num) + '</span>' : '') + esc(u.title) + '</h2>' +
+        (key ? '<label class="ln-check"><input type="checkbox" data-learn="' + esc(key) + '"' + (on ? ' checked' : '') + '>看完了</label>' : '') + '</div>' + u.html + '</section>';
+    };
+    var body;
+    if (cur.id === 'prompts') {
+      body = '<div class="ln-filter"><input type="search" data-lnsearch placeholder="找指令，例如：登入、金流、Git" aria-label="找指令"><div class="ln-kinds" role="group" aria-label="指令種類">' +
+        [['', '全部'], ['prompt', 'AI 指令'], ['cmd', '程式指令']].map(function (k, i) { return '<button type="button" data-lnkind="' + k[0] + '" aria-pressed="' + (!i) + '">' + k[1] + '</button>'; }).join('') + '</div></div>' +
+        '<p class="ln-hint">AI 指令貼給 Claude 或 ChatGPT，把 &lt;…&gt; 換成自己的內容。程式指令多半由 AI 執行，看得懂就好。</p>' +
+        c.prompts.map(function (p) {
+          return '<div class="cp cp-' + p.kind + '" data-lnitem data-kind="' + p.kind + '"><div class="cp-head"><span class="cp-kind">' + (p.kind === 'prompt' ? 'AI 指令' : '程式指令') + '</span><b>' + esc(p.title) + '</b><a class="cp-from" href="' + base + esc(p.mod) + '">' + esc(p.mod) + '｜' + esc(p.unit) + '</a><button type="button" class="cp-btn" data-cp aria-label="複製：' + esc(p.title) + '">複製</button></div><pre>' + esc(p.text) + '</pre></div>';
+        }).join('') + '<p class="empty" data-lnempty hidden>找不到符合的指令。</p>';
+    } else if (cur.id === 'terms') {
+      body = '<div class="ln-filter"><input type="search" data-lnsearch placeholder="找名詞，例如：API、快取" aria-label="找名詞"></div><dl class="ln-terms">' + c.glossary.map(function (g) {
+        return '<div data-lnitem><dt>' + esc(g.term) + '</dt><dd>' + esc(g.text) + '</dd><a href="' + base + esc(g.mod) + '">' + esc(g.mod) + '</a></div>';
+      }).join('') + '</dl><p class="empty" data-lnempty hidden>找不到符合的名詞。</p>';
+    } else {
+      var m = cur.mod, units = m ? m.units : c.overview;
+      body = (m ? '<div class="ln-mod"><p class="ln-modno">' + esc(m.id) + (m.time ? '｜' + esc(m.time) : '') + (m.status ? '｜' + esc(m.status) : '') + '</p><h2 class="ln-modtitle">' + esc(m.title) + '</h2><p class="ln-one">' + esc(m.one) + '</p></div>' : '') +
+        '<nav class="ln-jump" aria-label="本頁段落">' + units.map(function (u, i) { return '<button type="button" data-goto="u-' + i + '">' + esc((u.num ? u.num + ' ' : '') + u.title) + '</button>'; }).join('') + '</nav>' +
+        units.map(function (u, i) { return unitHtml(m, u, i); }).join('') +
+        (m ? '' : '<section class="ln-unit"><div class="ln-uhead"><h2>模組一覽（' + c.modules.length + ' 個模組、' + lessons + ' 講）</h2></div><div class="ln-grid">' + c.modules.map(function (x) {
+          var p = progressOf(c, [x]);
+          return '<a href="' + base + x.id + '"><b>' + esc(x.id) + '</b><strong>' + esc(x.title) + '</strong><span>' + esc(x.one) + '</span><small>' + (x.status ? '⏳ ' + esc(x.status) : esc(x.time) + '｜看完 ' + p.n + '／' + p.total) + '</small></a>';
+        }).join('') + '</div></section>');
+    }
+    var prev = tabs[at - 1], next = tabs[at + 1];
+    return crumbs([{ title: '學習', href: '#/learn' }, { title: c.title }]) + projects + head + nav + '<div class="ln-body">' + body + '</div>' +
+      '<div class="actions">' + (prev ? '<a class="btn ghost" href="' + base + prev.id + '">← ' + esc(prev.label) + '</a>' : '') + (next ? '<a class="btn" href="' + base + next.id + '">' + esc(next.label) + ' →</a>' : '') + homeBtn() + '</div>';
+  }
+  function learnFilter(root) {
+    var inp = root.querySelector('[data-lnsearch]'), kb = root.querySelector('[data-lnkind][aria-pressed="true"]');
+    var words = inp.value.trim().toLowerCase().split(/\s+/).filter(Boolean), kind = kb ? kb.dataset.lnkind : '', shown = 0;
+    root.querySelectorAll('[data-lnitem]').forEach(function (n) {
+      var t = n.textContent.toLowerCase(), ok = (!kind || n.dataset.kind === kind) && words.every(function (w) { return t.indexOf(w) >= 0; });
+      n.hidden = !ok; if (ok) shown++;
+    });
+    var em = root.querySelector('[data-lnempty]'); if (em) em.hidden = shown > 0;
+  }
+  app.addEventListener('input', function (ev) { if (ev.target.hasAttribute('data-lnsearch')) learnFilter(app); });
+  app.addEventListener('change', function (ev) {
+    var t = ev.target; if (!t.hasAttribute('data-learn')) return;
+    var d = learnDone(), i = d.indexOf(t.dataset.learn);
+    if (t.checked && i < 0) d.push(t.dataset.learn); if (!t.checked && i >= 0) d.splice(i, 1);
+    try { localStorage.setItem('at-learn-done', JSON.stringify(d)); } catch (x) { t.checked = !t.checked; toast('⚠️ 這個瀏覽器不能儲存進度'); return; }
+    var y = window.scrollY, key = t.dataset.learn; render(); window.scrollTo(0, y);
+    var again = app.querySelector('[data-learn="' + key.replace(/"/g, '\\"') + '"]'); if (again) again.focus({ preventScroll: true });
+  });
+
   function notFound() { return '<p class="empty">找不到這一頁。<a href="#/">回首頁</a></p>'; }
 
   // ---------- 路由 ----------
@@ -3064,6 +4438,7 @@ window.ATLAS_DATA = {
     else if (parts[0] === 'logs') { nav = 'logs'; html = listPage('logs', params); title = '筆記｜AI 工作圖鑑'; }
     else if (parts[0] === 'about') { nav = 'about'; html = aboutPage(); title = '說明｜AI 工作圖鑑'; }
     else if (parts[0] === 'cards') { nav = 'cards'; html = listPage('cards', params); title = '小卡｜AI 工作圖鑑'; }
+    else if (parts[0] === 'learn' && COURSES.length) { nav = 'learn'; var lc = COURSES.filter(function (x) { return x.id === decodeURIComponent(parts[1] || ''); })[0] || COURSES[0]; html = learnPage(lc, parts[2] || 'all'); title = lc.title + '｜AI 工作圖鑑'; }
     else if (parts[0] === 'archive') { nav = 'archive'; html = archivePage(); title = '封存區｜AI 工作圖鑑'; }
     else if (parts[0] === 'log' && find(parts[1])) { nav = 'logs'; var e = find(parts[1]); html = logPage(e); title = e.title + '｜AI 工作圖鑑'; }
     else if (parts[0] === 'card' && findCard(parts[1])) { nav = 'cards'; var c = findCard(parts[1]); html = cardPage(c); title = c.card.name + '｜AI 工作圖鑑'; }
@@ -3077,6 +4452,8 @@ window.ATLAS_DATA = {
     var det = app.querySelector('details.chapters');
     if (det && window.matchMedia('(max-width: 820px)').matches) det.open = false;
     watchChapters();
+    var lt = app.querySelector('.ln-tabs'), lo = lt && lt.querySelector('.on');
+    if (lo) lt.scrollLeft = lo.offsetLeft - lt.offsetLeft - (lt.clientWidth - lo.offsetWidth) / 2;
     var go = params.get('go'), gt = go && document.getElementById(go);
     if (gt) gt.scrollIntoView({ block: 'start' });
   }
@@ -3114,6 +4491,8 @@ window.ATLAS_DATA = {
     }
     if (t.hasAttribute('data-zoom')) { openZoom(t.dataset.zoom, t.querySelector('img').alt, t); return; }
     if (t.hasAttribute('data-zoom-close')) { closeZoom(); return; }
+    if (t.hasAttribute('data-cp')) { copyText(t.closest('.cp').querySelector('pre').textContent); return; }
+    if (t.hasAttribute('data-lnkind')) { app.querySelectorAll('[data-lnkind]').forEach(function (b) { b.setAttribute('aria-pressed', b === t); }); learnFilter(app); return; }
     if (t.hasAttribute('data-copy')) {
       var e = cards.filter(function (x) { return x.id === t.dataset.id; })[0];
       var pr = e && e.card.prompts[+t.dataset.copy], box = t.closest('.bc-prompt');
@@ -3149,8 +4528,10 @@ window.ATLAS_DATA = {
     { nav: 'home', href: '#/', label: '首頁', icon: SVG('<path d="M4 11l8-6.5 8 6.5"/><path d="M6.5 9.5v10h4.5v-5h2v5h4.5v-10"/>') },
     { nav: 'cards', href: '#/cards', label: '小卡', icon: SVG('<rect x="8" y="4.5" width="11" height="15" rx="2"/><path d="M5 7.5v10.5a2 2 0 0 0 2 2h8"/>') },
     { nav: 'logs', href: '#/logs', label: '筆記', icon: SVG('<path d="M6 3.5h9.5l3 3v14H6z"/><path d="M9 9.5h6.5M9 13h6.5M9 16.5h4"/>') },
+    { nav: 'learn', href: '#/learn', label: '學習', icon: SVG('<path d="M2.5 9L12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v5c3 2.5 8 2.5 11 0v-5M21.5 9v5"/>') },
     { nav: 'about', href: '#/about', label: '說明', icon: ICON.info }
   ];
+  if (!COURSES.length) PAGES = PAGES.filter(function (p) { return p.nav !== 'learn'; });
   if (DATA.preview) PAGES.push({ nav: 'archive', href: '#/archive', label: '封存', icon: SVG('<rect x="3.5" y="4.5" width="17" height="4" rx="1"/><path d="M5 8.5v11h14v-11M10 12.5h4"/>') });
   var navEl = document.querySelector('.nav');
   if (navEl) navEl.innerHTML = PAGES.map(function (p) { return '<a href="' + p.href + '" data-nav="' + p.nav + '">' + p.icon + '<span>' + p.label + '</span></a>'; }).join('');
