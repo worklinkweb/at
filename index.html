@@ -2,8 +2,8 @@
 <html lang="zh-Hant-TW">
 <head>
 <meta name="robots" content="noindex,nofollow">
-<meta name="at-version" content="v2.19">
-<meta name="at-build" content="48e750347c0a1b88">
+<meta name="at-version" content="v2.20">
+<meta name="at-build" content="348dc42c49db0dbe">
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -986,7 +986,7 @@ body.is-learn {
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <script>
 window.ATLAS_DATA = {
- "version": "v2.19",
+ "version": "v2.20",
  "courses": [
   {
    "id": "C-01",
@@ -6681,6 +6681,11 @@ window.ATLAS_DATA = {
  ],
  "changes": [
   {
+   "v": "v2.20",
+   "date": "2026-11-30",
+   "text": "單字卡：打開預設同時顯示課程 M1～M7＋iPAS 全部單字；範圍按鈕分成「全部／學到這裡」「課程」「iPAS 中級」三排，並標張數"
+  },
+  {
    "v": "v2.19",
    "date": "2026-11-30",
    "text": "學習專欄：課程名稱、模組、單元名稱固定顯示在每一頁上方（捲到哪一講就換成哪一講，手機分兩行）；單字卡正面加分類標籤（iPAS 科一／科二／科三＋課程 M1～M7，按標籤只看同類，可搜尋），模組頁的單字卡也有；背面的 iPAS 代號加上中文名稱"
@@ -9038,7 +9043,7 @@ window.ATLAS_DATA = {
     a.play().catch(function (e) { off(); if (e.name === 'NotAllowedError') toast('⚠️ 瀏覽器擋下播放，請再按一次'); });
   }
   // 單字卡
-  var cardUI = { scope: 'now', code: '', know: '', q: '', quiz: false, at: 0, seed: 1 };
+  var cardUI = { scope: '', code: '', know: '', q: '', quiz: false, at: 0, seed: 1 };
   function cardState() { try { return JSON.parse(localStorage.getItem('at-cards') || '{}') || {}; } catch (x) { return {}; } }
   function saveCards(s) { try { localStorage.setItem('at-cards', JSON.stringify(s)); return true; } catch (x) { toast('⚠️ 這個瀏覽器不能儲存熟悉度'); return false; } }
   function keepY(focus) { var y = window.scrollY; render(); window.scrollTo(0, y); var f = focus && app.querySelector(focus); if (f) f.focus({ preventScroll: true }); }
@@ -9075,13 +9080,13 @@ window.ATLAS_DATA = {
       '<div class="k-know" role="group" aria-label="' + esc(x.w) + ' 的熟悉度">' + ['ok', 'no', 'later'].map(function (k) { return '<button type="button" data-cardset="' + k + '" data-cardkey="' + esc(x.k) + '"' + (o && o.big ? ' data-next="1"' : '') + ' aria-pressed="' + (st === k) + '">' + KNOW[k] + '</button>'; }).join('') + '</div></article>';
   }
   function cardsPage(c) {
-    if (cardUI.scope !== 'now' && cardUI.scope && !/^L2/.test(cardUI.scope) && !c.modules.some(function (m) { return m.id === cardUI.scope; })) cardUI.scope = 'now';
+    if (cardUI.scope !== 'now' && cardUI.scope && !/^L2/.test(cardUI.scope) && !c.modules.some(function (m) { return m.id === cardUI.scope; })) cardUI.scope = '';
     var list = deckFilter(c), st = cardState(), n = { ok: 0, no: 0, later: 0 };
     (c.deck || []).forEach(function (x) { if (n[st[x.k]] !== undefined) n[st[x.k]]++; });
     var chip = function (f, v, l) { return '<button type="button" data-cardfilter="' + f + '" data-value="' + v + '" aria-pressed="' + (cardUI[f] === v) + '">' + l + '</button>'; };
     var head = '<div class="k-head"><h2>單字卡</h2><p class="ln-hint">一個詞一張，共 ' + c.deck.length + ' 張。美式女聲由 AI 產生：一般單字查字典核對，技術詞另訂唸法。熟悉度只記在這台裝置。</p></div>' +
-      '<div class="k-filters"><div class="ln-kinds" role="group" aria-label="範圍">' + chip('scope', 'now', '學到這裡') + chip('scope', '', '全部') + c.modules.filter(function (m) { return c.deck.some(function (x) { return x.mods.indexOf(m.id) >= 0; }); }).map(function (m) { return chip('scope', m.id, m.id); }).join('') + '</div>' +
-      (c.ipas ? '<div class="ln-kinds" role="group" aria-label="iPAS 中級"><span class="k-lab">iPAS 中級</span>' + SUBJ.map(function (s) { return chip('scope', s[0], s[2].replace('iPAS 中級科目', '科')); }).join('') + '</div>' + (/^L2/.test(cardUI.scope) ? '<label class="k-code">評鑑內容 <select id="card-code"><option value="">全部</option>' + Object.keys(c.ipas).filter(function (k) { return k.indexOf(cardUI.scope) === 0; }).map(function (k) { return '<option value="' + k + '"' + (k === cardUI.code ? ' selected' : '') + '>' + k + ' ' + esc(c.ipas[k]) + '</option>'; }).join('') + '</select></label><p class="ln-hint">代號依官方評鑑內容範圍 11506；哪個詞放哪個代號、白話與例子由 AI 整理並交叉審查，考試以官方資料為準。</p>' : '') : '') +
+      '<div class="k-filters"><div class="ln-kinds" role="group" aria-label="範圍">' + chip('scope', '', (c.ipas ? '全部（M＋iPAS）' : '全部') + ' ' + c.deck.length) + chip('scope', 'now', '只看學到這裡') + '</div><div class="ln-kinds" role="group" aria-label="課程模組"><span class="k-lab">課程</span>' + c.modules.filter(function (m) { return c.deck.some(function (x) { return x.mods.indexOf(m.id) >= 0; }); }).map(function (m) { return chip('scope', m.id, m.id + ' ' + c.deck.filter(function (x) { return x.mods.indexOf(m.id) >= 0; }).length); }).join('') + '</div>' +
+      (c.ipas ? '<div class="ln-kinds" role="group" aria-label="iPAS 中級"><span class="k-lab">iPAS 中級</span>' + SUBJ.map(function (s) { return chip('scope', s[0], s[2].replace('iPAS 中級科目', '科') + ' ' + c.deck.filter(function (x) { return (x.codes || []).some(function (k) { return k.indexOf(s[0]) === 0; }); }).length); }).join('') + '</div>' + (/^L2/.test(cardUI.scope) ? '<label class="k-code">評鑑內容 <select id="card-code"><option value="">全部</option>' + Object.keys(c.ipas).filter(function (k) { return k.indexOf(cardUI.scope) === 0; }).map(function (k) { return '<option value="' + k + '"' + (k === cardUI.code ? ' selected' : '') + '>' + k + ' ' + esc(c.ipas[k]) + '</option>'; }).join('') + '</select></label><p class="ln-hint">代號依官方評鑑內容範圍 11506；哪個詞放哪個代號、白話與例子由 AI 整理並交叉審查，考試以官方資料為準。</p>' : '') : '') +
       '<div class="ln-kinds" role="group" aria-label="熟悉度">' + chip('know', '', '不限') + chip('know', 'new', '還沒看') + chip('know', 'no', '不熟 ' + n.no) + chip('know', 'later', '稍後 ' + n.later) + chip('know', 'ok', '會了 ' + n.ok) + '</div>' +
       '<div class="k-tools"><input type="search" id="card-q" data-cardq placeholder="找單字，例如：快取、API" aria-label="找單字" value="' + esc(cardUI.q) + '"><div class="ln-kinds" role="group" aria-label="模式"><button type="button" data-cardquiz="off" aria-pressed="' + !cardUI.quiz + '">瀏覽</button><button type="button" data-cardquiz="on" aria-pressed="' + cardUI.quiz + '">翻卡自測</button><label class="k-slow"><input type="checkbox" id="slow-say"' + (slowSay ? ' checked' : '') + '>慢速</label></div></div></div>';
     var body;
@@ -9414,7 +9419,7 @@ window.ATLAS_DATA = {
   function whereBar(c, cur, base) {
     var s = SUBJ.filter(function (x) { return x[0] === cardUI.scope; })[0], sm = c.modules.filter(function (m) { return m.id === cardUI.scope; })[0];
     var part = cur.mod ? cur.mod.id + ' ' + cur.mod.title : cur.label;
-    var unit = cur.id === 'cards' ? (cardUI.scope === 'now' ? '學到這裡' : s ? s[2] : sm ? sm.id + ' ' + sm.title : '全部') : '';
+    var unit = cur.id === 'cards' ? (cardUI.scope === 'now' ? '學到這裡' : s ? s[2] : sm ? sm.id + ' ' + sm.title : c.ipas ? '全部（M＋iPAS）' : '全部') : '';
     return '<div class="ln-where" role="group" aria-label="目前位置"><span class="lw-path"><a href="' + base + 'all">' + esc(c.title) + '</a><i aria-hidden="true">›</i><span class="lw-part">' + esc(part) + '</span></span><b class="lw-unit"' + (unit ? '' : ' hidden') + '>' + esc(unit) + '</b></div>';
   }
   function whereNow() {
