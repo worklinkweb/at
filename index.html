@@ -2,8 +2,8 @@
 <html lang="zh-Hant-TW">
 <head>
 <meta name="robots" content="noindex,nofollow">
-<meta name="at-version" content="v2.18">
-<meta name="at-build" content="6c15aee44480de06">
+<meta name="at-version" content="v2.19">
+<meta name="at-build" content="48e750347c0a1b88">
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -896,7 +896,8 @@ body.is-learn {
 }
 .is-learn .brand { color: var(--ink); }
 .is-learn .btn { border-radius: 99px; } .is-learn .btn.ghost { border-radius: 99px; background: #fff; color: var(--ink); }
-.ln-main { position: sticky; top: 57px; z-index: 6; display: flex; gap: 4px; overflow-x: auto; background: var(--paper); border-bottom: 1px solid var(--rule); padding: 8px 0; margin: 10px 0 0; scrollbar-width: none; }
+.ln-stick { position: sticky; top: 57px; z-index: 6; background: var(--paper); border-bottom: 1px solid var(--rule); margin: 10px 0 0; }
+.ln-main { display: flex; gap: 4px; overflow-x: auto; padding: 8px 0; scrollbar-width: none; }
 .ln-main a { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 18px; border-radius: 99px; color: var(--muted); text-decoration: none; font-weight: 600; white-space: nowrap; }
 .ln-main a:hover { background: var(--red-soft); color: var(--red); } .ln-main a.on { background: var(--ink); color: #fff; }
 .ln-main a.lt-m, .ln-main .lt-m { display: none; } .ln-main a:focus-visible, .kcard button:focus-visible, .k-filters button:focus-visible, .k-tools input:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
@@ -927,7 +928,7 @@ body.is-learn {
 .k-know { display: flex; gap: 6px; } .kcard .k-know button { flex: 1; padding: 4px 6px; min-height: 40px; color: var(--muted); } .kcard .k-know button[aria-pressed="true"] { font-weight: 700; color: #fff; background: #141412; border-color: #141412; } .kcard .k-know button[data-cardset="ok"][aria-pressed="true"] { background: #087f5b; border-color: #087f5b; } .kcard .k-know button[data-cardset="no"][aria-pressed="true"] { background: #a8500a; border-color: #a8500a; }
 .kcard.big { max-width: 520px; margin: 8px auto; padding: 26px; min-height: 260px; align-content: start; } .kcard.big .k-top b { font-size: 34px; } .kcard.big .k-know { align-self: end; } .k-count { text-align: center; color: var(--muted); margin: 0; } .k-nav { justify-content: center; } .k-nav button:disabled { opacity: .45; } .k-done { text-align: center; padding: 30px 0; }
 .k-backup { margin: 26px 0 0; color: var(--muted); } .k-backup summary { cursor: pointer; min-height: 40px; } .k-backup textarea { display: block; width: 100%; font: inherit; border: 1px solid var(--rule); border-radius: 12px; padding: 10px; background: #fff; color: var(--ink); }
-@media (max-width: 820px) { .ln-hero { grid-template-columns: minmax(0, 1fr); border-radius: 24px; } .ln-main { top: 0; margin: 0 -16px; padding: 8px 16px; } .ln-main a { flex: 1; justify-content: center; padding: 6px 12px; } .ln-main a.lt-d, .ln-main .lt-d { display: none; } .ln-main a.lt-m { display: inline-flex; } .ln-main .lt-m { display: inline; } .is-learn .ln-tabs { top: auto; margin: 0 -16px; padding: 10px 16px 2px; } .ln-seg { gap: 2px; } .kcard.big { padding: 20px; } }
+@media (max-width: 820px) { .ln-hero { grid-template-columns: minmax(0, 1fr); border-radius: 24px; } .ln-stick { top: 0; margin: 0 -16px; padding: 0 16px; } .ln-main { margin: 0 -16px; padding: 8px 16px 4px; } .ln-main a { flex: 1; justify-content: center; padding: 6px 12px; } .ln-main a.lt-d, .ln-main .lt-d { display: none; } .ln-main a.lt-m { display: inline-flex; } .ln-main .lt-m { display: inline; } .is-learn .ln-tabs { top: auto; margin: 0 -16px; padding: 10px 16px 2px; } .ln-seg { gap: 2px; } .kcard.big { padding: 20px; } }
 @media print { .ln-main, .ln-tabs, .ln-mini { display: none; } }
 
 /* ---------- v2.18：App 地圖、iPAS、AI 小助教 ---------- */
@@ -945,6 +946,19 @@ body.is-learn {
 @media print { .tu-fab { display: none; } }
 
 .tutor textarea, .tutor select { font-weight: 400 !important; }
+
+/* ---------- v2.19：課程與單元名稱固定顯示、單字分類標籤 ---------- */
+.ln-where { display: flex; align-items: baseline; gap: 10px; min-width: 0; padding: 2px 0 9px; font-size: 15px; line-height: 1.45; }
+.lw-path { display: flex; gap: 7px; min-width: 0; flex: 0 1 auto; white-space: nowrap; overflow: hidden; color: var(--muted); } .lw-path a { color: var(--red); font-weight: 700; text-decoration: none; flex: none; } .lw-path a:hover { text-decoration: underline; } .lw-path i { font-style: normal; } .lw-part { overflow: hidden; text-overflow: ellipsis; }
+.lw-unit { flex: 0 1 auto; min-width: 0; } .lw-unit[hidden] { display: none; } .lw-unit::before { content: "›"; color: var(--muted); font-weight: 400; margin-right: 10px; }
+.is-learn .ln-unit { scroll-margin-top: var(--ln-top, 150px); }
+.k-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; } .k-tag, .kcard button.k-tag { font: inherit; font-size: 14px; font-weight: 700; line-height: 1.5; min-height: 30px; padding: 2px 11px; border: 1.5px solid transparent; border-radius: 8px; } span.k-tag { min-height: 0; padding: 0 9px; }
+.kcard button.k-tag { cursor: pointer; } .kcard button.k-tag:hover { border-color: currentColor; }
+.k-tag.t-M, .kcard button.k-tag.t-M { background: #f1eafe; color: #6d28d9; } .k-tag.t-L21, .kcard button.k-tag.t-L21 { background: #e0f0ff; color: #0b5394; } .k-tag.t-L22, .kcard button.k-tag.t-L22 { background: #dff5ec; color: #087f5b; } .k-tag.t-L23, .kcard button.k-tag.t-L23 { background: #fff0d1; color: #7a4a00; }
+.wcard .k-tags { padding: 0 14px 10px; }
+@media (max-width: 820px) { .ln-where { display: block; font-size: 14px; padding: 0 0 7px; } .lw-unit { display: block; font-size: 16px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .lw-unit::before { content: none; } }
+@media (pointer: coarse) { .kcard button.k-tag { min-height: 36px; padding: 4px 13px; } }
+@media print { .ln-stick { display: none; } }
 
 </style>
 </head>
@@ -972,7 +986,7 @@ body.is-learn {
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <script>
 window.ATLAS_DATA = {
- "version": "v2.18",
+ "version": "v2.19",
  "courses": [
   {
    "id": "C-01",
@@ -6667,6 +6681,11 @@ window.ATLAS_DATA = {
  ],
  "changes": [
   {
+   "v": "v2.19",
+   "date": "2026-11-30",
+   "text": "學習專欄：課程名稱、模組、單元名稱固定顯示在每一頁上方（捲到哪一講就換成哪一講，手機分兩行）；單字卡正面加分類標籤（iPAS 科一／科二／科三＋課程 M1～M7，按標籤只看同類，可搜尋），模組頁的單字卡也有；背面的 iPAS 代號加上中文名稱"
+  },
+  {
    "v": "v2.18",
    "date": "2026-11-30",
    "text": "學習專欄：iPAS AI 應用規劃師中級單字卡（三科、34 個評鑑代號、可依代號篩選，全部有美式女聲）；總覽「一個 App 的全貌」改成「記一筆午餐 180 元」互動地圖（10 站走一遍＋4 個故障，學過上色、沒學是線稿）；右下「問 AI」小助教（選 Claude 或 ChatGPT，看得到會複製什麼）；我的筆記可搜尋、有來源與標籤。後台「學習筆記」：小助教直接回答、貼上和 AI 的問答整理成筆記草稿（預設不放網站）"
@@ -9031,15 +9050,28 @@ window.ATLAS_DATA = {
       if (cardUI.scope === 'now' ? !at.some(function (i) { return i >= 0 && i <= upto; }) : /^L2/.test(cardUI.scope) ? !(x.codes || []).some(function (k) { return k.indexOf(cardUI.scope) === 0; }) : cardUI.scope && x.mods.indexOf(cardUI.scope) < 0) return false;
       if (/^L2/.test(cardUI.scope) && cardUI.code && (x.codes || []).indexOf(cardUI.code) < 0) return false;
       if (cardUI.know && (cardUI.know === 'new' ? st[x.k] : st[x.k] !== cardUI.know)) return false;
-      var s = [x.w, x.zh, x.full, x.mem, x.text, x.ex, (x.codes || []).join(' ')].join(' ').toLowerCase();
+      var s = [x.w, x.zh, x.full, x.mem, x.text, x.ex, (x.codes || []).join(' '), tagsOf(c, x).map(function (t) { return t.label; }).join(' ')].join(' ').toLowerCase();
       return q.every(function (w) { return s.indexOf(w) >= 0; });
     });
+  }
+  // 分類標籤（v2.19）：iPAS 科一～科三＋課程模組；單字卡按標籤可篩選
+  var SUBJ = [['L21', '科一', 'iPAS 中級科目一 AI 技術應用'], ['L22', '科二', 'iPAS 中級科目二 大數據'], ['L23', '科三', 'iPAS 中級科目三 機器學習']];
+  function tagsOf(c, x) {
+    return SUBJ.filter(function (s) { return (x.codes || []).some(function (k) { return k.indexOf(s[0]) === 0; }); }).map(function (s) { return { v: s[0], label: s[1], name: s[2] }; })
+      .concat(x.mods.filter(Boolean).map(function (id) { var m = c.modules.filter(function (y) { return y.id === id; })[0]; return { v: id, label: id, name: id + (m ? ' ' + m.title : '') }; }));
+  }
+  function tagChips(c, x, click) {
+    return '<p class="k-tags">' + tagsOf(c, x).map(function (t) { var cls = 'k-tag t-' + (t.v.charAt(0) === 'L' ? t.v : 'M'); return click ? '<button type="button" class="' + cls + '" data-cardfilter="scope" data-value="' + esc(t.v) + '" title="只看：' + esc(t.name) + '" aria-label="只看 ' + esc(t.name) + '">' + esc(t.label) + '</button>' : '<span class="' + cls + '" title="' + esc(t.name) + '">' + esc(t.label) + '</span>'; }).join('') + '</p>';
+  }
+  // 模組頁裡的單字卡也標分類
+  function tagWords(c) {
+    app.querySelectorAll('.wcard').forEach(function (w) { var k = w.querySelector('.w-face b').textContent.trim().toLowerCase(), x = (c.deck || []).filter(function (y) { return y.k === k; })[0]; if (x) w.insertAdjacentHTML('beforeend', tagChips(c, x)); });
   }
   function wordCard(c, x, o) {
     var st = cardState()[x.k], base = '#/learn/' + enc(c.id) + '/', say = x.a ? '<button type="button" class="w-say" data-au="' + esc(x.a) + '" aria-label="唸 ' + esc(x.w) + '">▶ 唸</button>' : '';
     var back = (x.zh ? '<p class="k-zh">' + esc(x.zh) + '</p>' : '') + (x.full ? '<p><strong>' + esc(x.full) + '</strong></p>' : '') + (x.text ? '<p>' + esc(x.text) + '</p>' : '') + (x.mem && x.mem !== x.text ? '<p class="k-mem">' + esc(x.mem) + '</p>' : '') + (x.ex ? '<p class="k-ex">例：' + esc(x.ex) + '</p>' : '');
-    return '<article class="kcard' + (o && o.big ? ' big' : '') + (st ? ' k-' + st : '') + '"><div class="k-top"><b' + (/[A-Za-z]/.test(x.w) ? ' lang="en"' : '') + '>' + esc(x.w) + '</b>' + (x.ipa ? '<span class="w-ipa">' + esc(x.ipa) + '</span>' : '') + '</div>' +
-      '<div class="k-row">' + say + '<button type="button" class="k-flip" data-word aria-expanded="false">看意思</button><div class="w-back k-back" hidden>' + back + '<p class="k-mods">' + x.mods.filter(Boolean).map(function (m) { return '<a href="' + base + esc(m) + '">' + esc(m) + '</a>'; }).join('') + (x.codes || []).map(function (k) { return '<span title="' + esc((c.ipas || {})[k] || '') + '">' + esc(k) + '</span>'; }).join('') + '</p></div></div>' +
+    return '<article class="kcard' + (o && o.big ? ' big' : '') + (st ? ' k-' + st : '') + '"><div class="k-top"><b' + (/[A-Za-z]/.test(x.w) ? ' lang="en"' : '') + '>' + esc(x.w) + '</b>' + (x.ipa ? '<span class="w-ipa">' + esc(x.ipa) + '</span>' : '') + '</div>' + tagChips(c, x, true) +
+      '<div class="k-row">' + say + '<button type="button" class="k-flip" data-word aria-expanded="false">看意思</button><div class="w-back k-back" hidden>' + back + '<p class="k-mods">' + x.mods.filter(Boolean).map(function (m) { return '<a href="' + base + esc(m) + '">到 ' + esc(m) + ' 看</a>'; }).join('') + (x.codes || []).map(function (k) { return '<span>' + esc(k + ' ' + ((c.ipas || {})[k] || '')) + '</span>'; }).join('') + '</p></div></div>' +
       '<div class="k-know" role="group" aria-label="' + esc(x.w) + ' 的熟悉度">' + ['ok', 'no', 'later'].map(function (k) { return '<button type="button" data-cardset="' + k + '" data-cardkey="' + esc(x.k) + '"' + (o && o.big ? ' data-next="1"' : '') + ' aria-pressed="' + (st === k) + '">' + KNOW[k] + '</button>'; }).join('') + '</div></article>';
   }
   function cardsPage(c) {
@@ -9049,7 +9081,7 @@ window.ATLAS_DATA = {
     var chip = function (f, v, l) { return '<button type="button" data-cardfilter="' + f + '" data-value="' + v + '" aria-pressed="' + (cardUI[f] === v) + '">' + l + '</button>'; };
     var head = '<div class="k-head"><h2>單字卡</h2><p class="ln-hint">一個詞一張，共 ' + c.deck.length + ' 張。美式女聲由 AI 產生：一般單字查字典核對，技術詞另訂唸法。熟悉度只記在這台裝置。</p></div>' +
       '<div class="k-filters"><div class="ln-kinds" role="group" aria-label="範圍">' + chip('scope', 'now', '學到這裡') + chip('scope', '', '全部') + c.modules.filter(function (m) { return c.deck.some(function (x) { return x.mods.indexOf(m.id) >= 0; }); }).map(function (m) { return chip('scope', m.id, m.id); }).join('') + '</div>' +
-      (c.ipas ? '<div class="ln-kinds" role="group" aria-label="iPAS 中級"><span class="k-lab">iPAS 中級</span>' + [['L21', '科目一 AI 技術應用'], ['L22', '科目二 大數據'], ['L23', '科目三 機器學習']].map(function (s) { return chip('scope', s[0], s[1]); }).join('') + '</div>' + (/^L2/.test(cardUI.scope) ? '<label class="k-code">評鑑內容 <select id="card-code"><option value="">全部</option>' + Object.keys(c.ipas).filter(function (k) { return k.indexOf(cardUI.scope) === 0; }).map(function (k) { return '<option value="' + k + '"' + (k === cardUI.code ? ' selected' : '') + '>' + k + ' ' + esc(c.ipas[k]) + '</option>'; }).join('') + '</select></label><p class="ln-hint">代號依官方評鑑內容範圍 11506；哪個詞放哪個代號、白話與例子由 AI 整理並交叉審查，考試以官方資料為準。</p>' : '') : '') +
+      (c.ipas ? '<div class="ln-kinds" role="group" aria-label="iPAS 中級"><span class="k-lab">iPAS 中級</span>' + SUBJ.map(function (s) { return chip('scope', s[0], s[2].replace('iPAS 中級科目', '科')); }).join('') + '</div>' + (/^L2/.test(cardUI.scope) ? '<label class="k-code">評鑑內容 <select id="card-code"><option value="">全部</option>' + Object.keys(c.ipas).filter(function (k) { return k.indexOf(cardUI.scope) === 0; }).map(function (k) { return '<option value="' + k + '"' + (k === cardUI.code ? ' selected' : '') + '>' + k + ' ' + esc(c.ipas[k]) + '</option>'; }).join('') + '</select></label><p class="ln-hint">代號依官方評鑑內容範圍 11506；哪個詞放哪個代號、白話與例子由 AI 整理並交叉審查，考試以官方資料為準。</p>' : '') : '') +
       '<div class="ln-kinds" role="group" aria-label="熟悉度">' + chip('know', '', '不限') + chip('know', 'new', '還沒看') + chip('know', 'no', '不熟 ' + n.no) + chip('know', 'later', '稍後 ' + n.later) + chip('know', 'ok', '會了 ' + n.ok) + '</div>' +
       '<div class="k-tools"><input type="search" id="card-q" data-cardq placeholder="找單字，例如：快取、API" aria-label="找單字" value="' + esc(cardUI.q) + '"><div class="ln-kinds" role="group" aria-label="模式"><button type="button" data-cardquiz="off" aria-pressed="' + !cardUI.quiz + '">瀏覽</button><button type="button" data-cardquiz="on" aria-pressed="' + cardUI.quiz + '">翻卡自測</button><label class="k-slow"><input type="checkbox" id="slow-say"' + (slowSay ? ' checked' : '') + '>慢速</label></div></div></div>';
     var body;
@@ -9205,7 +9237,7 @@ window.ATLAS_DATA = {
     });
   }
   function learnEnhance() {
-    dgStop(); mapStop(); drawMap(); tableTools(); startDemos(); tipButtons();
+    dgStop(); mapStop(); drawMap(); tableTools(); startDemos(); tipButtons(); tagWords(mapCourse()); whereNow(); whereSize();
     var u = store('at-learn-use');
     app.querySelectorAll('[data-use]').forEach(function (b) { b.checked = u.indexOf(b.dataset.use) >= 0; });
     drawMinds(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawMinds);
@@ -9223,7 +9255,7 @@ window.ATLAS_DATA = {
     if (t.hasAttribute('data-word')) { var wb = t.nextElementSibling, wo = wb.hidden; wb.hidden = !wo; t.setAttribute('aria-expanded', wo); return; }
     if (d.au) { playWord(t); return; }
     if (d.cardset) { var cs = cardState(); cs[d.cardkey] = cs[d.cardkey] === d.cardset ? undefined : d.cardset; if (!saveCards(cs)) return; if (cardUI.quiz && d.next) cardUI.at++; keepY(); return; }
-    if (d.cardfilter !== undefined) { cardUI[d.cardfilter] = d.value; cardUI.at = 0; if (d.cardfilter === 'scope') cardUI.code = ''; keepY('[data-cardfilter="' + d.cardfilter + '"][data-value="' + d.value + '"]'); return; }
+    if (d.cardfilter !== undefined) { var tg = t.classList.contains('k-tag'); if (tg) { cardUI.q = ''; cardUI.know = ''; } cardUI[d.cardfilter] = d.value; cardUI.at = 0; if (d.cardfilter === 'scope') cardUI.code = ''; keepY('[data-cardfilter="' + d.cardfilter + '"][data-value="' + d.value + '"]'); if (tg) window.scrollTo(0, 0); return; }
     if (d.cardquiz) { cardUI.quiz = d.cardquiz === 'on'; cardUI.at = 0; cardUI.seed = Date.now(); keepY('[data-cardquiz="' + d.cardquiz + '"]'); return; }
     if (d.cardnext) { cardUI.at = Math.max(0, cardUI.at + +d.cardnext); keepY(); return; }
     if (t.hasAttribute('data-cardexport')) { copyText(JSON.stringify({ at: 'cards', state: cardState() }), '✅ 已複製熟悉度備份'); return; }
@@ -9336,13 +9368,13 @@ window.ATLAS_DATA = {
     }).join('') + '</nav>' : '';
     var section = cur.mod ? 'mods' : cur.id;
     var tabLink = function (id, label, cls) { return '<a href="' + base + id + '" class="' + (cls || '') + (section === id || (cls === 'lt-m' && id === 'more' && (section === 'notes' || section === 'prompts')) ? ' on' : '') + '"' + (cur.id === id ? ' aria-current="page"' : '') + '>' + label + '</a>'; };
-    var nav = '<nav class="ln-main" aria-label="學習分頁">' + tabLink('all', '<span class="lt-d">總覽</span><span class="lt-m">繼續學</span>') + tabLink('mods', '課程') + tabLink('cards', '單字卡') + tabLink('notes', '我的筆記', 'lt-d') + tabLink('prompts', '指令庫', 'lt-d') + tabLink('more', '更多', 'lt-m') + '</nav>' +
+    var nav = '<nav class="ln-main" aria-label="學習分頁">' + tabLink('all', '<span class="lt-d">總覽</span><span class="lt-m">繼續學</span>') + tabLink('mods', '課程') + tabLink('cards', '單字卡') + tabLink('notes', '我的筆記', 'lt-d') + tabLink('prompts', '指令庫', 'lt-d') + tabLink('more', '更多', 'lt-m') + '</nav>', modNav =
       (section === 'mods' && cur.mod ? '<nav class="ln-tabs" aria-label="模組">' + modTabs.map(function (t) { var sg = stageOf(c, t.mod); return '<a href="' + base + t.id + '" class="' + (t === cur ? 'on ' : '') + 's-' + sg[0] + '"' + (t === cur ? ' aria-current="page"' : '') + '><b>' + esc(t.label) + '</b><small>' + esc(sg[1]) + '</small></a>'; }).join('') + '</nav>' : '');
     var seg = '<div class="ln-seg" role="img" aria-label="學完 ' + pr.n + ' 講，共 ' + pr.total + ' 講">' + lessonList(c).map(function (x) { return '<i class="' + (isDone(c, x.key) ? 'd' : cu && cu.key === x.key ? 'n' : '') + '"></i>'; }).join('') + '</div>';
     var head = cur.id === 'all' ? '<header class="ln-hero"><div><p class="ln-course">' + esc(c.title) + '</p><h1>' + (cu ? '今天繼續，<span>學 ' + esc(cu.u.num) + '</span>' : '全部學完，<span>來複習</span>') + '</h1><p class="ln-sub">' + esc(c.sub) + '</p>' + seg +
       '<p class="ln-count">學完 <b>' + pr.n + '</b>／' + pr.total + ' 講。沒學到的是預習。</p><p class="ln-meta">' + esc(c.teacher) + '｜' + esc(c.platform) + '｜筆記更新 ' + esc(c.updated) + (c.url ? '｜<a href="' + esc(c.url) + '" target="_blank" rel="noopener">到課程頁 ↗</a>' : '') + '</p></div>' +
       '<div class="ln-go">' + (cu ? '<small>學到 ' + esc(cu.u.num) + '</small><b>' + esc(cu.u.title) + '</b><a class="btn red" href="' + base + cu.m.id + '?go=u-' + cu.m.units.indexOf(cu.u) + '">繼續學</a>' : '') + '<a class="btn ghost" href="' + base + 'cards">練單字</a></div></header>' :
-      '<header class="ln-mini"><p class="ln-course">' + esc(c.title) + '</p>' + seg + '</header>';
+      '<header class="ln-mini">' + seg + '</header>';
     var unitHtml = function (m, u, i) {
       var key = m && u.num ? unitKey(c, m, u) : '', on = key && isDone(c, key), now = key && cu && cu.key === key;
       return '<section class="ln-unit' + (on ? ' done' : now ? ' now' : '') + '" id="u-' + i + '"><div class="ln-uhead"><h2>' + (u.num ? '<span class="ln-num">' + esc(u.num) + '</span>' : '') + esc(u.title) + '</h2>' +
@@ -9375,9 +9407,29 @@ window.ATLAS_DATA = {
         (m ? noteList((c.notes || []).filter(function (n) { return n.unit === m.id; })) : '');
     }
     var prev = at >= 0 ? flow[at - 1] : null, next = at >= 0 ? flow[at + 1] : null;
-    return projects + nav + head + '<div class="ln-body' + (cur.mod && learnMode ? ' mode-' + learnMode : '') + '">' + body + '</div>' +
+    return projects + '<div class="ln-stick">' + nav + whereBar(c, cur, base) + '</div>' + modNav + head + '<div class="ln-body' + (cur.mod && learnMode ? ' mode-' + learnMode : '') + '">' + body + '</div>' +
       '<div class="actions">' + (prev ? '<a class="btn ghost" href="' + base + prev.id + '">← ' + esc(prev.label) + '</a>' : '') + (next ? '<a class="btn" href="' + base + next.id + '">' + esc(next.label) + ' →</a>' : '') + homeBtn() + '</div>';
   }
+  // 位置列（v2.19）：課程 › 模組 › 單元，固定在上方；捲到哪一講就顯示哪一講
+  function whereBar(c, cur, base) {
+    var s = SUBJ.filter(function (x) { return x[0] === cardUI.scope; })[0], sm = c.modules.filter(function (m) { return m.id === cardUI.scope; })[0];
+    var part = cur.mod ? cur.mod.id + ' ' + cur.mod.title : cur.label;
+    var unit = cur.id === 'cards' ? (cardUI.scope === 'now' ? '學到這裡' : s ? s[2] : sm ? sm.id + ' ' + sm.title : '全部') : '';
+    return '<div class="ln-where" role="group" aria-label="目前位置"><span class="lw-path"><a href="' + base + 'all">' + esc(c.title) + '</a><i aria-hidden="true">›</i><span class="lw-part">' + esc(part) + '</span></span><b class="lw-unit"' + (unit ? '' : ' hidden') + '>' + esc(unit) + '</b></div>';
+  }
+  function whereNow() {
+    var st = app.querySelector('.ln-stick'), el = st && st.querySelector('.lw-unit'), us = app.querySelectorAll('.ln-unit'); if (!st || !us.length) return;
+    var y = st.getBoundingClientRect().bottom + 40, hit = null;
+    [].forEach.call(us, function (u) { if (u.offsetHeight && u.getBoundingClientRect().top <= y) hit = u; });
+    if (!hit) hit = us[0];
+    if (window.scrollY > 0 && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) { var ld = us[us.length - 1]; if (ld.offsetHeight) hit = ld; }
+    var n = hit.querySelector('.ln-num'), h = hit.querySelector('.ln-uhead h2'), t = n ? n.textContent + ' ' + h.textContent.slice(n.textContent.length) : h.textContent;
+    if (el.textContent !== t) el.textContent = t; el.hidden = false;
+  }
+  function whereSize() { var st = app.querySelector('.ln-stick'); if (st) app.style.setProperty('--ln-top', ((parseFloat(getComputedStyle(st).top) || 0) + st.offsetHeight + 12) + 'px'); }
+  var whereTick = false;
+  window.addEventListener('scroll', function () { if (whereTick) return; whereTick = true; requestAnimationFrame(function () { whereTick = false; whereNow(); }); }, { passive: true });
+  window.addEventListener('resize', function () { whereSize(); whereNow(); });
   function learnFilter(root) {
     var inp = root.querySelector('[data-lnsearch]'), kb = root.querySelector('[data-lnkind][aria-pressed="true"]');
     var words = inp.value.trim().toLowerCase().split(/\s+/).filter(Boolean), kind = kb ? kb.dataset.lnkind : '', shown = 0;
@@ -9414,7 +9466,7 @@ window.ATLAS_DATA = {
     else if (parts[0] === 'logs') { nav = 'logs'; html = listPage('logs', params); title = '筆記｜AI 工作圖鑑'; }
     else if (parts[0] === 'about') { nav = 'about'; html = aboutPage(); title = '說明｜AI 工作圖鑑'; }
     else if (parts[0] === 'cards') { nav = 'cards'; html = listPage('cards', params); title = '小卡｜AI 工作圖鑑'; }
-    else if (parts[0] === 'learn' && COURSES.length) { nav = 'learn'; var lc = COURSES.filter(function (x) { return x.id === decodeURIComponent(parts[1] || ''); })[0] || COURSES[0]; html = learnPage(lc, parts[2] || 'all'); title = lc.title + '｜AI 工作圖鑑'; }
+    else if (parts[0] === 'learn' && COURSES.length) { nav = 'learn'; var lc = COURSES.filter(function (x) { return x.id === decodeURIComponent(parts[1] || ''); })[0] || COURSES[0]; html = learnPage(lc, parts[2] || 'all'); var lm = lc.modules.filter(function (m) { return m.id === parts[2]; })[0]; title = (lm ? lm.id + ' ' + lm.title + '｜' : '') + lc.title + '｜AI 工作圖鑑'; }
     else if (parts[0] === 'archive') { nav = 'archive'; html = archivePage(); title = '封存區｜AI 工作圖鑑'; }
     else if (parts[0] === 'log' && find(parts[1])) { nav = 'logs'; var e = find(parts[1]); html = logPage(e); title = e.title + '｜AI 工作圖鑑'; }
     else if (parts[0] === 'card' && findCard(parts[1])) { nav = 'cards'; var c = findCard(parts[1]); html = cardPage(c); title = c.card.name + '｜AI 工作圖鑑'; }
