@@ -2,8 +2,8 @@
 <html lang="zh-Hant-TW">
 <head>
 <meta name="robots" content="noindex,nofollow">
-<meta name="at-version" content="v2.21">
-<meta name="at-build" content="184b360e10e1c7b6">
+<meta name="at-version" content="v2.22">
+<meta name="at-build" content="2fefb30565c886aa">
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -968,6 +968,11 @@ body.is-learn {
 .k-grid { gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); }
 @media (pointer: coarse) { .kcard button { min-height: 42px; } .kcard .k-know button { min-height: 40px; } }
 
+/* ---------- v2.22：指令庫標示自己延伸的指令 ---------- */
+.cp-own { font-size: 12px; font-weight: 700; color: #4d3a00; background: #ffd766; border-radius: 99px; padding: 1px 10px; white-space: nowrap; }
+.cp.cp-mine { border: 2px solid #e0a800; } .cp.cp-mine .cp-head { background: #fff4cf; }
+.ln-kinds button[data-lnkind="mine"] { border-color: #e0a800; background: #fff4cf; } .ln-kinds button[data-lnkind="mine"][aria-pressed="true"] { background: #ffd766; color: #4d3a00; font-weight: 700; }
+
 </style>
 </head>
 <body>
@@ -994,7 +999,7 @@ body.is-learn {
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <script>
 window.ATLAS_DATA = {
- "version": "v2.21",
+ "version": "v2.22",
  "courses": [
   {
    "id": "C-01",
@@ -1112,7 +1117,7 @@ window.ATLAS_DATA = {
       {
        "num": "2-5",
        "title": "CSS：盒子、顏色與排版",
-       "html": "<p class=\"tip tip-brick\"><strong>用樂高想像</strong>每塊積木都裝在透明盒子裡：內容、泡棉（padding）、盒壁（border）、盒與盒的走道（margin）。</p><div class=\"part part-learn\"><h3>先弄懂</h3><ul><li>「太擠」有兩種：內容貼著邊（加 padding）、盒子貼著盒子（加 margin 或 gap）。</li><li>一頁通常同時用三種排法：文章用正常流、導覽列用 Flexbox、商品牆用 Grid。</li><li>描述畫面可從三類想：怎麼排、長怎樣、什麼時候變。</li></ul></div><div class=\"part part-main\"><h3>重點與圖解</h3><figure class=\"dg dg-k-layers\"><figcaption>盒子模型（由外到內）</figcaption><ol class=\"dg-layers\"><li><button type=\"button\" class=\"dg-item\" data-title=\"margin 外距\" data-detail=\"盒子和盒子之間的走道，不屬於自己。\" aria-pressed=\"false\"><b>margin 外距</b><span>跟別的盒子的距離</span></button></li><li><button type=\"button\" class=\"dg-item\" data-title=\"border 邊框\" data-detail=\"盒子的外殼，可以設粗細、顏色、圓角。\" aria-pressed=\"false\"><b>border 邊框</b><span>線條</span></button></li><li><button type=\"button\" class=\"dg-item\" data-title=\"padding 內距\" data-detail=\"外殼到內容的緩衝，太小就會貼邊。\" aria-pressed=\"false\"><b>padding 內距</b><span>邊框到內容的空白</span></button></li><li><button type=\"button\" class=\"dg-item\" data-title=\"content 內容\" data-detail=\"真正的文字或圖片。\" aria-pressed=\"false\"><b>content 內容</b><span>文字、圖片</span></button></li></ol><p class=\"dg-panel\" aria-live=\"polite\">點一層看說明。</p></figure><div class=\"tb\"><table><thead><tr><th scope=\"col\">排版工具</th><th scope=\"col\">管什麼</th><th scope=\"col\">用在</th></tr></thead><tbody><tr><td>正常流</td><td>由上往下堆</td><td>文章</td></tr><tr><td>Flexbox</td><td>一行內的排列、對齊</td><td>導覽列、按鈕組</td></tr><tr><td>Grid</td><td>多行多欄</td><td>商品牆</td></tr></tbody></table></div><ul><li>同一個顏色有四種寫法：色名、HEX、RGB、HSL；實務最常用 HEX。</li><li>間距怪怪的，先問是 margin 還是 padding。</li><li>三張卡等距排一列＝父容器用 Flexbox＋gap；字不貼邊＝卡片加 padding。</li></ul><div class=\"cp cp-prompt\"><div class=\"cp-head\"><span class=\"cp-kind\">AI 指令</span><b>描述版面：排列＋外觀＋情境</b><button type=\"button\" class=\"cp-btn\" data-cp aria-label=\"複製：描述版面：排列＋外觀＋情境\">複製</button></div><pre>請調整這個區塊：\n- 排列：三張卡片橫排等距，放不下就換行\n- 外觀：卡片內距 16px、圓角 12px、淡灰邊框\n- 情境：滑鼠移上去微微上浮；手機變成一欄\n- 層級：彈出視窗要蓋在導覽列上面</pre></div></div><div class=\"part part-main\"><h3>我問過的問題</h3><details class=\"qa qa-ask\"><summary>padding 原本是什麼意思？怎麼寫？</summary><div><p>pad 是「塞墊料」，padding 就是襯墊，像包裹裡的氣泡紙，放在內容和外框中間。</p><ul><li><code>padding: 16px</code>：四邊都 16。</li><li><code>padding: 12px 20px</code>：上下 12、左右 20。</li><li><code>padding: 8px 12px 16px 20px</code>：順時針，上、右、下、左。</li><li>想讓寬度把 padding 算進去，用 <code>box-sizing: border-box</code>。</li></ul></div></details><figure class=\"dg demo\" data-demo=\"box\"><figcaption>動手試：拉拉看四層盒子</figcaption><div class=\"demo-body\"></div></figure><details class=\"qa qa-ask\"><summary>為什麼要學「10 個維度」？什麼時候用？</summary><div><p>不用背 CSS 名稱，先說<strong>哪一類、哪個維度、變成什麼樣</strong>，AI 會自己翻成程式。</p><ul><li>要 AI 新增或改畫面時。</li><li>要做手機版、滑鼠效果、顯示隱藏時。</li><li>畫面怪怪的，先分是排法、外觀，還是情境問題。</li></ul></div></details><div class=\"tb\"><table><thead><tr><th scope=\"col\">類別</th><th scope=\"col\">維度</th><th scope=\"col\">問自己</th><th scope=\"col\">可以這樣說</th></tr></thead><tbody><tr><td>① 怎麼排</td><td>排版 Layout</td><td>怎麼排列？</td><td>三張卡橫排，放不下就換行</td></tr><tr><td>① 怎麼排</td><td>位置 Position</td><td>待在哪裡？</td><td>導覽列固定在最上面</td></tr><tr><td>① 怎麼排</td><td>對齊 Alignment</td><td>靠哪一邊？</td><td>標題置中，價格靠右</td></tr><tr><td>① 怎麼排</td><td>層級 Layer</td><td>誰蓋住誰？</td><td>彈窗壓在所有內容上面</td></tr><tr><td>② 長怎樣</td><td>尺寸 Size</td><td>多寬多高？</td><td>圖片占一半寬，高度跟內容</td></tr><tr><td>② 長怎樣</td><td>間距 Spacing</td><td>留多少白？</td><td>卡片間留空，字不貼邊</td></tr><tr><td>② 長怎樣</td><td>樣式 Style</td><td>顏色、字體？</td><td>背景淺灰，標題加粗放大</td></tr><tr><td>③ 何時變</td><td>響應式 Responsive</td><td>換螢幕怎麼變？</td><td>手機一排一張，字不縮小</td></tr><tr><td>③ 何時變</td><td>狀態 State</td><td>滑過、按下呢？</td><td>滑過浮起 3px，要順</td></tr><tr><td>③ 何時變</td><td>可見性 Visibility</td><td>何時顯示？</td><td>手機收起側邊欄</td></tr></tbody></table></div><figure class=\"dg demo\" data-demo=\"dims\"><figcaption>動手試：點一個維度，看畫面怎麼變</figcaption><div class=\"demo-body\"></div></figure><div class=\"cp cp-prompt\"><div class=\"cp-head\"><span class=\"cp-kind\">AI 指令</span><b>下指令公式</b><button type=\"button\" class=\"cp-btn\" data-cp aria-label=\"複製：下指令公式\">複製</button></div><pre>在【什麼條件或狀態】下，讓【哪個元件／.class／#id】【怎麼變】，其他原本設定保持不變。</pre></div><div class=\"cp cp-prompt\"><div class=\"cp-head\"><span class=\"cp-kind\">AI 指令</span><b>📱 響應式：手機改一排一張</b><button type=\"button\" class=\"cp-btn\" data-cp aria-label=\"複製：📱 響應式：手機改一排一張\">複製</button></div><pre>在手機螢幕上，把 .menu-list 改成單欄垂直排列，每張 .menu-card 寬度撐滿容器；桌機維持原本多欄，文字與結構保持不變。</pre></div><div class=\"cp cp-prompt\"><div class=\"cp-head\"><span class=\"cp-kind\">AI 指令</span><b>👆 狀態：滑過微微浮起</b><button type=\"button\" class=\"cp-btn\" data-cp aria-label=\"複製：👆 狀態：滑過微微浮起\">複製</button></div><pre>當滑鼠移到 .btn 上時，往上浮起約 2～3px 並加柔和陰影，移入移出都要滑順；其他樣式與結構保持不變。</pre></div><div class=\"cp cp-prompt\"><div class=\"cp-head\"><span class=\"cp-kind\">AI 指令</span><b>👆 狀態：按下有回饋</b><button type=\"button\" class=\"cp-btn\" data-cp aria-label=\"複製：👆 狀態：按下有回饋\">複製</button></div><pre>當 #checkout-btn 被按下時，稍微往下壓、顏色變深，放開後順順恢復；其他按鈕不變。</pre></div><div class=\"cp cp-prompt\"><div class=\"cp-head\"><span class=\"cp-kind\">AI 指令</span><b>👆 狀態：售完停用</b><button type=\"button\" class=\"cp-btn\" data-cp aria-label=\"複製：👆 狀態：售完停用\">複製</button></div><pre>當餐點「已售完」時，該卡片的按鈕變灰、不能按、顯示「已售完」；未售完的餐點不變。</pre></div><div class=\"cp cp-prompt\"><div class=\"cp-head\"><span class=\"cp-kind\">AI 指令</span><b>👁️ 可見性：手機收起側邊欄</b><button type=\"button\" class=\"cp-btn\" data-cp aria-label=\"複製：👁️ 可見性：手機收起側邊欄\">複製</button></div><pre>手機版把側邊欄收起來，只在桌機顯示；主內容與其他元件保持不變。</pre></div><div class=\"cp cp-prompt\"><div class=\"cp-head\"><span class=\"cp-kind\">AI 指令</span><b>👁️ 可見性：有選才出現</b><button type=\"button\" class=\"cp-btn\" data-cp aria-label=\"複製：👁️ 可見性：有選才出現\">複製</button></div><pre>使用者還沒選餐點時先隱藏 #checkout-btn，有加入餐點後再顯示；其他不變。</pre></div><div class=\"cp cp-prompt\"><div class=\"cp-head\"><span class=\"cp-kind\">AI 指令</span><b>救回改壞的版面</b><button type=\"button\" class=\"cp-btn\" data-cp aria-label=\"複製：救回改壞的版面\">複製</button></div><pre>請先保留原本的 HTML 結構與文字，只針對【.menu-card／#checkout-btn】做【單一調整】，其他未提到的全部不要動。</pre></div></div><div class=\"part part-use\"><h3>實際用到時</h3><div class=\"use-note\"><p class=\"use-title\">實際用到時，照著做</p><ul><li><label><input type=\"checkbox\" data-use=\"跟 AI 說間距：說清楚是「裡面的」還是「外面的」\"><span>跟 AI 說間距：說清楚是「裡面的」還是「外面的」</span></label></li><li><label><input type=\"checkbox\" data-use=\"指定顏色：直接給 HEX 色碼\"><span>指定顏色：直接給 HEX 色碼</span></label></li><li><label><input type=\"checkbox\" data-use=\"試版面：先在 DevTools 改到滿意，再把數值給 AI\"><span>試版面：先在 DevTools 改到滿意，再把數值給 AI</span></label></li></ul></div></div>"
+       "html": "<p class=\"tip tip-brick\"><strong>用樂高想像</strong>每塊積木都裝在透明盒子裡：內容、泡棉（padding）、盒壁（border）、盒與盒的走道（margin）。</p><div class=\"part part-learn\"><h3>先弄懂</h3><ul><li>「太擠」有兩種：內容貼著邊（加 padding）、盒子貼著盒子（加 margin 或 gap）。</li><li>一頁通常同時用三種排法：文章用正常流、導覽列用 Flexbox、商品牆用 Grid。</li><li>描述畫面可從三類想：怎麼排、長怎樣、什麼時候變。</li></ul></div><div class=\"part part-main\"><h3>重點與圖解</h3><figure class=\"dg dg-k-layers\"><figcaption>盒子模型（由外到內）</figcaption><ol class=\"dg-layers\"><li><button type=\"button\" class=\"dg-item\" data-title=\"margin 外距\" data-detail=\"盒子和盒子之間的走道，不屬於自己。\" aria-pressed=\"false\"><b>margin 外距</b><span>跟別的盒子的距離</span></button></li><li><button type=\"button\" class=\"dg-item\" data-title=\"border 邊框\" data-detail=\"盒子的外殼，可以設粗細、顏色、圓角。\" aria-pressed=\"false\"><b>border 邊框</b><span>線條</span></button></li><li><button type=\"button\" class=\"dg-item\" data-title=\"padding 內距\" data-detail=\"外殼到內容的緩衝，太小就會貼邊。\" aria-pressed=\"false\"><b>padding 內距</b><span>邊框到內容的空白</span></button></li><li><button type=\"button\" class=\"dg-item\" data-title=\"content 內容\" data-detail=\"真正的文字或圖片。\" aria-pressed=\"false\"><b>content 內容</b><span>文字、圖片</span></button></li></ol><p class=\"dg-panel\" aria-live=\"polite\">點一層看說明。</p></figure><div class=\"tb\"><table><thead><tr><th scope=\"col\">排版工具</th><th scope=\"col\">管什麼</th><th scope=\"col\">用在</th></tr></thead><tbody><tr><td>正常流</td><td>由上往下堆</td><td>文章</td></tr><tr><td>Flexbox</td><td>一行內的排列、對齊</td><td>導覽列、按鈕組</td></tr><tr><td>Grid</td><td>多行多欄</td><td>商品牆</td></tr></tbody></table></div><ul><li>同一個顏色有四種寫法：色名、HEX、RGB、HSL；實務最常用 HEX。</li><li>間距怪怪的，先問是 margin 還是 padding。</li><li>三張卡等距排一列＝父容器用 Flexbox＋gap；字不貼邊＝卡片加 padding。</li></ul><div class=\"cp cp-prompt\"><div class=\"cp-head\"><span class=\"cp-kind\">AI 指令</span><b>描述版面：排列＋外觀＋情境</b><button type=\"button\" class=\"cp-btn\" data-cp aria-label=\"複製：描述版面：排列＋外觀＋情境\">複製</button></div><pre>請調整這個區塊：\n- 排列：三張卡片橫排等距，放不下就換行\n- 外觀：卡片內距 16px、圓角 12px、淡灰邊框\n- 情境：滑鼠移上去微微上浮；手機變成一欄\n- 層級：彈出視窗要蓋在導覽列上面</pre></div></div><div class=\"part part-main\"><h3>我問過的問題</h3><details class=\"qa qa-ask\"><summary>padding 原本是什麼意思？怎麼寫？</summary><div><p>pad 是「塞墊料」，padding 就是襯墊，像包裹裡的氣泡紙，放在內容和外框中間。</p><ul><li><code>padding: 16px</code>：四邊都 16。</li><li><code>padding: 12px 20px</code>：上下 12、左右 20。</li><li><code>padding: 8px 12px 16px 20px</code>：順時針，上、右、下、左。</li><li>想讓寬度把 padding 算進去，用 <code>box-sizing: border-box</code>。</li></ul></div></details><figure class=\"dg demo\" data-demo=\"box\"><figcaption>動手試：拉拉看四層盒子</figcaption><div class=\"demo-body\"></div></figure><details class=\"qa qa-ask\"><summary>為什麼要學「10 個維度」？什麼時候用？</summary><div><p>不用背 CSS 名稱，先說<strong>哪一類、哪個維度、變成什麼樣</strong>，AI 會自己翻成程式。</p><ul><li>要 AI 新增或改畫面時。</li><li>要做手機版、滑鼠效果、顯示隱藏時。</li><li>畫面怪怪的，先分是排法、外觀，還是情境問題。</li></ul></div></details><div class=\"tb\"><table><thead><tr><th scope=\"col\">類別</th><th scope=\"col\">維度</th><th scope=\"col\">問自己</th><th scope=\"col\">可以這樣說</th></tr></thead><tbody><tr><td>① 怎麼排</td><td>排版 Layout</td><td>怎麼排列？</td><td>三張卡橫排，放不下就換行</td></tr><tr><td>① 怎麼排</td><td>位置 Position</td><td>待在哪裡？</td><td>導覽列固定在最上面</td></tr><tr><td>① 怎麼排</td><td>對齊 Alignment</td><td>靠哪一邊？</td><td>標題置中，價格靠右</td></tr><tr><td>① 怎麼排</td><td>層級 Layer</td><td>誰蓋住誰？</td><td>彈窗壓在所有內容上面</td></tr><tr><td>② 長怎樣</td><td>尺寸 Size</td><td>多寬多高？</td><td>圖片占一半寬，高度跟內容</td></tr><tr><td>② 長怎樣</td><td>間距 Spacing</td><td>留多少白？</td><td>卡片間留空，字不貼邊</td></tr><tr><td>② 長怎樣</td><td>樣式 Style</td><td>顏色、字體？</td><td>背景淺灰，標題加粗放大</td></tr><tr><td>③ 何時變</td><td>響應式 Responsive</td><td>換螢幕怎麼變？</td><td>手機一排一張，字不縮小</td></tr><tr><td>③ 何時變</td><td>狀態 State</td><td>滑過、按下呢？</td><td>滑過浮起 3px，要順</td></tr><tr><td>③ 何時變</td><td>可見性 Visibility</td><td>何時顯示？</td><td>手機收起側邊欄</td></tr></tbody></table></div><figure class=\"dg demo\" data-demo=\"dims\"><figcaption>動手試：點一個維度，看畫面怎麼變</figcaption><div class=\"demo-body\"></div></figure><div class=\"cp cp-prompt cp-mine\"><div class=\"cp-head\"><span class=\"cp-kind\">AI 指令</span><span class=\"cp-own\">我的指令</span><b>下指令公式</b><button type=\"button\" class=\"cp-btn\" data-cp aria-label=\"複製：下指令公式\">複製</button></div><pre>在【什麼條件或狀態】下，讓【哪個元件／.class／#id】【怎麼變】，其他原本設定保持不變。</pre></div><div class=\"cp cp-prompt cp-mine\"><div class=\"cp-head\"><span class=\"cp-kind\">AI 指令</span><span class=\"cp-own\">我的指令</span><b>📱 響應式：手機改一排一張</b><button type=\"button\" class=\"cp-btn\" data-cp aria-label=\"複製：📱 響應式：手機改一排一張\">複製</button></div><pre>在手機螢幕上，把 .menu-list 改成單欄垂直排列，每張 .menu-card 寬度撐滿容器；桌機維持原本多欄，文字與結構保持不變。</pre></div><div class=\"cp cp-prompt cp-mine\"><div class=\"cp-head\"><span class=\"cp-kind\">AI 指令</span><span class=\"cp-own\">我的指令</span><b>👆 狀態：滑過微微浮起</b><button type=\"button\" class=\"cp-btn\" data-cp aria-label=\"複製：👆 狀態：滑過微微浮起\">複製</button></div><pre>當滑鼠移到 .btn 上時，往上浮起約 2～3px 並加柔和陰影，移入移出都要滑順；其他樣式與結構保持不變。</pre></div><div class=\"cp cp-prompt cp-mine\"><div class=\"cp-head\"><span class=\"cp-kind\">AI 指令</span><span class=\"cp-own\">我的指令</span><b>👆 狀態：按下有回饋</b><button type=\"button\" class=\"cp-btn\" data-cp aria-label=\"複製：👆 狀態：按下有回饋\">複製</button></div><pre>當 #checkout-btn 被按下時，稍微往下壓、顏色變深，放開後順順恢復；其他按鈕不變。</pre></div><div class=\"cp cp-prompt cp-mine\"><div class=\"cp-head\"><span class=\"cp-kind\">AI 指令</span><span class=\"cp-own\">我的指令</span><b>👆 狀態：售完停用</b><button type=\"button\" class=\"cp-btn\" data-cp aria-label=\"複製：👆 狀態：售完停用\">複製</button></div><pre>當餐點「已售完」時，該卡片的按鈕變灰、不能按、顯示「已售完」；未售完的餐點不變。</pre></div><div class=\"cp cp-prompt cp-mine\"><div class=\"cp-head\"><span class=\"cp-kind\">AI 指令</span><span class=\"cp-own\">我的指令</span><b>👁️ 可見性：手機收起側邊欄</b><button type=\"button\" class=\"cp-btn\" data-cp aria-label=\"複製：👁️ 可見性：手機收起側邊欄\">複製</button></div><pre>手機版把側邊欄收起來，只在桌機顯示；主內容與其他元件保持不變。</pre></div><div class=\"cp cp-prompt cp-mine\"><div class=\"cp-head\"><span class=\"cp-kind\">AI 指令</span><span class=\"cp-own\">我的指令</span><b>👁️ 可見性：有選才出現</b><button type=\"button\" class=\"cp-btn\" data-cp aria-label=\"複製：👁️ 可見性：有選才出現\">複製</button></div><pre>使用者還沒選餐點時先隱藏 #checkout-btn，有加入餐點後再顯示；其他不變。</pre></div><div class=\"cp cp-prompt cp-mine\"><div class=\"cp-head\"><span class=\"cp-kind\">AI 指令</span><span class=\"cp-own\">我的指令</span><b>救回改壞的版面</b><button type=\"button\" class=\"cp-btn\" data-cp aria-label=\"複製：救回改壞的版面\">複製</button></div><pre>請先保留原本的 HTML 結構與文字，只針對【.menu-card／#checkout-btn】做【單一調整】，其他未提到的全部不要動。</pre></div></div><div class=\"part part-use\"><h3>實際用到時</h3><div class=\"use-note\"><p class=\"use-title\">實際用到時，照著做</p><ul><li><label><input type=\"checkbox\" data-use=\"跟 AI 說間距：說清楚是「裡面的」還是「外面的」\"><span>跟 AI 說間距：說清楚是「裡面的」還是「外面的」</span></label></li><li><label><input type=\"checkbox\" data-use=\"指定顏色：直接給 HEX 色碼\"><span>指定顏色：直接給 HEX 色碼</span></label></li><li><label><input type=\"checkbox\" data-use=\"試版面：先在 DevTools 改到滿意，再把數值給 AI\"><span>試版面：先在 DevTools 改到滿意，再把數值給 AI</span></label></li></ul></div></div>"
       },
       {
        "num": "2-6",
@@ -1506,6 +1511,7 @@ window.ATLAS_DATA = {
      "kind": "prompt",
      "title": "做多人記帳：把資料需求一次講清楚",
      "text": "我要做一個多人使用的記帳功能。\n- 資料放哪裡：<雲端資料庫，例如 Firestore>\n- 每筆要記：金額、分類、時間、是哪位使用者的\n- 查看：每個人只能快速查到自己的紀錄\n- 例外：網路重送時，同一筆不能記兩次\n請先說明你打算怎麼存、怎麼查、怎麼避免重複，我確認後再寫程式。",
+     "mine": false,
      "mod": "M1",
      "unit": "1-1 軟體抽象與 AI 開發整合"
     },
@@ -1513,6 +1519,7 @@ window.ATLAS_DATA = {
      "kind": "prompt",
      "title": "開工前，請 AI 幫我把需求問完整",
      "text": "我想做：<一句話描述產品>。\n先不要寫程式。請先問我這六件事，並給建議選項：\n1. 誰會用　2. 資料屬於誰　3. 要不要跨裝置同步\n4. 誰能看、誰能改　5. 大概多少人用　6. 每月預算\n最後列出「怎樣算做完」的驗收標準。",
+     "mine": false,
      "mod": "M1",
      "unit": "1-1 軟體抽象與 AI 開發整合"
     },
@@ -1520,6 +1527,7 @@ window.ATLAS_DATA = {
      "kind": "prompt",
      "title": "第一句：做出雛形",
      "text": "建立一個記帳網頁：上方是「本月結餘」卡片，下方是交易清單，右下角「新增」按鈕點開表單。收入綠色、支出紅色，先放 4 筆示範資料。",
+     "mine": false,
      "mod": "M1",
      "unit": "1-2 用 AI 打造記帳 App"
     },
@@ -1527,6 +1535,7 @@ window.ATLAS_DATA = {
      "kind": "prompt",
      "title": "第二句：加規則",
      "text": "幫每個支出分類設預算上限，超過就把那一條變紅並顯示警告；再加一條本月總預算進度條。",
+     "mine": false,
      "mod": "M1",
      "unit": "1-2 用 AI 打造記帳 App"
     },
@@ -1534,6 +1543,7 @@ window.ATLAS_DATA = {
      "kind": "prompt",
      "title": "第三句：存進資料庫",
      "text": "把交易存進 Firestore，重新整理和換裝置都還在。先列出一筆交易要有哪些欄位、各是什麼型別，我確認後再接。",
+     "mine": false,
      "mod": "M1",
      "unit": "1-2 用 AI 打造記帳 App"
     },
@@ -1541,6 +1551,7 @@ window.ATLAS_DATA = {
      "kind": "prompt",
      "title": "第四句：用一句話記帳",
      "text": "加入快速記帳：使用者輸入「昨天午餐 180 元」，用 AI 擷取日期、分類、金額，先顯示給使用者確認，按確認才存進資料庫。",
+     "mine": false,
      "mod": "M1",
      "unit": "1-2 用 AI 打造記帳 App"
     },
@@ -1548,6 +1559,7 @@ window.ATLAS_DATA = {
      "kind": "prompt",
      "title": "回報瑕疵給 AI 的寫法",
      "text": "我測試後發現這些問題，請逐一修，修完告訴我怎麼驗收：\n1. 位置：<播放列> 操作：<按暫停> 現在：<還在播> 應該：<停止>\n2. 位置：<搜尋框> 操作：<打前兩個字> 現在：<沒結果> 應該：<出現相關影片>\n不要改其他功能。",
+     "mine": false,
      "mod": "M1",
      "unit": "1-3 用 Google AI Studio 打造影片串流平台"
     },
@@ -1555,6 +1567,7 @@ window.ATLAS_DATA = {
      "kind": "prompt",
      "title": "指定改哪一層",
      "text": "只改導覽列這個元素的背景為深灰，不要動到它外層的容器和頁面背景。改完列出你改了哪個選擇器。",
+     "mine": false,
      "mod": "M2",
      "unit": "2-2 瀏覽器眼中的網頁，是一棵樹"
     },
@@ -1562,6 +1575,7 @@ window.ATLAS_DATA = {
      "kind": "prompt",
      "title": "精準點名修改",
      "text": "把 .menu-card 全部加上 12px 圓角；只把 #checkout-btn 改成綠色。其他按鈕不要動。",
+     "mine": false,
      "mod": "M2",
      "unit": "2-4 HTML：從標籤到元件"
     },
@@ -1569,6 +1583,7 @@ window.ATLAS_DATA = {
      "kind": "prompt",
      "title": "用元件描述一個頁面",
      "text": "做一個首頁，由上到下：導覽列（固定在最上方）、主視覺（標題＋一顆行動按鈕）、3 張特色卡片、頁尾。每一塊做成獨立元件，檔名跟元件同名。",
+     "mine": false,
      "mod": "M2",
      "unit": "2-4 HTML：從標籤到元件"
     },
@@ -1576,6 +1591,7 @@ window.ATLAS_DATA = {
      "kind": "prompt",
      "title": "描述版面：排列＋外觀＋情境",
      "text": "請調整這個區塊：\n- 排列：三張卡片橫排等距，放不下就換行\n- 外觀：卡片內距 16px、圓角 12px、淡灰邊框\n- 情境：滑鼠移上去微微上浮；手機變成一欄\n- 層級：彈出視窗要蓋在導覽列上面",
+     "mine": false,
      "mod": "M2",
      "unit": "2-5 CSS：盒子、顏色與排版"
     },
@@ -1583,6 +1599,7 @@ window.ATLAS_DATA = {
      "kind": "prompt",
      "title": "下指令公式",
      "text": "在【什麼條件或狀態】下，讓【哪個元件／.class／#id】【怎麼變】，其他原本設定保持不變。",
+     "mine": true,
      "mod": "M2",
      "unit": "2-5 CSS：盒子、顏色與排版"
     },
@@ -1590,6 +1607,7 @@ window.ATLAS_DATA = {
      "kind": "prompt",
      "title": "📱 響應式：手機改一排一張",
      "text": "在手機螢幕上，把 .menu-list 改成單欄垂直排列，每張 .menu-card 寬度撐滿容器；桌機維持原本多欄，文字與結構保持不變。",
+     "mine": true,
      "mod": "M2",
      "unit": "2-5 CSS：盒子、顏色與排版"
     },
@@ -1597,6 +1615,7 @@ window.ATLAS_DATA = {
      "kind": "prompt",
      "title": "👆 狀態：滑過微微浮起",
      "text": "當滑鼠移到 .btn 上時，往上浮起約 2～3px 並加柔和陰影，移入移出都要滑順；其他樣式與結構保持不變。",
+     "mine": true,
      "mod": "M2",
      "unit": "2-5 CSS：盒子、顏色與排版"
     },
@@ -1604,6 +1623,7 @@ window.ATLAS_DATA = {
      "kind": "prompt",
      "title": "👆 狀態：按下有回饋",
      "text": "當 #checkout-btn 被按下時，稍微往下壓、顏色變深，放開後順順恢復；其他按鈕不變。",
+     "mine": true,
      "mod": "M2",
      "unit": "2-5 CSS：盒子、顏色與排版"
     },
@@ -1611,6 +1631,7 @@ window.ATLAS_DATA = {
      "kind": "prompt",
      "title": "👆 狀態：售完停用",
      "text": "當餐點「已售完」時，該卡片的按鈕變灰、不能按、顯示「已售完」；未售完的餐點不變。",
+     "mine": true,
      "mod": "M2",
      "unit": "2-5 CSS：盒子、顏色與排版"
     },
@@ -1618,6 +1639,7 @@ window.ATLAS_DATA = {
      "kind": "prompt",
      "title": "👁️ 可見性：手機收起側邊欄",
      "text": "手機版把側邊欄收起來，只在桌機顯示；主內容與其他元件保持不變。",
+     "mine": true,
      "mod": "M2",
      "unit": "2-5 CSS：盒子、顏色與排版"
     },
@@ -1625,6 +1647,7 @@ window.ATLAS_DATA = {
      "kind": "prompt",
      "title": "👁️ 可見性：有選才出現",
      "text": "使用者還沒選餐點時先隱藏 #checkout-btn，有加入餐點後再顯示；其他不變。",
+     "mine": true,
      "mod": "M2",
      "unit": "2-5 CSS：盒子、顏色與排版"
     },
@@ -1632,6 +1655,7 @@ window.ATLAS_DATA = {
      "kind": "prompt",
      "title": "救回改壞的版面",
      "text": "請先保留原本的 HTML 結構與文字，只針對【.menu-card／#checkout-btn】做【單一調整】，其他未提到的全部不要動。",
+     "mine": true,
      "mod": "M2",
      "unit": "2-5 CSS：盒子、顏色與排版"
     },
@@ -1639,6 +1663,7 @@ window.ATLAS_DATA = {
      "kind": "prompt",
      "title": "介面驗收：手機＋無障礙",
      "text": "檢查這個頁面並修正：\n1. 寬度 375、768、1280 都不能左右捲動，欄數分別為 1、2、4\n2. 所有狀態除了顏色，要再有文字或符號\n3. 只有圖示的按鈕都加 aria-label\n4. 文字與背景對比足夠，點擊區至少 44px\n列出每一項改了哪裡。",
+     "mine": false,
      "mod": "M2",
      "unit": "2-6 人人都用得了的介面"
     },
@@ -1646,6 +1671,7 @@ window.ATLAS_DATA = {
      "kind": "cmd",
      "title": "監聽器長這樣（認得就好）",
      "text": "playButton.addEventListener(\"click\", () => {\n  play();\n});",
+     "mine": false,
      "mod": "M2",
      "unit": "2-8 事件：你的每個動作，網頁都在聽"
     },
@@ -1653,6 +1679,7 @@ window.ATLAS_DATA = {
      "kind": "prompt",
      "title": "描述狀態需求",
      "text": "這個播放器要記住：播放中或暫停、第幾首、進度、音量。任何一個值改變，所有相關畫面要一起更新。請列出有哪些 state，以及哪些是用算的、不用存。",
+     "mine": false,
      "mod": "M2",
      "unit": "2-9 狀態：畫面的短期記憶"
     },
@@ -1660,6 +1687,7 @@ window.ATLAS_DATA = {
      "kind": "prompt",
      "title": "一次要齊四種狀態",
      "text": "這個列表會向後端要資料，請做齊四種畫面：\n載入中（骨架屏）、有資料、沒有資料（說明＋下一步按鈕）、出錯（訊息＋重試按鈕）。\n給我能切換這四種狀態的方式，讓我逐一驗收。",
+     "mine": false,
      "mod": "M2",
      "unit": "2-10 取資料：畫面上的內容從哪裡來"
     },
@@ -1667,6 +1695,7 @@ window.ATLAS_DATA = {
      "kind": "cmd",
      "title": "Console 三句練習",
      "text": "document.title\ndocument.querySelectorAll('.recipe-card')\n$0.textContent = '新的文字'",
+     "mine": false,
      "mod": "M2",
      "unit": "2-12 DevTools：瀏覽器的透視鏡"
     },
@@ -1674,6 +1703,7 @@ window.ATLAS_DATA = {
      "kind": "prompt",
      "title": "把紅字交給 AI",
      "text": "我按「<按鈕>」後沒反應。以下是 Console 紅字與 Network 狀態：\n<整段貼上>\n請先說明最可能的原因，再提出最小的修改；不要改不相關的檔案。",
+     "mine": false,
      "mod": "M2",
      "unit": "2-12 DevTools：瀏覽器的透視鏡"
     },
@@ -1681,6 +1711,7 @@ window.ATLAS_DATA = {
      "kind": "prompt",
      "title": "沒有紅字時，請 AI 加足跡",
      "text": "請在「收到點擊、準備送出、收到回應、更新畫面」四個位置各加一行 log。我操作一次後，把最後出現的那行貼給你。",
+     "mine": false,
      "mod": "M2",
      "unit": "2-12 DevTools：瀏覽器的透視鏡"
     },
@@ -1688,6 +1719,7 @@ window.ATLAS_DATA = {
      "kind": "prompt",
      "title": "請 AI 檢查規則放對位置",
      "text": "檢查這個專案：價格、折扣、庫存、權限的最後判斷是不是都在後端重算？列出目前只在前端檢查的地方，並提出修正。",
+     "mine": false,
      "mod": "M3",
      "unit": "3-2 前後端分工"
     },
@@ -1695,6 +1727,7 @@ window.ATLAS_DATA = {
      "kind": "cmd",
      "title": "JSON 長這樣",
      "text": "{\n  \"orderId\": 42,\n  \"status\": \"可取餐\",\n  \"toppings\": [\"珍珠\", \"椰果\"],\n  \"drink\": { \"name\": \"奶茶\", \"size\": \"大\" }\n}",
+     "mine": false,
      "mod": "M3",
      "unit": "3-4 API：系統對外的介面"
     },
@@ -1702,6 +1735,7 @@ window.ATLAS_DATA = {
      "kind": "prompt",
      "title": "請 AI 串接第三方 API",
      "text": "我要串 <服務名稱> 來做 <用途>。請先查官方文件，告訴我：\n1. 要用哪個端點、送什麼、回什麼\n2. 怎麼申請金鑰、要開哪些最小權限\n3. 費用與次數上限\n4. 失敗（401、429、5xx）時怎麼處理\n金鑰只放後端環境變數。我確認後再寫程式。",
+     "mine": false,
      "mod": "M3",
      "unit": "3-4 API：系統對外的介面"
     },
@@ -1709,6 +1743,7 @@ window.ATLAS_DATA = {
      "kind": "cmd",
      "title": "查超過 300 元的交易與店名",
      "text": "SELECT t.amount, m.name\nFROM transactions t\nJOIN merchants m ON t.merchant_id = m.id\nWHERE t.amount > 300;",
+     "mine": false,
      "mod": "M3",
      "unit": "3-6 SQL：整齊的表格"
     },
@@ -1716,6 +1751,7 @@ window.ATLAS_DATA = {
      "kind": "prompt",
      "title": "請 AI 設計資料表",
      "text": "我要存 <會員、課程、報名>。請用 SQL 設計：每張表的欄位、型別、必填、主鍵、外鍵，並說明哪些欄位要建索引、哪些動作要包成交易。先用表格給我看，不要直接建。",
+     "mine": false,
      "mod": "M3",
      "unit": "3-6 SQL：整齊的表格"
     },
@@ -1723,6 +1759,7 @@ window.ATLAS_DATA = {
      "kind": "prompt",
      "title": "做一個會看文件的問答",
      "text": "用 RAG 做公司文件問答：文件切段存進向量資料庫；提問時找最相關的 5 段給 AI。規則：只根據找到的段落回答、附出處、找不到就說不知道。請說明怎麼測試答案對不對。",
+     "mine": false,
      "mod": "M3",
      "unit": "3-8 向量資料庫：找意思相近的"
     },
@@ -1730,6 +1767,7 @@ window.ATLAS_DATA = {
      "kind": "prompt",
      "title": "幫這支 API 補上驗證",
      "text": "這支 API 請補上：格式、大小、登入、資料是否存在、數值是否合理五種檢查；不合格回清楚的 4xx 訊息。寫入前再確認一次庫存與折扣仍有效。附上每種錯誤的測試。",
+     "mine": false,
      "mod": "M3",
      "unit": "3-11 檢查與商業邏輯"
     },
@@ -1737,6 +1775,7 @@ window.ATLAS_DATA = {
      "kind": "prompt",
      "title": "請 AI 查後端日誌",
      "text": "<功能> 的結果不對，但瀏覽器 Console 沒有錯誤。請先讀後端日誌、自己重現一次，說明根因和證據，再提修正方案。先不要改程式。",
+     "mine": false,
      "mod": "M3",
      "unit": "3-12 錯誤處理與日誌"
     },
@@ -1744,6 +1783,7 @@ window.ATLAS_DATA = {
      "kind": "prompt",
      "title": "處理會很久的工作",
      "text": "這個功能會超過 30 秒。請改成：按下後立刻回「處理中」與任務編號；背景用佇列照 API 上限送出；完成用 Webhook 更新狀態；失敗最多重試 2 次並記日誌。畫面要能看進度。",
+     "mine": false,
      "mod": "M3",
      "unit": "3-13 擴展性：人變多怎麼辦"
     },
@@ -1751,6 +1791,7 @@ window.ATLAS_DATA = {
      "kind": "prompt",
      "title": "請 AI 用白話解釋技術棧",
      "text": "看這個專案，用表格列出：用了哪些工具、各屬於前端／後端／資料庫／部署、解決什麼麻煩、拿掉會怎樣。不要用術語解釋術語。",
+     "mine": false,
      "mod": "M4",
      "unit": "4-1 現代框架與工具"
     },
@@ -1758,6 +1799,7 @@ window.ATLAS_DATA = {
      "kind": "cmd",
      "title": ".env.local 範例（值都是假的）",
      "text": "NEXT_PUBLIC_FIREBASE_PROJECT_ID=my-project\nSTRIPE_SECRET_KEY=（貼測試金鑰）\nRESEND_API_KEY=（貼金鑰）",
+     "mine": false,
      "mod": "M4",
      "unit": "4-3 程式與服務怎麼串起來"
     },
@@ -1765,6 +1807,7 @@ window.ATLAS_DATA = {
      "kind": "prompt",
      "title": "改東西前，先問會動到哪裡",
      "text": "我想改：<需求>。先不要改。請列出會動到的：前端檔案、後端檔案、資料庫、雲端後台設定、環境變數，以及改完怎麼驗收。",
+     "mine": false,
      "mod": "M4",
      "unit": "4-3 程式與服務怎麼串起來"
     },
@@ -1772,6 +1815,7 @@ window.ATLAS_DATA = {
      "kind": "prompt",
      "title": "檢查 AI 推薦的技術棧",
      "text": "我的需求：<用途、幾個人用、要不要登入、資料多久要留、每月預算>。\n你建議的每一個工具，請逐項回答：對應哪個需求、沒有它會怎樣、每月大概多少、以後換掉難不難。用不到的請直接刪掉。",
+     "mine": false,
      "mod": "M4",
      "unit": "4-4 技術選型"
     },
@@ -1779,6 +1823,7 @@ window.ATLAS_DATA = {
      "kind": "prompt",
      "title": "雛形",
      "text": "做一個旅遊行程規劃網站：一趟旅行有很多天，每天有很多項目；每個項目有時間、地點、備註。可以新增、編輯、拖拉排序。左邊是天數，右邊是當天行程。",
+     "mine": false,
      "mod": "M5",
      "unit": "5-1 旅遊行程專案：多人共編＋AI 規劃"
     },
@@ -1786,6 +1831,7 @@ window.ATLAS_DATA = {
      "kind": "prompt",
      "title": "多人共編",
      "text": "接上 Firestore 儲存行程，讓受邀的人可以同時編輯、即時看到變更；使用者要先用 Google 登入。",
+     "mine": false,
      "mod": "M5",
      "unit": "5-1 旅遊行程專案：多人共編＋AI 規劃"
     },
@@ -1793,6 +1839,7 @@ window.ATLAS_DATA = {
      "kind": "prompt",
      "title": "收緊權限並說明",
      "text": "請先用白話解釋目前的 Firestore 安全規則：誰能讀、誰能寫。再改成：只有登入、而且是這趟旅行成員的人才能讀寫。最後給我 3 個測試步驟，包含用沒被邀請的帳號測。",
+     "mine": false,
      "mod": "M5",
      "unit": "5-1 旅遊行程專案：多人共編＋AI 規劃"
     },
@@ -1800,6 +1847,7 @@ window.ATLAS_DATA = {
      "kind": "prompt",
      "title": "AI 行程建議",
      "text": "加入 AI 行程建議：讀取全部天數與已排行程，針對空檔推薦景點，讓我點選加入。推薦前先排除其他天已經排過的景點。",
+     "mine": false,
      "mod": "M5",
      "unit": "5-1 旅遊行程專案：多人共編＋AI 規劃"
     },
@@ -1807,6 +1855,7 @@ window.ATLAS_DATA = {
      "kind": "prompt",
      "title": "先研究再做",
      "text": "我想做會議逐字稿工具：上傳錄音，轉成文字，整理摘要和待辦。請先研究適合的第三方 API，比較中文準確度、講者分辨、檔案大小上限、價格，給我推薦和理由。先不要寫程式。",
+     "mine": false,
      "mod": "M5",
      "unit": "5-2 會議紀錄專案：用 Claude Code 做轉錄"
     },
@@ -1814,6 +1863,7 @@ window.ATLAS_DATA = {
      "kind": "prompt",
      "title": "做最小可用版",
      "text": "用 Next.js 做最小可用版：上傳音檔 → <服務> 轉逐字稿（含講者）→ Claude 輸出摘要、決議、待辦（負責人、期限）。金鑰用 .env.local，只在後端讀取，並附 .env.example。",
+     "mine": false,
      "mod": "M5",
      "unit": "5-2 會議紀錄專案：用 Claude Code 做轉錄"
     },
@@ -1821,6 +1871,7 @@ window.ATLAS_DATA = {
      "kind": "cmd",
      "title": "在自己電腦啟動網站",
      "text": "npm run dev",
+     "mine": false,
      "mod": "M5",
      "unit": "5-2 會議紀錄專案：用 Claude Code 做轉錄"
     },
@@ -1828,6 +1879,7 @@ window.ATLAS_DATA = {
      "kind": "prompt",
      "title": "建立版本",
      "text": "在這個專案建立 Git 儲存庫，確認 .env.local 已被排除，然後建立第一個 commit。完成後告訴我存了哪些檔案。",
+     "mine": false,
      "mod": "M5",
      "unit": "5-3 會議紀錄專案：版本管理與部署"
     },
@@ -1835,6 +1887,7 @@ window.ATLAS_DATA = {
      "kind": "prompt",
      "title": "照截圖改首頁",
      "text": "照這張截圖的風格重新設計首頁：會議總數、最近紀錄、上傳入口。只改首頁，功能不要動。改完讓我看過再 commit。",
+     "mine": false,
      "mod": "M5",
      "unit": "5-3 會議紀錄專案：版本管理與部署"
     },
@@ -1842,6 +1895,7 @@ window.ATLAS_DATA = {
      "kind": "prompt",
      "title": "部署失敗時",
      "text": "線上版失敗，這是部署平台的日誌：<貼上>。請說明原因、要補什麼設定、補在哪裡，不要把金鑰值印出來。",
+     "mine": false,
      "mod": "M5",
      "unit": "5-3 會議紀錄專案：版本管理與部署"
     },
@@ -1849,6 +1903,7 @@ window.ATLAS_DATA = {
      "kind": "prompt",
      "title": "加登入",
      "text": "在目前的 Firebase 專案啟用登入，實作 Google 登入、登出、登入狀態。需要我到後台操作的步驟請逐條列出。",
+     "mine": false,
      "mod": "M5",
      "unit": "5-4 會議紀錄專案：資料庫與付費訂閱"
     },
@@ -1856,6 +1911,7 @@ window.ATLAS_DATA = {
      "kind": "prompt",
      "title": "加資料庫並隔離資料",
      "text": "建立 Firestore，設計會議紀錄、逐字稿、摘要、待辦的資料結構；每位使用者只能存取自己的資料。所有存取都走後端：驗證使用者憑證、確認資料擁有者；安全規則拒絕前端直接存取。最後用兩個帳號測試。",
+     "mine": false,
      "mod": "M5",
      "unit": "5-4 會議紀錄專案：資料庫與付費訂閱"
     },
@@ -1863,6 +1919,7 @@ window.ATLAS_DATA = {
      "kind": "prompt",
      "title": "加訂閱",
      "text": "用 <金流服務> 建立 Pro 方案（月繳、年繳），付款頁用對方提供的頁面。付款成功、續約、失敗、取消都用 Webhook 更新會員權限，並加上自助管理入口。先用測試環境。",
+     "mine": false,
      "mod": "M5",
      "unit": "5-4 會議紀錄專案：資料庫與付費訂閱"
     },
@@ -1870,6 +1927,7 @@ window.ATLAS_DATA = {
      "kind": "cmd",
      "title": "每天最常用的 Git 指令",
      "text": "git status\ngit diff\ngit add .\ngit commit -m \"加上忘記密碼連結\"\ngit push",
+     "mine": false,
      "mod": "M6",
      "unit": "6-1 版本控制與 Git／GitHub"
     },
@@ -1877,6 +1935,7 @@ window.ATLAS_DATA = {
      "kind": "cmd",
      "title": "開分支、切換、合併",
      "text": "git switch -c feat/early-bird\ngit switch main\ngit merge feat/early-bird\ngit log --oneline",
+     "mine": false,
      "mod": "M6",
      "unit": "6-1 版本控制與 Git／GitHub"
     },
@@ -1884,6 +1943,7 @@ window.ATLAS_DATA = {
      "kind": "cmd",
      "title": "兩個 AI 同時工作：各開一個資料夾",
      "text": "git worktree add ../my-app-checkout -b feat/checkout\ngit worktree list\ngit branch",
+     "mine": false,
      "mod": "M6",
      "unit": "6-1 版本控制與 Git／GitHub"
     },
@@ -1891,6 +1951,7 @@ window.ATLAS_DATA = {
      "kind": "prompt",
      "title": "動手前先存、做完給我看",
      "text": "開始前先確認目前版本可以跑並 commit。只做：<需求>。完成後用清單告訴我改了哪些檔案、每個檔案為什麼改；有超出需求的改動請先還原。等我說好再 commit。",
+     "mine": false,
      "mod": "M6",
      "unit": "6-1 版本控制與 Git／GitHub"
     },
@@ -1898,6 +1959,7 @@ window.ATLAS_DATA = {
      "kind": "prompt",
      "title": "開分支並開 PR",
      "text": "在新分支 <feat/名稱> 完成 <需求>，推上 GitHub 並開 PR。PR 說明要寫：做了什麼、怎麼測、可能影響哪裡。不要合併，等我看過預覽網址。",
+     "mine": false,
      "mod": "M6",
      "unit": "6-1 版本控制與 Git／GitHub"
     },
@@ -1905,6 +1967,7 @@ window.ATLAS_DATA = {
      "kind": "prompt",
      "title": "衝突請 AI 解釋",
      "text": "合併出現衝突。請用白話說明兩邊各想改什麼、留哪一邊會有什麼結果，列選項給我選，不要自己決定。",
+     "mine": false,
      "mod": "M6",
      "unit": "6-1 版本控制與 Git／GitHub"
     },
@@ -1912,6 +1975,7 @@ window.ATLAS_DATA = {
      "kind": "prompt",
      "title": "檢查環境有沒有分開",
      "text": "列出開發、預覽、正式三個環境各自的：資料庫、金流金鑰、登入設定、網址。標出共用或漏填的項目。不要顯示金鑰內容。",
+     "mine": false,
      "mod": "M6",
      "unit": "6-2 雲端部署與環境隔離"
     },
@@ -1919,6 +1983,7 @@ window.ATLAS_DATA = {
      "kind": "prompt",
      "title": "先定權限，再加登入",
      "text": "先不要寫程式。請依「這個人跟這筆資料的關係」（擁有者、受邀編輯、只有連結、陌生人）× （看、改、刪、分享）列出權限表，寫進 permissions.md，空格問我。我確認後再加 Google 登入，並照這份檢查每次讀寫。",
+     "mine": false,
      "mod": "M6",
      "unit": "6-3 登入與第三方登入"
     },
@@ -1926,6 +1991,7 @@ window.ATLAS_DATA = {
      "kind": "prompt",
      "title": "金流驗收清單",
      "text": "請列出金流的測試情境並逐一測：付款成功、付款失敗、通知沒來（補查）、同一通知來兩次、金額被改、取消續訂、退款。每項寫預期結果與實際結果。全部在測試環境做。",
+     "mine": false,
      "mod": "M6",
      "unit": "6-4 金流串接與客戶自主管理"
     },
@@ -1933,6 +1999,7 @@ window.ATLAS_DATA = {
      "kind": "prompt",
      "title": "把需求變成測試案例",
      "text": "把這段需求拆成可核對的預期行為，列成測試案例表：情況、操作、預期結果。包含邊界（0、上限、過期、大小寫、重複送出）。先給我確認預期，再寫自動化測試。",
+     "mine": false,
      "mod": "M6",
      "unit": "6-5 測試與上線前檢查"
     },
@@ -1940,6 +2007,7 @@ window.ATLAS_DATA = {
      "kind": "prompt",
      "title": "上線後的監控設定",
      "text": "替這個產品設計監控：錯誤追蹤抓哪些、存活監控多久查一次與幾次失敗才通知、要設哪 5 個分析事件、什麼情況才叫醒我。用表格說明理由。",
+     "mine": false,
      "mod": "M6",
      "unit": "6-6 監控、分析與維運"
     },
@@ -1947,6 +2015,7 @@ window.ATLAS_DATA = {
      "kind": "prompt",
      "title": "找機密外洩",
      "text": "檢查整個專案與 Git 歷史：有沒有金鑰、連線字串、密碼出現在前端、NEXT_PUBLIC_ 變數、日誌或錯誤回應？只列檔名與行號，不要顯示值。再列出哪些要撤銷換新、去哪個後台換。",
+     "mine": false,
      "mod": "M7",
      "unit": "7-2 機密外洩與竊聽"
     },
@@ -1954,6 +2023,7 @@ window.ATLAS_DATA = {
      "kind": "cmd",
      "title": ".gitignore 至少要有",
      "text": ".env\n.env.local\n.env*.local",
+     "mine": false,
      "mod": "M7",
      "unit": "7-2 機密外洩與竊聽"
     },
@@ -1961,6 +2031,7 @@ window.ATLAS_DATA = {
      "kind": "prompt",
      "title": "越權檢查",
      "text": "列出所有 API，逐一回答：有沒有確認登入、有沒有確認這筆資料屬於這個人、陌生人改編號能不能拿到。用兩個帳號實測並給我結果表。沒有檢查的補成「預設拒絕」。",
+     "mine": false,
      "mod": "M7",
      "unit": "7-3 帳號冒用與越權"
     },
@@ -1968,6 +2039,7 @@ window.ATLAS_DATA = {
      "kind": "cmd",
      "title": "Claude Code 的安全審查指令",
      "text": "/security-review",
+     "mine": false,
      "mod": "M7",
      "unit": "7-4 竄改與注入"
     },
@@ -1975,6 +2047,7 @@ window.ATLAS_DATA = {
      "kind": "prompt",
      "title": "輸入與輸出檢查",
      "text": "檢查所有外來內容：表單、網址參數、上傳檔、第三方回應、AI 回覆。列表說明各在哪裡驗證、用到時怎麼處理（參數化、跳脫、允許清單）。缺的補上並附測試，包含一個藏有指令的測試文件。",
+     "mine": false,
      "mod": "M7",
      "unit": "7-4 竄改與注入"
     },
@@ -1982,6 +2055,7 @@ window.ATLAS_DATA = {
      "kind": "prompt",
      "title": "定使用界線",
      "text": "列出所有會花錢或會寄信的功能，做一張使用界線表：按帳號或 IP、每分鐘與每月幾次、產品每日總上限、超過時的訊息。我確認後做成一個共用檢查，所有功能在呼叫前套用，並加測試抓出漏套的功能。",
+     "mine": false,
      "mod": "M7",
      "unit": "7-5 濫用與刷量"
     },
@@ -1989,6 +2063,7 @@ window.ATLAS_DATA = {
      "kind": "prompt",
      "title": "事故處理助手",
      "text": "發生：<事件>。請照五步帶我處理：確認範圍、停止損失、修正原因、恢復並驗證、確認影響並復盤。每一步給我要查的日誌、要按的地方、怎樣算完成。會影響使用者的操作先問我。",
+     "mine": false,
      "mod": "M7",
      "unit": "7-6 異常如何被發現與處理"
     },
@@ -1996,6 +2071,7 @@ window.ATLAS_DATA = {
      "kind": "prompt",
      "title": "寫一條復盤檢查項目",
      "text": "根據這次原因 <原因>，寫一條上線檢查項目：規則、測試方法、預期結果。例如「批次匯出只給管理者；用一般帳號再按一次，要被拒絕」。",
+     "mine": false,
      "mod": "M7",
      "unit": "7-6 異常如何被發現與處理"
     }
@@ -9153,6 +9229,11 @@ window.ATLAS_DATA = {
  ],
  "changes": [
   {
+   "v": "v2.22",
+   "date": "2026-11-30",
+   "text": "指令庫：自己延伸的指令加黃色「我的指令」標示與篩選（「我問過的問題」、我的筆記裡的自動算，或標題寫「我的｜」）；模組頁同步標示"
+  },
+  {
    "v": "v2.21",
    "date": "2026-11-30",
    "text": "單字卡：同一張卡不再重複解釋、行距縮小；290 張加「應用情境」（三種產業）或「寫法」（程式、公式），原稿 單字應用.md，後台可編輯"
@@ -11874,10 +11955,10 @@ window.ATLAS_DATA = {
       body = (c.notes || []).length ? '<div class="ln-filter"><input type="search" data-lnsearch placeholder="找筆記，例如：API、2-5" aria-label="找筆記"></div><div class="dg-ctrl"><button type="button" data-notes="open">全部展開</button><button type="button" data-notes="close">全部收起</button></div><div class="ln-allnotes">' + noteList(c.notes) + '</div><p class="empty" data-lnempty hidden>找不到符合的筆記。</p>' : '<p class="empty">還沒有自己的筆記。在 AT 後台按「學習筆記」就可以新增。</p>';
     } else if (cur.id === 'prompts') {
       body = '<div class="ln-filter"><input type="search" data-lnsearch placeholder="找指令，例如：登入、金流、Git" aria-label="找指令"><div class="ln-kinds" role="group" aria-label="指令種類">' +
-        [['', '全部'], ['prompt', 'AI 指令'], ['cmd', '程式指令']].map(function (k, i) { return '<button type="button" data-lnkind="' + k[0] + '" aria-pressed="' + (!i) + '">' + k[1] + '</button>'; }).join('') + '</div></div>' +
-        '<p class="ln-hint">AI 指令貼給 Claude 或 ChatGPT，把 &lt;…&gt; 換成自己的內容。程式指令多半由 AI 執行，看得懂就好。</p>' +
+        [['', '全部 ' + c.prompts.length], ['mine', '我的指令 ' + c.prompts.filter(function (p) { return p.mine; }).length], ['prompt', 'AI 指令'], ['cmd', '程式指令']].map(function (k, i) { return '<button type="button" data-lnkind="' + k[0] + '" aria-pressed="' + (!i) + '">' + k[1] + '</button>'; }).join('') + '</div></div>' +
+        '<p class="ln-hint">AI 指令貼給 Claude 或 ChatGPT，把 &lt;…&gt; 換成自己的內容。程式指令多半由 AI 執行，看得懂就好。<span class="cp-own">我的指令</span>＝我自己延伸的，其他是課程整理。</p>' +
         c.prompts.map(function (p) {
-          return '<div class="cp cp-' + p.kind + '" data-lnitem data-kind="' + p.kind + '"><div class="cp-head"><span class="cp-kind">' + (p.kind === 'prompt' ? 'AI 指令' : '程式指令') + '</span><b>' + esc(p.title) + '</b><a class="cp-from" href="' + base + esc(p.mod) + '">' + esc(p.mod) + '｜' + esc(p.unit) + '</a><button type="button" class="cp-btn" data-cp aria-label="複製：' + esc(p.title) + '">複製</button></div><pre>' + esc(p.text) + '</pre></div>';
+          return '<div class="cp cp-' + p.kind + (p.mine ? ' cp-mine' : '') + '" data-lnitem data-kind="' + p.kind + (p.mine ? ' mine' : '') + '"><div class="cp-head"><span class="cp-kind">' + (p.kind === 'prompt' ? 'AI 指令' : '程式指令') + '</span>' + (p.mine ? '<span class="cp-own">我的指令</span>' : '') + '<b>' + esc(p.title) + '</b><a class="cp-from" href="' + base + esc(p.mod) + '">' + esc(p.mod) + '｜' + esc(p.unit) + '</a><button type="button" class="cp-btn" data-cp aria-label="複製：' + esc(p.title) + '">複製</button></div><pre>' + esc(p.text) + '</pre></div>';
         }).join('') + '<p class="empty" data-lnempty hidden>找不到符合的指令。</p>';
     } else if (cur.id === 'cards') {
       body = cardsPage(c);
@@ -11921,7 +12002,7 @@ window.ATLAS_DATA = {
     var inp = root.querySelector('[data-lnsearch]'), kb = root.querySelector('[data-lnkind][aria-pressed="true"]');
     var words = inp.value.trim().toLowerCase().split(/\s+/).filter(Boolean), kind = kb ? kb.dataset.lnkind : '', shown = 0;
     root.querySelectorAll('[data-lnitem]').forEach(function (n) {
-      var t = n.textContent.toLowerCase(), ok = (!kind || n.dataset.kind === kind) && words.every(function (w) { return t.indexOf(w) >= 0; });
+      var t = n.textContent.toLowerCase(), ok = (!kind || (n.dataset.kind || '').split(' ').indexOf(kind) >= 0) && words.every(function (w) { return t.indexOf(w) >= 0; });
       n.hidden = !ok; if (ok) shown++;
     });
     var em = root.querySelector('[data-lnempty]'); if (em) em.hidden = shown > 0;
