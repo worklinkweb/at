@@ -2,8 +2,8 @@
 <html lang="zh-Hant-TW">
 <head>
 <meta name="robots" content="noindex,nofollow">
-<meta name="at-version" content="v2.22">
-<meta name="at-build" content="d7d2a2095848eb85">
+<meta name="at-version" content="v2.23">
+<meta name="at-build" content="e2bd8daee70c789a">
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -973,6 +973,25 @@ body.is-learn {
 .cp.cp-mine { border: 2px solid #e0a800; } .cp.cp-mine .cp-head { background: #fff4cf; }
 .ln-kinds button[data-lnkind="mine"] { border-color: #e0a800; background: #fff4cf; } .ln-kinds button[data-lnkind="mine"][aria-pressed="true"] { background: #ffd766; color: #4d3a00; font-weight: 700; }
 
+/* v2.23 首頁指令列：三排，依類別上色（想清楚＝金、把關＝藍、留下來＝綠） */
+.cmd-bars { --c-think: #a8792a; --c-guard: #1f5fa8; --c-keep: #2e7d4f; }
+.cmd-bars .quick-bar { grid-template-columns: 5em repeat(4, minmax(0, 1fr)); }
+.cmd-bars .quick-label { font-size: 14px; }
+.cmd-think .quick-label { color: var(--c-think); }
+.cmd-guard .quick-label { color: var(--c-guard); }
+.cmd-keep .quick-label { color: var(--c-keep); }
+.cmd-think .quick-btn { border-left: 5px solid var(--c-think); }
+.cmd-guard .quick-btn { border-left: 5px solid var(--c-guard); }
+.cmd-keep .quick-btn { border-left: 5px solid var(--c-keep); }
+.cmd-think .quick-text strong { color: var(--c-think); }
+.cmd-guard .quick-text strong { color: var(--c-guard); }
+.cmd-keep .quick-text strong { color: var(--c-keep); }
+.cmd-note { margin: 6px 0 0; font-size: 12px; color: var(--muted); }
+@media (max-width: 820px) {
+  .cmd-bars .quick-bar { grid-template-columns: 1fr; }
+  .cmd-bars .quick-label { display: block; margin-top: 4px; }
+}
+
 </style>
 </head>
 <body>
@@ -999,7 +1018,7 @@ body.is-learn {
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <script>
 window.ATLAS_DATA = {
- "version": "v2.22",
+ "version": "v2.23",
  "courses": [
   {
    "id": "C-01",
@@ -9229,6 +9248,11 @@ window.ATLAS_DATA = {
  ],
  "changes": [
   {
+   "v": "v2.23",
+   "date": "2026-12-04",
+   "text": "首頁最上方改成「指令列」三排，依 Lynn 指令總表分類上色：想清楚（WC 學習情報、WC 智慧羅盤、WR 智慧之境、PK 使命校準）、把關（XR 交叉審查、XP 失敗預演、XV 修正複驗）、留下來（wat 寫成草稿、用編號修改、加實戰紀錄、WT 實測驗證）；取代原本「AT 編輯」「跨模型」兩排（XE 移到說明頁）"
+  },
+  {
    "v": "v2.22",
    "date": "2026-11-30",
    "text": "指令庫：自己延伸的指令加黃色「我的指令」標示與篩選（「我問過的問題」、我的筆記裡的自動算，或標題寫「我的｜」）；模組頁同步標示"
@@ -9418,51 +9442,90 @@ window.ATLAS_DATA = {
  ],
  "built": "2026-12-04",
  "preview": false,
- "editPrompts": [
+ "cmdRows": [
   {
-   "label": "wat 寫成草稿",
-   "hint": "在 Claude、ChatGPT、Codex 原對話打 wat，草稿進後台",
-   "text": "wat"
+   "label": "想清楚",
+   "cls": "think",
+   "items": [
+    {
+     "code": "WC",
+     "label": "WC 學習情報",
+     "hint": "看到 IG、YouTube、課程分享的工具",
+     "text": "WC 學習情報\n來源：（IG／YouTube／課程名稱＋老師）\n連結或內容：（貼網址、字幕、截圖或筆記）\n想解決的事：（可不填）"
+    },
+    {
+     "code": "WC",
+     "label": "WC 智慧羅盤",
+     "hint": "這件事值得我投入嗎？",
+     "text": "WC "
+    },
+    {
+     "code": "WR",
+     "label": "WR 智慧之境",
+     "hint": "幫我想清楚，AI 挑 1 個角度",
+     "text": "WR "
+    },
+    {
+     "code": "PK",
+     "label": "PK 使命校準",
+     "hint": "每月一次：累積能力還是忙碌",
+     "text": "PK 請幫我做這個月的使命校準。"
+    }
+   ]
   },
   {
-   "label": "用編號修改",
-   "hint": "改好存草稿，在後台上傳",
-   "text": "N-001 的「學到什麼」第 2 點改成：……（改好存成草稿，我在後台上傳）"
+   "label": "把關",
+   "cls": "guard",
+   "items": [
+    {
+     "code": "XR",
+     "label": "XR 交叉審查",
+     "hint": "請另一個 AI 只找問題",
+     "text": "XR "
+    },
+    {
+     "code": "XP",
+     "label": "XP 失敗預演",
+     "hint": "送審、上線前，列 5 個失敗原因",
+     "text": "XP "
+    },
+    {
+     "code": "XV",
+     "label": "XV 修正複驗",
+     "hint": "改完後，核對上次問題",
+     "text": "XV 上次列的問題改好了嗎？"
+    }
+   ]
   },
   {
-   "label": "加實戰紀錄",
-   "hint": "同一方法又用了一次",
-   "text": "AI-001 加一筆實戰紀錄：日期、專案、實際做法、成果、新學到。"
-  }
- ],
- "xPrompts": [
-  {
-   "code": "XR",
-   "label": "XR 交叉審查",
-   "hint": "在 Claude 打：請 Codex 審查",
-   "text": "請 Codex 審查這份文件：<檔案位置>",
-   "en": "Please ask Codex to review this document: <file path>"
-  },
-  {
-   "code": "XP",
-   "label": "XP 風險預演",
-   "hint": "在 Claude 打：請 Codex 做風險預演（送審或上線前）",
-   "text": "請 Codex 審查這份文件：<檔案位置>\n審查角度加一項：風險預演。假設這份文件已經被退件或失敗，列出最可能的 5 個原因，依嚴重度排序。",
-   "en": "Please ask Codex to review this document: <file path>\nAdd one review angle: pre-mortem. Assume this document has already been rejected or has failed. List the 5 most likely reasons, ranked by severity."
-  },
-  {
-   "code": "XE",
-   "label": "XE 交給 Claude 執行",
-   "hint": "在 Codex 打：交給 Claude 執行",
-   "text": "請交給 Claude 執行（claude-executor）。先寫任務單給我確認，再呼叫 Claude。\n1. 目標：<要完成的事>\n2. 範圍：只能改 <資料夾或檔案>，不能改 <排除項目>。\n3. 成品：<要交出的檔案或畫面>\n4. 驗收標準：<怎樣算完成>\n5. 停止條件：遇到發布、刪除、付款或範圍外的檔案，先停下來問我。\nClaude 做完後，請讀實際檔案逐項判斷「通過／不通過／無法驗證」，不要只看 Claude 的回報。\nClaude 執行失敗、沒有回報或額度不足時，一律算「無法驗證」，不可當作通過。\n修正後最多複驗 2 輪，還沒通過就停下來，列出剩下的問題給我決定。",
-   "en": "Hand this to Claude (claude-executor). Write a task sheet for my approval first, then call Claude.\n1. Goal: <what to finish>\n2. Scope: change only <folders or files>. Do not change <excluded items>.\n3. Deliverable: <files or screens>\n4. Acceptance criteria: <what counts as done>\n5. Stop rule: if it involves publishing, deleting, payment, or files outside the scope, stop and ask me first.\nAfter Claude finishes, read the actual files and mark each item \"pass / fail / cannot verify\". Do not rely only on Claude's report.\nIf Claude fails, does not report, or runs out of quota, mark it \"cannot verify\", never \"pass\".\nAfter fixes, re-check at most 2 rounds. If it still fails, stop and list the remaining issues for me to decide."
-  },
-  {
-   "code": "XV",
-   "label": "XV 唯讀複驗",
-   "hint": "在任何 AI 打：核對上次問題改好沒",
-   "text": "XV 上次列的 3 個問題改好了嗎？",
-   "en": "XV Have the 3 issues from the last review been fixed?"
+   "label": "留下來",
+   "cls": "keep",
+   "items": [
+    {
+     "code": "wat",
+     "label": "wat 寫成草稿",
+     "hint": "原對話打 wat，草稿進後台",
+     "text": "wat"
+    },
+    {
+     "code": "AT",
+     "label": "用編號修改",
+     "hint": "改好存草稿，在後台上傳",
+     "text": "N-001 的「學到什麼」第 2 點改成：……（改好存成草稿，我在後台上傳）"
+    },
+    {
+     "code": "AT",
+     "label": "加實戰紀錄",
+     "hint": "同一方法又用了一次",
+     "text": "AI-001 加一筆實戰紀錄：日期、專案、實際做法、成果、新學到。"
+    },
+    {
+     "code": "WT",
+     "label": "WT 實測驗證",
+     "hint": "你打才做，只測不改",
+     "text": "WT "
+    }
+   ]
   }
  ],
  "entries": [
@@ -11198,16 +11261,15 @@ window.ATLAS_DATA = {
       '<p>常見順序：做完 → <code>XR</code>（送審前用 <code>XP</code>）→ 修正 → <code>XV</code>。縮寫後面接檔案或任務，例如 <code>XP 申請表.docx</code>。</p>' +
       '<p>AI 會在適合時，於回答最後提示可以打哪個縮寫；你打了才會執行（避免浪費額度）。ChatGPT、Claude Chat 要先貼總說明短版才認得縮寫。' + (DATA.preview ? '首頁「跨模型」按鈕可一鍵複製完整指令。' : '') + '</p>';
   }
-  // 跨模型快捷（xPrompts）由 build 從小卡提示詞「XR｜…」自動產生
-  function quickRow(list, label, attr, cls) {
-    if (!list.length) return '';
-    return '<div class="quick-bar' + (cls ? ' ' + cls : '') + '"><span class="quick-label">' + label + '</span>' + list.map(function (p, i) {
-      return '<button type="button" class="quick-btn' + (p.code ? xFamCls(p.code) : '') + '" ' + attr + '="' + i + '" aria-label="複製提示詞：' + esc(p.label) + '，' + esc(p.hint) + '" title="點一下複製"><span class="quick-text"><strong>' + esc(p.label) + '</strong><small>' + esc(p.hint) + '</small></span>' + ICON.copy + '</button>';
-    }).join('') + '</div>';
-  }
+  // 首頁指令列（v2.23）：DATA.cmdRows 由 build 產生，三排：想清楚、把關、留下來
   function quickBar() {
-    return quickRow(DATA.editPrompts || [], 'AT 編輯', 'data-equick', 'edit') +
-      quickRow(DATA.xPrompts || [], '跨模型', 'data-xquick', 'x');
+    var rows = DATA.cmdRows || [];
+    if (!rows.length) return '';
+    return '<div class="cmd-bars">' + rows.map(function (r, ri) {
+      return '<div class="quick-bar cmd-' + r.cls + '"><span class="quick-label">' + esc(r.label) + '</span>' + r.items.map(function (p, i) {
+        return '<button type="button" class="quick-btn" data-cquick="' + ri + '-' + i + '" aria-label="複製指令：' + esc(p.label) + '，' + esc(p.hint) + '" title="點一下複製"><span class="quick-text"><strong>' + esc(p.label) + '</strong><small>' + esc(p.hint) + '</small></span>' + ICON.copy + '</button>';
+      }).join('') + '</div>';
+    }).join('') + '<p class="cmd-note">點一下複製，貼到 Claude、ChatGPT 或 Codex，後面接你的事情或檔案。</p></div>';
   }
 
   // ---------- 頁面 ----------
@@ -12213,10 +12275,8 @@ window.ATLAS_DATA = {
     }
   });
   app.addEventListener('click', function (ev) {
-    var q = ev.target.closest('[data-equick]');
-    if (q) copyText(DATA.editPrompts[+q.dataset.equick].text);
-    var x = ev.target.closest('[data-xquick]');
-    if (x) copyText(DATA.xPrompts[+x.dataset.xquick].text);
+    var q = ev.target.closest('[data-cquick]');
+    if (q) { var k = q.dataset.cquick.split('-'); copyText(DATA.cmdRows[+k[0]].items[+k[1]].text); }
   });
   app.addEventListener('submit', function (ev) {
     var f = ev.target.closest('form.search');
