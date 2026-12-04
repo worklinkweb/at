@@ -2,8 +2,8 @@
 <html lang="zh-Hant-TW">
 <head>
 <meta name="robots" content="noindex,nofollow">
-<meta name="at-version" content="v2.24">
-<meta name="at-build" content="29aea017232297bf">
+<meta name="at-version" content="v2.25">
+<meta name="at-build" content="daea21e1e9448b14">
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -580,6 +580,10 @@ code { font-family: ui-monospace, Menlo, monospace; background: var(--red-soft);
 .lead-acts { margin: 6px 0 4px; }
 
 /* 小卡最下方的原編號（AI-001） */
+.bc-example { display: flex; align-items: center; gap: 6px; margin: 8px 4px 0; font: 600 14px/1.4 var(--sans); color: var(--gold); }
+.bc-example svg { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.bc-example a { color: inherit; text-decoration: underline; text-underline-offset: 3px; position: relative; z-index: 2; overflow-wrap: anywhere; }
+.bcard.cream .bc-example { color: var(--navy); }
 .bc-orig { margin: 6px 4px 0; text-align: right; font: 600 12px/1.2 var(--sans); letter-spacing: .04em; color: var(--gold); opacity: .85; }
 .bcard.cream .bc-orig { color: var(--navy); }
 
@@ -1018,7 +1022,7 @@ body.is-learn {
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <script>
 window.ATLAS_DATA = {
- "version": "v2.24",
+ "version": "v2.25",
  "courses": [
   {
    "id": "C-01",
@@ -9248,6 +9252,11 @@ window.ATLAS_DATA = {
  ],
  "changes": [
   {
+   "v": "v2.25",
+   "date": "2026-12-04",
+   "text": "小卡可加「實戰範例」公開連結：原稿指令卡寫「實戰範例: [名稱](https://...)」，完整小卡在卡底「來源」下方顯示，AI 閱讀版也列出"
+  },
+  {
    "v": "v2.24",
    "date": "2026-12-04",
    "text": "筆記來源可寫「公開：文字」，沒有網址也會在網站顯示（例如課程名稱）；首頁指令列拿掉「用編號修改」「加實戰紀錄」，留下來一排只剩 wat 寫成草稿、WT 實測驗證"
@@ -9589,6 +9598,7 @@ window.ATLAS_DATA = {
        "en": "XV Have the 3 issues from the last review been fixed?"
       }
      ],
+     "example": "",
      "preparedBy": "Claude",
      "promptOutline": false,
      "domain": "工作職場",
@@ -9698,6 +9708,7 @@ window.ATLAS_DATA = {
        "en": "I want to plan a loading tips feature for an App.\n\nPlease first ask me about:\n1. The product type and primary users.\n2. The primary language and tone.\n3. The situations that require waiting.\n4. The estimated waiting time for each situation.\n\nAfter confirmation, please help me:\n1. Create brief, non-preachy bilingual loading tips.\n2. Build import-ready JSON.\n3. Include id, category, durationHint, en, and zh.\n4. Suggest frontend rules for random selection, no repeats, and rotation.\n\nPlease provide the tips list first, then the JSON."
       }
      ],
+     "example": "",
      "preparedBy": "Gemini",
      "promptOutline": false,
      "domain": "工作職場",
@@ -9998,6 +10009,7 @@ window.ATLAS_DATA = {
        "text": "1. 開始前，先問我你需要知道的事情。\n   先讀已有資訊，只問會影響結果的問題。\n\n2. 用選擇題的方式呈現，讓我點選決定。\n   一次問一題，列出差異、建議選項和理由。\n\n3. 對話太長時，請提醒我。\n   給我一段開新對話時可直接複製貼上的指令。\n   列出目標、已確認的決定和目前進度。\n   補上待辦、限制和下一步。\n\nEnglish\n\n1. Before you start, ask me what you need to know.\n   Use the information already available.\n   Ask only questions that affect the result.\n\n2. Give me multiple-choice options so I can decide.\n   Ask one question at a time.\n   Explain the differences and recommend an option.\n   Give a reason for your recommendation.\n   Use clickable options if supported.\n   Otherwise, label them A, B, and C.\n\n3. Tell me when the conversation gets too long.\n   Give me a prompt I can paste into a new chat.\n   Include the goal, confirmed decisions, and progress.\n   Add open tasks, constraints, and the next step."
       }
      ],
+     "example": "",
      "preparedBy": "ChatGPT",
      "promptOutline": false,
      "domain": "工作職場",
@@ -10084,6 +10096,7 @@ window.ATLAS_DATA = {
        "en": "The attached design is final. Build the web page to match it: same layout, colors, and text.\nRequired features: <e.g., RSVP, meal choice, admin summary>\nStore data in: <e.g., Google Sheets>\nTell me first if a feature can't be built. Do not replace it with a fake screen.\nWhen done, give me the URL and explain how to test each feature."
       }
      ],
+     "example": "",
      "preparedBy": "ChatGPT",
      "promptOutline": false,
      "domain": "工作職場",
@@ -10142,6 +10155,7 @@ window.ATLAS_DATA = {
        "en": "Check the current build on three levels. Mark each item ✅ or ❌:\n1. Looks right: the screens match the design.\n2. Works: every button actually does something.\n3. Saves: data stays after refresh and shows on another phone.\nFix every ❌ item. Mark anything you did not actually test as \"untested\"."
       }
      ],
+     "example": "",
      "preparedBy": "ChatGPT",
      "promptOutline": false,
      "domain": "工作職場",
@@ -10259,6 +10273,7 @@ window.ATLAS_DATA = {
        "en": "Turn the edited video into an SRT file in the same format as <reference subtitle file> (one line, no punctuation, about 2 seconds per cue).\nConvert to Taiwan Traditional Chinese, then proofread the full text for homophone errors.\nDo not guess color codes, numbers, or unclear phrases; list them for me to check."
       }
      ],
+     "example": "",
      "preparedBy": "Claude",
      "promptOutline": false,
      "domain": "工作職場",
@@ -10468,6 +10483,7 @@ window.ATLAS_DATA = {
        "text": "XC"
       }
      ],
+     "example": "",
      "preparedBy": "Claude",
      "promptOutline": false,
      "domain": "工作職場",
@@ -10582,6 +10598,7 @@ window.ATLAS_DATA = {
        "en": "Summarize our conversation so far into a one-page project handoff, so an AI that has not seen it can continue the work.\nStart with one sentence on the project goal, then three parts:\n1. Decided: the direction and limits I have confirmed, and the results already done with evidence.\n2. To verify: features not yet confirmed or only planned, and the latest files or URLs the next AI should check.\n3. Next step: the one thing the next AI should do first, and what counts as done.\nUse only this conversation. If files, URLs, or proof of progress are missing, mark them \"to be added\"."
       }
      ],
+     "example": "",
      "preparedBy": "Codex",
      "promptOutline": true,
      "domain": "工作職場",
@@ -10684,6 +10701,7 @@ window.ATLAS_DATA = {
        "en": "Please help me build a learning website. Do not write code yet. First write a one-page spec and wait for my approval.\n1. Purpose: who is it for, what problem does it solve, and what do they love most? <user and interests>\n2. World rules: build a story world from their interests, and make the subject knowledge the rules of that world.\n3. Roles: each character does one learning job only, not decoration.\n4. Mastery: define read, done, needs work, and improved. Reading does not replace answering questions.\n5. Sources: keep the figures from textbooks and question banks, and label sources. Mark content the AI wrote or solved itself.\n6. Tools: list the skill or tool for each feature, and whether an external API is really needed.\n7. Test and revise: build one unit first, let the user try it, then add or cut features based on feedback."
       }
      ],
+     "example": "",
      "preparedBy": "Claude",
      "promptOutline": true,
      "domain": "家庭生活",
@@ -10724,6 +10742,7 @@ window.ATLAS_DATA = {
        "en": "Please help me make an interactive map. Do not write code yet. First confirm:\n1. Goal: who is the user, and what should they understand after using it? <audience and goal>\n2. Content: which places, routes, or areas to show? <content>\n3. Data: is it modern or historical geography? What are the sources for historical place names, borders, and routes?\n4. Tools: evaluate d3-geo and Natural Earth first. If the data rarely changes, put it in the website and do not use an API.\n5. Trial: build one place or one route for me to try, then expand after I confirm.\n6. Report: list what is built, what is tested, what is not yet verified, and all data sources."
       }
      ],
+     "example": "",
      "preparedBy": "Claude",
      "promptOutline": true,
      "domain": "家庭生活",
@@ -10803,6 +10822,7 @@ window.ATLAS_DATA = {
        "en": "Do not build this feature yet. Help me decide which approach to use: <feature>\nAnswer in this order:\n1. Skill: is there a mature AI Skill from a trusted source?\n2. Library: is there a mature code library?\n3. Public data: is there an official or public dataset? What is its license?\n4. Static files: how often does the data change? Can it go directly into the website?\n5. API: is it really needed? What about cost, keys, permissions, quotas, and what happens when it fails?\nEnd with one recommendation, explain why you did not choose the others, and list items still to verify."
       }
      ],
+     "example": "",
      "preparedBy": "Claude",
      "promptOutline": true,
      "domain": "家庭生活",
@@ -10996,6 +11016,7 @@ window.ATLAS_DATA = {
        "en": "Based on Codex's code review just now, fix the confirmed issues, then test the features again."
       }
      ],
+     "example": "",
      "preparedBy": "Claude",
      "promptOutline": false,
      "domain": "工作職場",
@@ -11044,6 +11065,7 @@ window.ATLAS_DATA = {
        "en": "Read-only re-check. Do not change any files, and do not call Claude.\nLast issue: <issue>. Now changed to: <fix>.\nCheck only this change, and whether it affects <related screens>. Report pass or fail."
       }
      ],
+     "example": "",
      "preparedBy": "Claude",
      "promptOutline": true,
      "domain": "工作職場",
@@ -11553,7 +11575,8 @@ window.ATLAS_DATA = {
       '<div class="bc-swash" aria-hidden="true"></div>' + use + figure +
       '<div class="bc-panel">' + when + notFor + prompts + notes + cardMore(c) + '</div>' +
       '<footer class="bc-foot"><span>' + ICON.book + '來源：' + (opts.inLog ? fmtDate(e.date) + ' 筆記' : '<a href="#/log/' + enc(e.logId || e.id) + '">' + fmtDate(e.date) + ' 筆記</a>') + preparedBadge(c.preparedBy) + '</span>' +
-      '<span>指令 ×' + c.prompts.length + '</span>' + cardArchBtn(e) + '</footer>' + origNo(c) + '</article>';
+      '<span>指令 ×' + c.prompts.length + '</span>' + cardArchBtn(e) + '</footer>' +
+      (c.example ? '<p class="bc-example">' + ICON.book + '實戰範例：' + c.example + '</p>' : '') + origNo(c) + '</article>';
   }
 
   // 完整卡的「完整資料」：預設收合，舊卡沒有這些欄位就不顯示
