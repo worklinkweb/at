@@ -2,8 +2,8 @@
 <html lang="zh-Hant-TW">
 <head>
 <meta name="robots" content="noindex,nofollow">
-<meta name="at-version" content="v2.23">
-<meta name="at-build" content="e2bd8daee70c789a">
+<meta name="at-version" content="v2.24">
+<meta name="at-build" content="6969581a2feae79f">
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -1018,7 +1018,7 @@ body.is-learn {
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <script>
 window.ATLAS_DATA = {
- "version": "v2.23",
+ "version": "v2.24",
  "courses": [
   {
    "id": "C-01",
@@ -9248,6 +9248,11 @@ window.ATLAS_DATA = {
  ],
  "changes": [
   {
+   "v": "v2.24",
+   "date": "2026-12-04",
+   "text": "筆記來源可寫「公開：文字」，沒有網址也會在網站顯示（例如課程名稱）；首頁指令列拿掉「用編號修改」「加實戰紀錄」，留下來一排只剩 wat 寫成草稿、WT 實測驗證"
+  },
+  {
    "v": "v2.23",
    "date": "2026-12-04",
    "text": "首頁最上方改成「指令列」三排，依 Lynn 指令總表分類上色：想清楚（WC 學習情報、WC 智慧羅盤、WR 智慧之境、PK 使命校準）、把關（XR 交叉審查、XP 失敗預演、XV 修正複驗）、留下來（wat 寫成草稿、用編號修改、加實戰紀錄、WT 實測驗證）；取代原本「AT 編輯」「跨模型」兩排（XE 移到說明頁）"
@@ -9508,18 +9513,6 @@ window.ATLAS_DATA = {
      "text": "wat"
     },
     {
-     "code": "AT",
-     "label": "用編號修改",
-     "hint": "改好存草稿，在後台上傳",
-     "text": "N-001 的「學到什麼」第 2 點改成：……（改好存成草稿，我在後台上傳）"
-    },
-    {
-     "code": "AT",
-     "label": "加實戰紀錄",
-     "hint": "同一方法又用了一次",
-     "text": "AI-001 加一筆實戰紀錄：日期、專案、實際做法、成果、新學到。"
-    },
-    {
      "code": "WT",
      "label": "WT 實測驗證",
      "hint": "你打才做，只測不改",
@@ -9654,8 +9647,13 @@ window.ATLAS_DATA = {
     "需求確認",
     "AI 協作"
    ],
-   "sources": [],
-   "internalSources": 1,
+   "sources": [
+    {
+     "title": "AI 時代軟體必修課 Module 1-3",
+     "url": ""
+    }
+   ],
+   "internalSources": 0,
    "draft": false,
    "archived": false,
    "archivedDate": "",
@@ -11400,7 +11398,7 @@ window.ATLAS_DATA = {
   }
 
   function sourcesHtml(e) {
-    var items = e.sources.map(function (s) { return '<li><a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.title) + '</a></li>'; });
+    var items = e.sources.map(function (s) { return s.url ? '<li><a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.title) + '</a></li>' : '<li>' + esc(s.title) + '</li>'; });
     if (e.internalSources) items.push('<li class="muted">另有 ' + e.internalSources + ' 份內部紀錄（不公開）</li>');
     if (!items.length) items.push('<li class="muted">無</li>');
     return '<div class="sources"><h2>SOURCES｜來源</h2><ul>' + items.join('') + '</ul></div>';
