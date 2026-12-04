@@ -3,7 +3,7 @@
 <head>
 <meta name="robots" content="noindex,nofollow">
 <meta name="at-version" content="v2.22">
-<meta name="at-build" content="2fefb30565c886aa">
+<meta name="at-build" content="d7d2a2095848eb85">
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -9416,7 +9416,7 @@ window.ATLAS_DATA = {
    "desc": "整理與學習傳承"
   }
  ],
- "built": "2026-11-30",
+ "built": "2026-12-04",
  "preview": false,
  "editPrompts": [
   {
@@ -9460,12 +9460,123 @@ window.ATLAS_DATA = {
   {
    "code": "XV",
    "label": "XV 唯讀複驗",
-   "hint": "在 Codex 打：Codex 自己複驗（不呼叫 Claude）",
-   "text": "唯讀複驗，不可修改檔案，也不要呼叫 Claude。\n上次問題：<問題>。現已改為：<修正內容>。\n只檢查這項改動，以及會不會影響 <相關畫面或功能>，回報通過或不通過。",
-   "en": "Read-only re-check. Do not change any files, and do not call Claude.\nLast issue: <issue>. Now changed to: <fix>.\nCheck only this change, and whether it affects <related screens>. Report pass or fail."
+   "hint": "在任何 AI 打：核對上次問題改好沒",
+   "text": "XV 上次列的 3 個問題改好了嗎？",
+   "en": "XV Have the 3 issues from the last review been fixed?"
   }
  ],
  "entries": [
+  {
+   "id": "2026-12-04_AI指令速查表",
+   "code": "N-011",
+   "title": "AI 指令速查表：8 個縮寫管好想、審、驗、存",
+   "date": "2026-12-04",
+   "format": "note",
+   "summary": "8 個指令，Claude、Codex、ChatGPT 共用。",
+   "cost": [],
+   "tags": [
+    "AI 協作",
+    "交叉審查",
+    "提示詞",
+    "工具選擇"
+   ],
+   "sources": [],
+   "internalSources": 2,
+   "draft": false,
+   "archived": false,
+   "archivedDate": "",
+   "top3": [],
+   "related": [
+    "AI-009"
+   ],
+   "sections": [
+    {
+     "title": "做什麼",
+     "html": "<p>8 個指令，Claude、Codex、ChatGPT 共用。</p>"
+    },
+    {
+     "title": "怎麼做",
+     "html": "<ol><li>指令分成想清楚、把關、實證與沉澱三類。</li><li>一份主檔寫正式版，其他 AI 只放摘要。</li><li>重複的指令合併，例如 WC 和 WR4 合成一個。</li></ol>"
+    },
+    {
+     "title": "學到什麼",
+     "html": "<ol><li>指令越少越好記，重複的要果斷合併。</li><li>編號照思考順序排，用的人不用另外記順序。</li><li>實測要等使用者下指令，學習期不主動做。</li></ol>"
+    }
+   ],
+   "cards": [
+    {
+     "code": "AI-015",
+     "name": "AI 指令速查表",
+     "use": "一張表看懂 8 個 AI 指令的英文全名、中文名稱和用途。",
+     "when": [
+      "同時用 Claude、Codex、ChatGPT，想讓它們聽懂同一套指令。",
+      "要決定一件事做不做、想不清楚、或成品要把關時。",
+      "要把學到的 AI 做法留下來時。"
+     ],
+     "notes": [
+      "準備：先把指令規則存進每個 AI 的設定或記憶。",
+      "限制：ChatGPT 讀不到電腦檔案，規則要手動貼上。",
+      "提醒：改指令時先改主檔，再同步其他 AI。",
+      "提醒：只看訊息開頭的指令，句中出現不會啟動。",
+      "提醒：XV 只核對上一輪列出的問題，不找新問題。"
+     ],
+     "prompts": [
+      {
+       "label": "WC｜在任何 AI 打：判斷值不值得做",
+       "text": "WC 要不要學這個新工具？",
+       "en": "WC Should I spend time learning this new tool?"
+      },
+      {
+       "label": "XV｜在任何 AI 打：核對上次問題改好沒",
+       "text": "XV 上次列的 3 個問題改好了嗎？",
+       "en": "XV Have the 3 issues from the last review been fixed?"
+      }
+     ],
+     "preparedBy": "Claude",
+     "promptOutline": false,
+     "domain": "工作職場",
+     "notFor": [
+      "只用一個 AI、偶爾問問題。",
+      "一次性的小事，直接問比打指令快。"
+     ],
+     "steps": [
+      "訊息開頭打指令，大小寫都可，後面接事情或檔案。",
+      "要決定做不做打 WC；想不清楚打 WR。",
+      "做完用 XR 或 XP 把關，改完用 XV 複驗，需要時 WT，最後 wat。"
+     ],
+     "tools": [
+      "<a href=\"https://claude.com/claude-code\" target=\"_blank\" rel=\"noopener\">Claude Code</a>：讀主檔、執行指令",
+      "<a href=\"https://chatgpt.com\" target=\"_blank\" rel=\"noopener\">ChatGPT</a>：用記憶存指令摘要"
+     ],
+     "practice": [
+      {
+       "date": "2026-12-04",
+       "project": "AI 營運部",
+       "status": "已實作未驗證",
+       "how": "整理 8 個指令，寫進三個 AI 的設定",
+       "result": "一張總表＋速查圖",
+       "log": "",
+       "learned": "WC 和 WR4 重複，合併"
+      }
+     ],
+     "practiceCount": 1,
+     "versions": [
+      "v0.1｜2026-12-04｜建立"
+     ],
+     "image": {
+      "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0ODAgMTI1NiIgZm9udC1mYW1pbHk9Ii1hcHBsZS1zeXN0ZW0sICdQaW5nRmFuZyBUQycsICdOb3RvIFNhbnMgVEMnLCBzYW5zLXNlcmlmIj4KPHJlY3Qgd2lkdGg9IjQ4MCIgaGVpZ2h0PSIxMjU2IiBmaWxsPSIjZmJmN2VlIi8+Cjx0ZXh0IHg9IjIwIiB5PSI0MCIgZm9udC1zaXplPSIyNiIgZm9udC13ZWlnaHQ9IjgwMCIgZmlsbD0iIzFmMmY0ZCI+QUkg5oyH5Luk6YCf5p+l6KGoPC90ZXh0Pgo8dGV4dCB4PSIyMCIgeT0iNzAiIGZvbnQtc2l6ZT0iMTYiIGZpbGw9IiMzMzMiPuWPqueci+ioiuaBr+mWi+mgreeahOaMh+S7pO+8jOWkp+Wwj+Wvq+mDveWPr+OAgjwvdGV4dD4KPHRleHQgeD0iMjAiIHk9Ijk0IiBmb250LXNpemU9IjE2IiBmaWxsPSIjMzMzIj5X77yd5pm65oWn57O75YiX77yMWO+8neiri+WPpuS4gOWAiyBBSSDmiorpl5zjgII8L3RleHQ+CjxyZWN0IHg9IjIwIiB5PSIxMzAiIHdpZHRoPSI4MiIgaGVpZ2h0PSIyOCIgcng9IjE0IiBmaWxsPSIjYTg3OTJhIi8+Cjx0ZXh0IHg9IjM0IiB5PSIxNTAiIGZvbnQtc2l6ZT0iMTciIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNmZmYiPuaDs+a4healmjwvdGV4dD4KPHJlY3QgeD0iMTIiIHk9IjE2OCIgd2lkdGg9IjQ1NiIgaGVpZ2h0PSIxMDYiIHJ4PSIxMiIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjYTg3OTJhIiBzdHJva2Utd2lkdGg9IjIiLz4KPHJlY3QgeD0iMTIiIHk9IjE2OCIgd2lkdGg9IjgiIGhlaWdodD0iMTA2IiByeD0iNCIgZmlsbD0iI2E4NzkyYSIvPgo8cmVjdCB4PSIzMCIgeT0iMTgyIiB3aWR0aD0iNjIiIGhlaWdodD0iMzIiIHJ4PSIxNiIgZmlsbD0iI2E4NzkyYSIvPgo8dGV4dCB4PSI2MSIgeT0iMjA1IiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iODAwIiBmaWxsPSIjZmZmIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5XQzwvdGV4dD4KPHRleHQgeD0iMTA0IiB5PSIxOTYiIGZvbnQtc2l6ZT0iMTciIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMxZjJmNGQiPldpc2RvbSBDb21wYXNzPC90ZXh0Pgo8dGV4dCB4PSIxMDQiIHk9IjIxOCIgZm9udC1zaXplPSIxNyIgZm9udC13ZWlnaHQ9IjgwMCIgZmlsbD0iI2E4NzkyYSI+5pm65oWn576F55ukPC90ZXh0Pgo8dGV4dCB4PSIzMCIgeT0iMjQ0IiBmb250LXNpemU9IjE1IiBmaWxsPSIjMzMzIj7liKTmlrfpgJnku7bkuovlgLzkuI3lgLzlvpfmipXlhaXjgII8L3RleHQ+Cjx0ZXh0IHg9IjMwIiB5PSIyNjQiIGZvbnQtc2l6ZT0iMTUiIGZpbGw9IiMzMzMiPuawuOmBoOWFiOWBmuOAgjwvdGV4dD4KPHJlY3QgeD0iMTIiIHk9IjI4NCIgd2lkdGg9IjQ1NiIgaGVpZ2h0PSIxMDYiIHJ4PSIxMiIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjYTg3OTJhIiBzdHJva2Utd2lkdGg9IjIiLz4KPHJlY3QgeD0iMTIiIHk9IjI4NCIgd2lkdGg9IjgiIGhlaWdodD0iMTA2IiByeD0iNCIgZmlsbD0iI2E4NzkyYSIvPgo8cmVjdCB4PSIzMCIgeT0iMjk4IiB3aWR0aD0iNjIiIGhlaWdodD0iMzIiIHJ4PSIxNiIgZmlsbD0iI2E4NzkyYSIvPgo8dGV4dCB4PSI2MSIgeT0iMzIxIiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iODAwIiBmaWxsPSIjZmZmIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5XUjwvdGV4dD4KPHRleHQgeD0iMTA0IiB5PSIzMTIiIGZvbnQtc2l6ZT0iMTciIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMxZjJmNGQiPldpc2RvbSBSZWFsbTwvdGV4dD4KPHRleHQgeD0iMTA0IiB5PSIzMzQiIGZvbnQtc2l6ZT0iMTciIGZvbnQtd2VpZ2h0PSI4MDAiIGZpbGw9IiNhODc5MmEiPuaZuuaFp+S5i+WigzwvdGV4dD4KPHRleHQgeD0iMzAiIHk9IjM2MCIgZm9udC1zaXplPSIxNSIgZmlsbD0iIzMzMyI+5bmr5oiR5oOz5riF5qWa77yaQUkg5b6eIFdSMSDmtJ7lr5/jgIFXUjIg55yf55CG44CBPC90ZXh0Pgo8dGV4dCB4PSIzMCIgeT0iMzgwIiBmb250LXNpemU9IjE1IiBmaWxsPSIjMzMzIj5XUjMg6YGg6KaL44CBV1I0IOewoee0hOaMkSAxIOWAi+inkuW6puOAgjwvdGV4dD4KPHJlY3QgeD0iMTIiIHk9IjQwMCIgd2lkdGg9IjQ1NiIgaGVpZ2h0PSIxMDYiIHJ4PSIxMiIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjYTg3OTJhIiBzdHJva2Utd2lkdGg9IjIiLz4KPHJlY3QgeD0iMTIiIHk9IjQwMCIgd2lkdGg9IjgiIGhlaWdodD0iMTA2IiByeD0iNCIgZmlsbD0iI2E4NzkyYSIvPgo8cmVjdCB4PSIzMCIgeT0iNDE0IiB3aWR0aD0iNjIiIGhlaWdodD0iMzIiIHJ4PSIxNiIgZmlsbD0iI2E4NzkyYSIvPgo8dGV4dCB4PSI2MSIgeT0iNDM3IiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iODAwIiBmaWxsPSIjZmZmIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5QSzwvdGV4dD4KPHRleHQgeD0iMTA0IiB5PSI0MjgiIGZvbnQtc2l6ZT0iMTciIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMxZjJmNGQiPlB1cnBvc2UgS2VlcGVyPC90ZXh0Pgo8dGV4dCB4PSIxMDQiIHk9IjQ1MCIgZm9udC1zaXplPSIxNyIgZm9udC13ZWlnaHQ9IjgwMCIgZmlsbD0iI2E4NzkyYSI+5L2/5ZG95qCh5rqWPC90ZXh0Pgo8dGV4dCB4PSIzMCIgeT0iNDc2IiBmb250LXNpemU9IjE1IiBmaWxsPSIjMzMzIj7mqqLoppblnKjntK/nqY3og73lipvpgoTmmK/lv5nnoozvvIw8L3RleHQ+Cjx0ZXh0IHg9IjMwIiB5PSI0OTYiIGZvbnQtc2l6ZT0iMTUiIGZpbGw9IiMzMzMiPue1puOAjOe5vOe6jOOAgeaUvuS4i+OAgeWuiOitt+OAjeOAgjwvdGV4dD4KPHJlY3QgeD0iMjAiIHk9IjUzMCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjI4IiByeD0iMTQiIGZpbGw9IiMxZjVmYTgiLz4KPHRleHQgeD0iMzQiIHk9IjU1MCIgZm9udC1zaXplPSIxNyIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iI2ZmZiI+5oqK6ZecPC90ZXh0Pgo8cmVjdCB4PSIxMiIgeT0iNTY4IiB3aWR0aD0iNDU2IiBoZWlnaHQ9IjEwNiIgcng9IjEyIiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiMxZjVmYTgiIHN0cm9rZS13aWR0aD0iMiIvPgo8cmVjdCB4PSIxMiIgeT0iNTY4IiB3aWR0aD0iOCIgaGVpZ2h0PSIxMDYiIHJ4PSI0IiBmaWxsPSIjMWY1ZmE4Ii8+CjxyZWN0IHg9IjMwIiB5PSI1ODIiIHdpZHRoPSI2MiIgaGVpZ2h0PSIzMiIgcng9IjE2IiBmaWxsPSIjMWY1ZmE4Ii8+Cjx0ZXh0IHg9IjYxIiB5PSI2MDUiIGZvbnQtc2l6ZT0iMjAiIGZvbnQtd2VpZ2h0PSI4MDAiIGZpbGw9IiNmZmYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPlhSPC90ZXh0Pgo8dGV4dCB4PSIxMDQiIHk9IjU5NiIgZm9udC1zaXplPSIxNyIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzFmMmY0ZCI+Q3Jvc3MgUmV2aWV3PC90ZXh0Pgo8dGV4dCB4PSIxMDQiIHk9IjYxOCIgZm9udC1zaXplPSIxNyIgZm9udC13ZWlnaHQ9IjgwMCIgZmlsbD0iIzFmNWZhOCI+5Lqk5Y+J5a+p5p+lPC90ZXh0Pgo8dGV4dCB4PSIzMCIgeT0iNjQ0IiBmb250LXNpemU9IjE1IiBmaWxsPSIjMzMzIj7oq4vlj6bkuIDlgIsgQUkg55W25a+p5p+l5aeU5ZOh77yMPC90ZXh0Pgo8dGV4dCB4PSIzMCIgeT0iNjY0IiBmb250LXNpemU9IjE1IiBmaWxsPSIjMzMzIj7lj6rmib7llY/poYzjgIHkuI3mlLnlhaflrrnjgII8L3RleHQ+CjxyZWN0IHg9IjEyIiB5PSI2ODQiIHdpZHRoPSI0NTYiIGhlaWdodD0iMTA2IiByeD0iMTIiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iIzFmNWZhOCIgc3Ryb2tlLXdpZHRoPSIyIi8+CjxyZWN0IHg9IjEyIiB5PSI2ODQiIHdpZHRoPSI4IiBoZWlnaHQ9IjEwNiIgcng9IjQiIGZpbGw9IiMxZjVmYTgiLz4KPHJlY3QgeD0iMzAiIHk9IjY5OCIgd2lkdGg9IjYyIiBoZWlnaHQ9IjMyIiByeD0iMTYiIGZpbGw9IiMxZjVmYTgiLz4KPHRleHQgeD0iNjEiIHk9IjcyMSIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjgwMCIgZmlsbD0iI2ZmZiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+WFA8L3RleHQ+Cjx0ZXh0IHg9IjEwNCIgeT0iNzEyIiBmb250LXNpemU9IjE3IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMWYyZjRkIj5QcmUtbW9ydGVtPC90ZXh0Pgo8dGV4dCB4PSIxMDQiIHk9IjczNCIgZm9udC1zaXplPSIxNyIgZm9udC13ZWlnaHQ9IjgwMCIgZmlsbD0iIzFmNWZhOCI+5aSx5pWX6aCQ5ryUPC90ZXh0Pgo8dGV4dCB4PSIzMCIgeT0iNzYwIiBmb250LXNpemU9IjE1IiBmaWxsPSIjMzMzIj7lgYfoqK3lt7LntpPlpLHmlZfvvIw8L3RleHQ+Cjx0ZXh0IHg9IjMwIiB5PSI3ODAiIGZvbnQtc2l6ZT0iMTUiIGZpbGw9IiMzMzMiPuWIl+WHuuacgOWPr+iDveeahCA1IOWAi+WOn+WboOOAgjwvdGV4dD4KPHJlY3QgeD0iMTIiIHk9IjgwMCIgd2lkdGg9IjQ1NiIgaGVpZ2h0PSIxMDYiIHJ4PSIxMiIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjMWY1ZmE4IiBzdHJva2Utd2lkdGg9IjIiLz4KPHJlY3QgeD0iMTIiIHk9IjgwMCIgd2lkdGg9IjgiIGhlaWdodD0iMTA2IiByeD0iNCIgZmlsbD0iIzFmNWZhOCIvPgo8cmVjdCB4PSIzMCIgeT0iODE0IiB3aWR0aD0iNjIiIGhlaWdodD0iMzIiIHJ4PSIxNiIgZmlsbD0iIzFmNWZhOCIvPgo8dGV4dCB4PSI2MSIgeT0iODM3IiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iODAwIiBmaWxsPSIjZmZmIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5YVjwvdGV4dD4KPHRleHQgeD0iMTA0IiB5PSI4MjgiIGZvbnQtc2l6ZT0iMTciIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMxZjJmNGQiPlZlcmlmeTwvdGV4dD4KPHRleHQgeD0iMTA0IiB5PSI4NTAiIGZvbnQtc2l6ZT0iMTciIGZvbnQtd2VpZ2h0PSI4MDAiIGZpbGw9IiMxZjVmYTgiPuS/ruato+ikh+mplzwvdGV4dD4KPHRleHQgeD0iMzAiIHk9Ijg3NiIgZm9udC1zaXplPSIxNSIgZmlsbD0iIzMzMyI+54Wn5a+p5p+l5oSP6KaL5pS55a6M5b6M77yMPC90ZXh0Pgo8dGV4dCB4PSIzMCIgeT0iODk2IiBmb250LXNpemU9IjE1IiBmaWxsPSIjMzMzIj7norroqo3kuIrmrKHnmoTllY/poYzmlLnlpb3mspLjgII8L3RleHQ+CjxyZWN0IHg9IjIwIiB5PSI5MzAiIHdpZHRoPSIxMTgiIGhlaWdodD0iMjgiIHJ4PSIxNCIgZmlsbD0iIzJlN2Q0ZiIvPgo8dGV4dCB4PSIzNCIgeT0iOTUwIiBmb250LXNpemU9IjE3IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjZmZmIj7lr6borYnoiIfmsonmvrE8L3RleHQ+CjxyZWN0IHg9IjEyIiB5PSI5NjgiIHdpZHRoPSI0NTYiIGhlaWdodD0iMTA2IiByeD0iMTIiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iIzJlN2Q0ZiIgc3Ryb2tlLXdpZHRoPSIyIi8+CjxyZWN0IHg9IjEyIiB5PSI5NjgiIHdpZHRoPSI4IiBoZWlnaHQ9IjEwNiIgcng9IjQiIGZpbGw9IiMyZTdkNGYiLz4KPHJlY3QgeD0iMzAiIHk9Ijk4MiIgd2lkdGg9IjYyIiBoZWlnaHQ9IjMyIiByeD0iMTYiIGZpbGw9IiMyZTdkNGYiLz4KPHRleHQgeD0iNjEiIHk9IjEwMDUiIGZvbnQtc2l6ZT0iMjAiIGZvbnQtd2VpZ2h0PSI4MDAiIGZpbGw9IiNmZmYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPldUPC90ZXh0Pgo8dGV4dCB4PSIxMDQiIHk9Ijk5NiIgZm9udC1zaXplPSIxNyIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzFmMmY0ZCI+V2lzZG9tIFRlc3Q8L3RleHQ+Cjx0ZXh0IHg9IjEwNCIgeT0iMTAxOCIgZm9udC1zaXplPSIxNyIgZm9udC13ZWlnaHQ9IjgwMCIgZmlsbD0iIzJlN2Q0ZiI+5a+m5ris6amX6K2JPC90ZXh0Pgo8dGV4dCB4PSIzMCIgeT0iMTA0NCIgZm9udC1zaXplPSIxNSIgZmlsbD0iIzMzMyI+55So5LiA5YCL55yf5a+m5oOF5aKD6LeR5LiA5qyh77yMPC90ZXh0Pgo8dGV4dCB4PSIzMCIgeT0iMTA2NCIgZm9udC1zaXplPSIxNSIgZmlsbD0iIzMzMyI+5L2g5omT5omN5YGa77yM5Y+q5ris5LiN5pS544CCPC90ZXh0Pgo8cmVjdCB4PSIxMiIgeT0iMTA4NCIgd2lkdGg9IjQ1NiIgaGVpZ2h0PSIxMDYiIHJ4PSIxMiIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjMmU3ZDRmIiBzdHJva2Utd2lkdGg9IjIiLz4KPHJlY3QgeD0iMTIiIHk9IjEwODQiIHdpZHRoPSI4IiBoZWlnaHQ9IjEwNiIgcng9IjQiIGZpbGw9IiMyZTdkNGYiLz4KPHJlY3QgeD0iMzAiIHk9IjEwOTgiIHdpZHRoPSI2MiIgaGVpZ2h0PSIzMiIgcng9IjE2IiBmaWxsPSIjMmU3ZDRmIi8+Cjx0ZXh0IHg9IjYxIiB5PSIxMTIxIiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iODAwIiBmaWxsPSIjZmZmIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj53YXQ8L3RleHQ+Cjx0ZXh0IHg9IjEwNCIgeT0iMTExMiIgZm9udC1zaXplPSIxNyIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzFmMmY0ZCI+V3JpdGUgdG8gQVQ8L3RleHQ+Cjx0ZXh0IHg9IjEwNCIgeT0iMTEzNCIgZm9udC1zaXplPSIxNyIgZm9udC13ZWlnaHQ9IjgwMCIgZmlsbD0iIzJlN2Q0ZiI+5a+r5oiQIEFUIOethuiomDwvdGV4dD4KPHRleHQgeD0iMzAiIHk9IjExNjAiIGZvbnQtc2l6ZT0iMTUiIGZpbGw9IiMzMzMiPuaKiuecn+WvpueUqOmBjueahCBBSSDlgZrms5XvvIw8L3RleHQ+Cjx0ZXh0IHg9IjMwIiB5PSIxMTgwIiBmb250LXNpemU9IjE1IiBmaWxsPSIjMzMzIj7lr6vmiJAgQVQg562G6KiY6IiH5bCP5Y2h6I2J56i/44CCPC90ZXh0Pgo8dGV4dCB4PSIyMCIgeT0iMTIxMCIgZm9udC1zaXplPSIxNSIgZmlsbD0iIzU1NSI+6aCG5bqP77yaV0Mg5YWI5rG65a6aIOKGkiBXUiDmg7PmuIXmpZog4oaSIOWBmuWujOeUqCBYUu+8j1hQIOaKiumXnDwvdGV4dD4KPHRleHQgeD0iMjAiIHk9IjEyMzIiIGZvbnQtc2l6ZT0iMTUiIGZpbGw9IiM1NTUiPuKGkiDmlLnlroznlKggWFYg6KSH6amXIOKGkiDpnIDopoHmmYIgV1Qg4oaSIOacgOW+jCB3YXQg55WZ5LiL44CCPC90ZXh0Pgo8L3N2Zz4K",
+      "alt": "AI指令速查表"
+     },
+     "archived": false,
+     "archivedDate": "",
+     "series": {
+      "name": "洞察系",
+      "desc": "分析與研究判斷"
+     },
+     "id": "2026-12-04_AI指令速查表"
+    }
+   ]
+  },
   {
    "id": "2026-11-29_用AI規劃App載入提示",
    "code": "N-010",
