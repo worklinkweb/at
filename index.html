@@ -3,7 +3,7 @@
 <head>
 <meta name="robots" content="noindex,nofollow">
 <meta name="at-version" content="v2.26">
-<meta name="at-build" content="b2902e3075709e53">
+<meta name="at-build" content="8be059c32a023e0b">
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -9650,6 +9650,124 @@ window.ATLAS_DATA = {
    ]
   },
   {
+   "id": "2026-11-29_用10個維度描述一頁式網頁",
+   "code": "N-012",
+   "title": "用 10 個維度描述一頁式網頁",
+   "date": "2026-11-29",
+   "format": "note",
+   "summary": "用感覺、外觀、變化與點名描述網頁需求。",
+   "cost": [],
+   "tags": [
+    "網站開發",
+    "視覺設計",
+    "提示詞",
+    "需求確認"
+   ],
+   "sources": [
+    {
+     "title": "氛圍學院 VibeAcademy",
+     "url": "https://academy.vibetech.tw/home"
+    },
+    {
+     "title": "CSS：盒子、顏色與排版",
+     "url": "https://academy.vibetech.tw/module/2"
+    }
+   ],
+   "internalSources": 1,
+   "draft": false,
+   "archived": false,
+   "archivedDate": "",
+   "top3": [],
+   "related": [
+    "AI-011",
+    "AI-003"
+   ],
+   "sections": [
+    {
+     "title": "做什麼",
+     "html": "<p>用感覺、外觀、變化與點名描述網頁需求。</p>"
+    },
+    {
+     "title": "怎麼做",
+     "html": "<ol><li>先說明想傳達的感覺與使用者。</li><li>再指定盒子、顏色與排版等外觀。</li><li>補上手機、互動與顯示規則。</li></ol>"
+    },
+    {
+     "title": "學到什麼",
+     "html": "<ol><li>AI 需要知道哪個元素要改。</li><li><code>class</code> 適合同類元件一起改。</li><li><code>id</code> 適合只改一個指定區塊。</li></ol>"
+    }
+   ],
+   "cards": [
+    {
+     "code": "AI-016",
+     "name": "網頁十維度交辦",
+     "use": "用可執行的畫面規格，請 AI 設計或修改一頁式網頁。",
+     "when": [
+      "交辦一頁式網站的設計或修改。",
+      "想請 AI 精準調整指定區塊。",
+      "需要同時說明手機版與互動效果。"
+     ],
+     "notes": [
+      "準備：先確認頁面目的與主要使用者。",
+      "提醒：同類元素用 <code>class</code>，單一元素用 <code>id</code>。",
+      "提醒：手機版、按鈕狀態與隱藏規則要分開寫。",
+      "限制：畫面規格不等於功能與資料安全規格。"
+     ],
+     "prompts": [
+      {
+       "label": "網頁設計交辦｜一頁式網頁",
+       "text": "請依以下規格設計或修改一頁式網頁；先用條列摘要你的理解，再開始製作。\n\n頁面目的與使用者：<填寫>\n① 感覺：希望使用者感到 <填寫>；語氣是 <填寫>。\n② 長怎樣：請調整盒子、顏色、排版與文字層級；<填寫具體要求>。\n③ 何時變：手機版 <填寫>；滑過／按下時 <填寫>；<元素> 在 <情境> 顯示或隱藏。\n精準點名：請修改 <.class／#id／元件名稱>；不要改動 <保留區塊>。\n\n若需求不完整，先提出 3 個最需要確認的問題。做不到的效果請先說明。",
+       "en": "One-page web design brief\nPlease design or revise a one-page website using the specifications below. First summarize your understanding in bullets, then begin the work.\n\nPage goal and audience: <fill in>\n1. Feel: users should feel <fill in>; the tone should be <fill in>.\n2. Appearance: adjust boxes, colors, layout, and text hierarchy; <specific requirements>.\n3. When it changes: on mobile <fill in>; on hover/click <fill in>; show or hide <element> when <condition>.\nPrecise target: change <.class / #id / component name>; do not alter <protected area>.\n\nIf the brief is incomplete, ask the three most important questions first. Explain any effect you cannot implement."
+      }
+     ],
+     "example": "",
+     "preparedBy": "Codex",
+     "promptOutline": false,
+     "domain": "工作職場",
+     "notFor": [
+      "尚未確定頁面要給誰使用。",
+      "只需要修改一段文案。",
+      "涉及登入、付款或資料權限設計。"
+     ],
+     "steps": [
+      "先填入目標使用者與頁面目的。",
+      "依 3 個面向填入畫面要求。",
+      "用 <code>class</code>、<code>id</code> 或元件名稱點名目標。",
+      "請 AI 先摘要理解，再提出修改。"
+     ],
+     "tools": [
+      "<a href=\"https://academy.vibetech.tw/home\" target=\"_blank\" rel=\"noopener\">氛圍學院 VibeAcademy</a>：CSS 學習教材。",
+      "<a href=\"https://academy.vibetech.tw/module/2\" target=\"_blank\" rel=\"noopener\">CSS：盒子、顏色與排版</a>：版面基礎。"
+     ],
+     "practice": [
+      {
+       "date": "2026-11-29",
+       "project": "網頁設計學習",
+       "status": "已實作未驗證",
+       "how": "整合 CSS 與畫面描述練習",
+       "result": "形成可複用交辦草稿",
+       "log": "",
+       "learned": "精準點名能縮小修改範圍"
+      }
+     ],
+     "practiceCount": 1,
+     "versions": [
+      "v0.1｜2026-11-29｜建立"
+     ],
+     "image": {
+      "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0ODAgNjQwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9Iue2sumggeWNgee2reW6puS6pOi+puekuuaEj+WcliI+CiAgPHJlY3Qgd2lkdGg9IjQ4MCIgaGVpZ2h0PSI2NDAiIHJ4PSIzMCIgZmlsbD0iI2ZiZjdlZSIvPgogIDx0ZXh0IHg9IjQ4IiB5PSI3NiIgZmlsbD0iIzFmMmY0ZCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjM2IiBmb250LXdlaWdodD0iNzAwIj7ntrLpoIEgMTAg57at5bqmPC90ZXh0PgogIDx0ZXh0IHg9IjQ4IiB5PSIxMTYiIGZpbGw9IiM1NjY1N2EiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMiI+5YWI6Kyb5riF5qWa77yM5YaN6KuLIEFJIOijveS9nDwvdGV4dD4KICA8cmVjdCB4PSI0MCIgeT0iMTU0IiB3aWR0aD0iNDAwIiBoZWlnaHQ9IjExMiIgcng9IjE4IiBmaWxsPSIjZWFmMGY2Ii8+CiAgPHRleHQgeD0iNjgiIHk9IjIwMSIgZmlsbD0iIzFmMmY0ZCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjI4IiBmb250LXdlaWdodD0iNzAwIj7ikaAg5oSf6Ka6PC90ZXh0PgogIDx0ZXh0IHg9IjY4IiB5PSIyMzgiIGZpbGw9IiM1NjY1N2EiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMCI+5L2/55So6ICF44CB5oOF57eS44CB6Kqe5rCjPC90ZXh0PgogIDxyZWN0IHg9IjQwIiB5PSIyODQiIHdpZHRoPSI0MDAiIGhlaWdodD0iMTEyIiByeD0iMTgiIGZpbGw9IiNmZmYwZTYiLz4KICA8dGV4dCB4PSI2OCIgeT0iMzMxIiBmaWxsPSIjMWYyZjRkIiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjgiIGZvbnQtd2VpZ2h0PSI3MDAiPuKRoSDplbfmgI7mqKM8L3RleHQ+CiAgPHRleHQgeD0iNjgiIHk9IjM2OCIgZmlsbD0iIzU2NjU3YSIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIwIj7nm5LlrZDjgIHpoY/oibLjgIHmjpLniYg8L3RleHQ+CiAgPHJlY3QgeD0iNDAiIHk9IjQxNCIgd2lkdGg9IjQwMCIgaGVpZ2h0PSIxMTIiIHJ4PSIxOCIgZmlsbD0iI2YxZWFmYSIvPgogIDx0ZXh0IHg9IjY4IiB5PSI0NjEiIGZpbGw9IiMxZjJmNGQiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyOCIgZm9udC13ZWlnaHQ9IjcwMCI+4pGiIOS9leaZguiuijwvdGV4dD4KICA8dGV4dCB4PSI2OCIgeT0iNDk4IiBmaWxsPSIjNTY2NTdhIiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjAiPuaJi+apn+OAgeeLgOaFi+OAgeWPr+imi+aApzwvdGV4dD4KICA8cmVjdCB4PSI0MCIgeT0iNTUwIiB3aWR0aD0iNDAwIiBoZWlnaHQ9IjUwIiByeD0iMTQiIGZpbGw9IiMxZjJmNGQiLz4KICA8dGV4dCB4PSIyNDAiIHk9IjU4MyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2ZmZmZmZiIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIxIiBmb250LXdlaWdodD0iNzAwIj4uY2xhc3Mg77yPICNpZCDvvI8g5YWD5Lu2PC90ZXh0Pgo8L3N2Zz4K",
+      "alt": "網頁十維度交辦"
+     },
+     "archived": false,
+     "archivedDate": "",
+     "series": {
+      "name": "創造系",
+      "desc": "寫作與內容產出"
+     },
+     "id": "2026-11-29_用10個維度描述一頁式網頁"
+    }
+   ]
+  },
+  {
    "id": "2026-11-29_用AI規劃App載入提示",
    "code": "N-010",
    "title": "用 AI 規劃 App 載入提示",
@@ -9667,6 +9785,10 @@ window.ATLAS_DATA = {
     {
      "title": "AI 時代軟體必修課 Module 1-3",
      "url": ""
+    },
+    {
+     "title": "筆記：App 載入提示文案與 JSON",
+     "url": "https://docs.google.com/document/d/16MAQ4f1igWgQoXecVS37KqPfIuZWRHLtHVrjEQY9j7s/edit?usp=sharing"
     }
    ],
    "internalSources": 0,
@@ -9674,7 +9796,9 @@ window.ATLAS_DATA = {
    "archived": false,
    "archivedDate": "",
    "top3": [],
-   "related": [],
+   "related": [
+    "AI-014"
+   ],
    "sections": [
     {
      "title": "做什麼",
@@ -9713,7 +9837,7 @@ window.ATLAS_DATA = {
        "en": "I want to plan a loading tips feature for an App.\n\nPlease first ask me about:\n1. The product type and primary users.\n2. The primary language and tone.\n3. The situations that require waiting.\n4. The estimated waiting time for each situation.\n\nAfter confirmation, please help me:\n1. Create brief, non-preachy bilingual loading tips.\n2. Build import-ready JSON.\n3. Include id, category, durationHint, en, and zh.\n4. Suggest frontend rules for random selection, no repeats, and rotation.\n\nPlease provide the tips list first, then the JSON."
       }
      ],
-     "example": "",
+     "example": "<a href=\"https://docs.google.com/document/d/16MAQ4f1igWgQoXecVS37KqPfIuZWRHLtHVrjEQY9j7s/edit?usp=sharing\" target=\"_blank\" rel=\"noopener\">App 載入提示文案與 JSON</a>",
      "preparedBy": "Gemini",
      "promptOutline": false,
      "domain": "工作職場",
@@ -9940,13 +10064,15 @@ window.ATLAS_DATA = {
        "project": "App 載入提示",
        "status": "已實作未驗證",
        "how": "依情境產出中英提示與 JSON 草稿。",
-       "result": "",
+       "result": "<a href=\"https://docs.google.com/document/d/16MAQ4f1igWgQoXecVS37KqPfIuZWRHLtHVrjEQY9j7s/edit?usp=sharing\" target=\"_blank\" rel=\"noopener\">成果文件</a>",
        "log": "",
        "learned": "載入畫面可用提示降低等待感。"
       }
      ],
      "practiceCount": 1,
-     "versions": [],
+     "versions": [
+      "2026-12-04：筆記加「成果」、來源加筆記連結；小卡加「實戰範例」連結。"
+     ],
      "image": null,
      "archived": false,
      "archivedDate": "",
